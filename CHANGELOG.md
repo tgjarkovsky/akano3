@@ -1,3 +1,5 @@
+## [2026-12-01] - Přihlášky v Přípravě: stav se přepíná tlačítky (Nová / Přijat / Náhradník / Nejede) místo selectu; křížek na konci řádku smaže přihlášku po potvrzení (i s postavou, fotkou a záznamem o mailech). Selecty mají tmavý nativní popup.
+
 ## [2026-12-01] - Maily hráčům podle vizuálního manuálu: rudé pozadí, okrové tělo, Inria Serif a Inknut Antiqua (fallback Georgia), petrolejové hranaté tlačítko, patička bílým textem na rudé. Logo v hlavičce jen s env NEXT_PUBLIC_SITE_URL (adresa webu, např. https://akano3.cz).
 
 ## [2026-12-01] - Přihláška: texty podle korektur (náhradníci, výběr cest, gender, běh v týmu, losování, jak vybírat, jednotky a kruhy, citlivá témata, souhrn); „★ Chci moc“ ve formuláři přejmenováno na „★ Hodně chci“ (admin panel a hlavičky CSV beze změny)

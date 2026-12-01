@@ -12,6 +12,7 @@ import type { StoredPrihlaska } from "@/lib/prihlaska-store"
 import { useGame } from "@/lib/game-context"
 import { CAST_STATUSES, statusNeedsRun, getsRejection, type CastStatus } from "@/lib/cast"
 import { MAX_GROUP } from "@/lib/team-groups"
+import { Segmented } from "@/components/panels/obsazeni/shared"
 
 /** Přihláška se stavem a během z Přípravy (GET /api/priprava/prihlasky). */
 type Row = StoredPrihlaska & {
@@ -102,6 +103,22 @@ export function PrihlaskyPanel() {
       setRows(rs => rs && rs.map(x => x.id === r.id ? { ...x, ...next } : x))
     } catch (e) {
       addToast((e as Error).message || "Stav se neuložil.", "error")
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const remove = async (r: Row) => {
+    const who = `${r.data.firstName} ${r.data.lastName}`
+    if (!window.confirm(`Smazat přihlášku ${who} (${r.data.email})?\nZmizí i postava, fotka a záznam o mailech. Nejde to vrátit.`)) return
+    setBusy(r.id)
+    try {
+      const res = await adminFetch(`/api/priprava/prihlasky/${r.id}`, { method: "DELETE" })
+      if (!res.ok) throw new Error(await res.text())
+      await reload()
+      addToast(`Přihláška ${who} smazána`, "success")
+    } catch (e) {
+      addToast((e as Error).message || "Přihlášku se nepodařilo smazat.", "error")
     } finally {
       setBusy(null)
     }
@@ -227,7 +244,7 @@ export function PrihlaskyPanel() {
       {rows && rows.length > 0 && (
         <div className="spisy-table-wrap">
           <table className="spisy-table">
-            <thead><tr><th aria-label="Detail" /><th>Hráč</th><th>Stav</th><th>Chce běh</th><th>Hlásí se za</th><th>★ Chci moc</th><th>Odesláno</th></tr></thead>
+            <thead><tr><th aria-label="Detail" /><th>Hráč</th><th>Stav</th><th>Chce běh</th><th>Hlásí se za</th><th>★ Chci moc</th><th>Odesláno</th><th aria-label="Smazat" /></tr></thead>
             <tbody>
               {shown.map(r => {
                 const d = r.data
@@ -241,10 +258,8 @@ export function PrihlaskyPanel() {
                       <td><span style={{ fontWeight: 700 }}>{d.firstName} {d.lastName}</span>{d.nickname && <span style={{ color: "var(--c-text-muted)" }}> · {d.nickname}</span>}</td>
                       <td>
                         <span style={{ display: "inline-flex", gap: 6, whiteSpace: "nowrap" }}>
-                          <select className="circle-select" style={{ width: "auto" }} value={r.status} disabled={busy === r.id} aria-label={`Stav ${d.firstName} ${d.lastName}`}
-                            onChange={e => setStatus(r, e.target.value as CastStatus, r.runId ?? undefined)}>
-                            {CAST_STATUSES.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
-                          </select>
+                          <Segmented label={`Stav ${d.firstName} ${d.lastName}`} options={[...CAST_STATUSES]} value={r.status} busy={busy === r.id}
+                            onChange={s => setStatus(r, s, r.runId ?? undefined)} />
                           {statusNeedsRun(r.status) && (
                             <select className="circle-select" style={{ width: "auto" }} value={r.runId ?? ""} disabled={busy === r.id} aria-label={`Běh ${d.firstName} ${d.lastName}`}
                               onChange={e => setStatus(r, r.status, e.target.value ? Number(e.target.value) : null)}>
@@ -275,8 +290,10 @@ export function PrihlaskyPanel() {
                       </td>
                       <td>{wants.join(", ") || <span style={{ color: "var(--c-text-faint)" }}>—</span>}</td>
                       <td style={{ color: "var(--c-text-muted)", whiteSpace: "nowrap" }}>{date(r.createdAt)}{r.edits > 0 && ` · upr. ${r.edits}×`}</td>
+                      <td><button className="cast-drop" disabled={busy === r.id} aria-label={`Smazat přihlášku ${d.firstName} ${d.lastName}`}
+                        title="Smazat přihlášku" onClick={() => remove(r)}><IconX size={15} /></button></td>
                     </tr>
-                    {isOpen && <tr><td /><td colSpan={6}>
+                    {isOpen && <tr><td /><td colSpan={7}>
                       <Detail p={r} />
                       {d.paths.team && (
                         <TeamLink row={r} mates={matesOf(r)} others={(rows ?? []).filter(x => x.id !== r.id && x.data.paths.team && !matesOf(r).includes(x))}

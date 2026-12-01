@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/admin-password"
 import { parseStatusChange } from "@/lib/cast"
-import { setPayment, setStatus } from "@/lib/cast-store"
+import { deletePrihlaska, setPayment, setStatus } from "@/lib/cast-store"
 import { isIsoDate } from "@/lib/character-doc"
 import { runExists } from "@/lib/spis-store"
 
@@ -35,6 +35,21 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return new Response("Bad request", { status: 400 })
   } catch (err) {
     console.error("[priprava/prihlasky/[id] POST]", err)
+    return new Response("Server error", { status: 500 })
+  }
+}
+
+// DELETE /api/priprava/prihlasky/[id]   smaže přihlášku (duplikát, troll, test)
+export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+  try {
+    const id = Number((await params).id)
+    if (!Number.isInteger(id) || id <= 0) return new Response("Neplatná přihláška", { status: 400 })
+    if (!(await deletePrihlaska(id))) return new Response("Přihláška neexistuje", { status: 404 })
+    return new Response(null, { status: 204 })
+  } catch (err) {
+    console.error("[priprava/prihlasky/[id] DELETE]", err)
     return new Response("Server error", { status: 500 })
   }
 }

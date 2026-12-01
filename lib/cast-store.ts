@@ -150,6 +150,19 @@ export async function setStatus(id: number, status: CastStatus, runId: number | 
   return true
 }
 
+/** Smaže přihlášku se vším, co k ní patří (postava, fotka, maily). Duplikáty a trollové. */
+export async function deletePrihlaska(id: number): Promise<boolean> {
+  await ensureCastTables()
+  const [rows] = await sql.transaction([
+    sql`DELETE FROM prihlasky WHERE id = ${id} RETURNING id`,
+    sql`DELETE FROM run_cast WHERE prihlaska_id = ${id}`,
+    sql`DELETE FROM player_photos WHERE prihlaska_id = ${id}`,
+    sql`DELETE FROM mail_log WHERE prihlaska_id = ${id}`,
+    dissolveSingles(),
+  ])
+  return rows.length > 0
+}
+
 export async function setPayment(id: number, paidAt: string | null, note: string | null): Promise<boolean> {
   await ensureCastTables()
   const rows = await sql`UPDATE prihlasky SET paid_at = ${paidAt}, payment_note = ${note} WHERE id = ${id} RETURNING id`

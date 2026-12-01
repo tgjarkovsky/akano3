@@ -624,7 +624,7 @@ tr:nth-child(n+41) .mask-blip-rose { animation:none; }
   background-color: var(--c-input); border: 1px solid var(--c-input-border); border-radius: 6px;
   color: var(--c-text-muted); font-size: 0.78rem; cursor: pointer;
 }
-.circle-select { color: var(--c-text); font-size: 0.84rem; min-height: 34px; }
+.circle-select { color: var(--c-text); font-size: 0.84rem; min-height: 34px; color-scheme: light dark; }
 .role-select {
   width: 100%; min-height: 28px; padding: 0 6px;
   background-color: var(--c-input); border: 1px solid var(--c-input-border); border-radius: 6px;
