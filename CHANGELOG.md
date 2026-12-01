@@ -1,3 +1,5 @@
+## [2026-12-01] - Favicon: celá aplikace včetně přihlášky má v záložce kruhové logo „3“ (app/icon.png) místo výchozí ikony Next.js.
+
 ## [2026-12-01] - Přihláška: kdo se hlásí sólo i za tým, jede i bez týmu (volba „Bez nich nejedu“ se mu neukáže, server ukládá solo = true); souhrn u postav, jednotek a kruhů ukazuje i počet voleb na „Klidně“ a řádek postav se při týmu jmenuje „Postavy mimo tým“.
 
 ## [2026-12-01] - Přihláška podle poznámek designérky: čísla kroků v okrových rámečcích s černým písmem; rozbalovací boxy petrolejové s bílým textem v plné velikosti a nadpisem v Inknut Antiqua; hover tlačítek ve spodní liště petrolejový s bílým okrajem; všechny štítky na kartách rudé s bílým textem; graf v souhrnu rudý (hodně chci) a petrolejový (klidně) s rudým okrajem.
