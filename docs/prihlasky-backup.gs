@@ -1,0 +1,28 @@
+// Záložní kopie přihlášek: Apps Script vázaný na Google Sheet.
+//
+// Nastavení:
+// 1. V Sheetu Rozšíření → Apps Script, vlož tento soubor.
+// 2. Nastavení projektu → Vlastnosti skriptu: přidej SECRET (stejná hodnota jako PRIHLASKA_BACKUP_SECRET).
+// 3. Nasadit → Nové nasazení → Webová aplikace, spouštět jako: já, přístup: kdokoli.
+// 4. URL nasazení dej do PRIHLASKA_BACKUP_URL (Vercel env + .env.local).
+//
+// Každé odeslání i úprava přihlášky přidá řádek do listu „Přihlášky“.
+
+const HEADER = ["čas", "typ", "id", "jméno", "příjmení", "přezdívka", "e-mail", "telefon", "data"]
+
+function doPost(e) {
+  const body = JSON.parse(e.postData.contents)
+  const secret = PropertiesService.getScriptProperties().getProperty("SECRET")
+  if (!secret || body.secret !== secret) return ContentService.createTextOutput("forbidden")
+  const lock = LockService.getScriptLock()
+  lock.waitLock(10000)
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet()
+    const sheet = ss.getSheetByName("Přihlášky") || ss.insertSheet("Přihlášky")
+    if (sheet.getLastRow() === 0) sheet.appendRow(HEADER)
+    sheet.appendRow(body.row)
+  } finally {
+    lock.releaseLock()
+  }
+  return ContentService.createTextOutput("ok")
+}

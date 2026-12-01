@@ -129,11 +129,11 @@ const rowTo = (r: Record<string, unknown>): StoredPrihlaska => ({
   id: r.id as number, createdAt: iso(r.created_at), updatedAt: iso(r.updated_at), edits: r.edits as number, data: r.data as Prihlaska,
 })
 
-export async function createPrihlaska(data: Prihlaska): Promise<string> {
+export async function createPrihlaska(data: Prihlaska): Promise<{ token: string; id: number }> {
   await ensurePrihlaskaTables()
   const token = newToken()
-  await sql`INSERT INTO prihlasky (token, data) VALUES (${token}, ${JSON.stringify(data)}::jsonb)`
-  return token
+  const [row] = await sql`INSERT INTO prihlasky (token, data) VALUES (${token}, ${JSON.stringify(data)}::jsonb) RETURNING id`
+  return { token, id: row.id as number }
 }
 
 export async function getPrihlaskaByToken(token: string): Promise<StoredPrihlaska | null> {
@@ -142,13 +142,14 @@ export async function getPrihlaskaByToken(token: string): Promise<StoredPrihlask
   return row ? rowTo(row) : null
 }
 
-export async function updatePrihlaska(token: string, data: Prihlaska): Promise<boolean> {
+/** Vrací id upravené přihlášky, nebo null když token neplatí. */
+export async function updatePrihlaska(token: string, data: Prihlaska): Promise<number | null> {
   await ensurePrihlaskaTables()
   const rows = await sql`
     UPDATE prihlasky SET data = ${JSON.stringify(data)}::jsonb, updated_at = NOW(), edits = edits + 1
     WHERE token = ${token} RETURNING id
   `
-  return rows.length > 0
+  return rows.length ? (rows[0].id as number) : null
 }
 
 /** Všechny přihlášky pro Přípravu, nejnovější první. Token se nevrací. */

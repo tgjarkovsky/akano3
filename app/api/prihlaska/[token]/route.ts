@@ -1,4 +1,5 @@
 import { parsePrihlaska, canEdit } from "@/lib/prihlaska"
+import { backupPrihlaska } from "@/lib/prihlaska-backup"
 import { updatePrihlaska, isPrihlaskaToken, PRIHLASKA_IDS } from "@/lib/prihlaska-store"
 
 export const dynamic = "force-dynamic"
@@ -15,7 +16,9 @@ export async function PUT(req: Request, { params }: { params: Promise<{ token: s
     if (raw.length > MAX_BODY) return new Response("Přihláška je příliš velká.", { status: 413 })
     const parsed = parsePrihlaska(JSON.parse(raw || "null"), PRIHLASKA_IDS)
     if (!parsed.ok) return new Response(parsed.error, { status: 400 })
-    if (!(await updatePrihlaska(token, parsed.value))) return new Response("Odkaz neplatí.", { status: 404 })
+    const id = await updatePrihlaska(token, parsed.value)
+    if (id === null) return new Response("Odkaz neplatí.", { status: 404 })
+    await backupPrihlaska("edit", id, parsed.value)
     return Response.json({ ok: true })
   } catch (err) {
     if (err instanceof SyntaxError) return new Response("Neplatná přihláška.", { status: 400 })

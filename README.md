@@ -27,6 +27,7 @@ Next.js (App Router), React, TypeScript, Tailwind CSS + shadcn/ui, Neon serverle
 ```bash
 npm install
 # .env.local: DATABASE_URL (Neon Postgres), ADMIN_TOKEN
+# volitelně PRIHLASKA_BACKUP_URL + PRIHLASKA_BACKUP_SECRET: záloha přihlášek do Google Sheetu (docs/prihlasky-backup.gs)
 npm run dev
 ```
 
