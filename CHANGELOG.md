@@ -1,3 +1,5 @@
+## [2026-12-01] - Přihláška: ukázka pohledu přijatého hráče na /prihlaska/ukazka (blok „Tvůj běh“ nad vyplněnou přihláškou, vymyšlená data, jen ke čtení).
+
 ## [2026-12-01] - Favicon: celá aplikace včetně přihlášky má v záložce kruhové logo „3“ (app/icon.png) místo výchozí ikony Next.js.
 
 ## [2026-12-01] - Přihláška: kdo se hlásí sólo i za tým, jede i bez týmu (volba „Bez nich nejedu“ se mu neukáže, server ukládá solo = true); souhrn u postav, jednotek a kruhů ukazuje i počet voleb na „Klidně“ a řádek postav se při týmu jmenuje „Postavy mimo tým“.
