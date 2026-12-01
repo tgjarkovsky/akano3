@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     let sent = 0, skipped = 0, failed = 0
     for (const t of await getMailTargets(ids)) {
       const runId = t.runId
-      const vars: Record<string, string> = { jmeno: greetingName(t.data), odkaz: `${origin}/prihlaska/${t.token}` }
+      const vars: Record<string, string> = { jmeno: greetingName(t.data), odkaz: `${origin}/${b.templateId === "neprijeti" ? "prihlaska" : "karta"}/${t.token}` }
       if (b.templateId === "neprijeti") {
         if (!getsRejection(t.status)) { skipped++; continue }
         vars.nahradnik = substituteText(t.data.substitute)

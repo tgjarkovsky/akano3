@@ -430,6 +430,24 @@ export async function castPhotos(runId: number): Promise<Map<string, string>> {
   return new Map(rows.map(r => [r.character_id as string, iso(r.uploaded_at)!]))
 }
 
+export type CastMember = { characterId: string; playerName: string; photoAt: string | null }
+
+/** Obsazení běhu se zveřejněným obsazením: postava, jméno hráče, čas nahrání fotky. */
+export async function getRunCast(runId: number): Promise<CastMember[]> {
+  await ensureCastTables()
+  const rows = await sql`
+    SELECT c.character_id, p.data, f.uploaded_at FROM run_cast c
+    JOIN runs r ON r.id = c.run_id AND r.cast_published_at IS NOT NULL
+    JOIN prihlasky p ON p.id = c.prihlaska_id
+    LEFT JOIN player_photos f ON f.prihlaska_id = c.prihlaska_id
+    WHERE c.run_id = ${runId}
+  `
+  return rows.map(r => {
+    const d = r.data as Prihlaska
+    return { characterId: r.character_id as string, playerName: d.nickname || d.firstName, photoAt: iso(r.uploaded_at) }
+  })
+}
+
 /** Odpověď s fotkou; soukromá cache, ať ji nesdílí proxy. */
 export function photoResponse(p: Photo): Response {
   return new Response(new Uint8Array(p.bytes), {

@@ -1,3 +1,5 @@
+## [2026-12-01] - Karta hráče na /karta/<token> (stejný token jako přihláška): postava, platba, fotka, obsazení běhu s fotkami spoluhráčů a odkaz na zveřejněný spis. Přihláška přijatého hráče po zveřejnění obsazení přesměruje na Kartu; maily o přijetí a upomínka odkazují na Kartu; ukázka /prihlaska/ukazka smazaná.
+
 ## [2026-12-01] - Přihláška: ukázka pohledu přijatého hráče na /prihlaska/ukazka (blok „Tvůj běh“ nad vyplněnou přihláškou, vymyšlená data, jen ke čtení).
 
 ## [2026-12-01] - Favicon: celá aplikace včetně přihlášky má v záložce kruhové logo „3“ (app/icon.png) místo výchozí ikony Next.js.

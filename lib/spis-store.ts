@@ -338,6 +338,16 @@ export async function publishedRunOfSpis(token: string): Promise<number | null> 
   return r ? r.run_id as number : null
 }
 
+/** Token zveřejněného spisu postavy v běhu, jinak null (odkaz z Karty hráče). */
+export async function publishedSpisToken(runId: number, characterId: string): Promise<string | null> {
+  await ensureSpisTables()
+  const [r] = await sql`
+    SELECT l.token FROM doc_links l JOIN run_docs d ON d.run_id = l.run_id AND d.published_at IS NOT NULL
+    WHERE l.run_id = ${runId} AND l.character_id = ${characterId}
+  `
+  return r ? r.token as string : null
+}
+
 export async function runExists(runId: number): Promise<boolean> {
   const rows = await sql`SELECT 1 FROM runs WHERE id = ${runId}`
   return rows.length > 0

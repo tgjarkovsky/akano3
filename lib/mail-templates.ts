@@ -48,7 +48,7 @@ Akano3`,
       { key: "jmeno", label: "Přezdívka, jinak křestní jméno", sample: "Terka" },
       { key: "postava", label: "Jméno postavy", sample: "Aiko Takeda" },
       { key: "beh", label: "Běh a jeho termín", sample: "1. běh, 22.–25. července 2027" },
-      { key: "odkaz", label: "Tajný odkaz přihlášky (postava, platba, fotka)", sample: "https://akano3.cz/prihlaska/ukazkovy-odkaz-123456" },
+      { key: "odkaz", label: "Tajný odkaz na Kartu hráče (postava, platba, fotka, obsazení)", sample: "https://akano3.cz/karta/ukazkovy-odkaz-123456" },
       { key: "kontakt", label: "Kontaktní e-mail", sample: MAIL_CONTACT },
     ],
     subject: "Akano3: jedeš! Tvoje postava je {{postava}}",
@@ -56,7 +56,7 @@ Akano3`,
 
 máme radost: na Akano3 jedeš, a to na **{{beh}}**. Tvoje postava je **{{postava}}**.
 
-Na odkazu své přihlášky teď uvidíš svou postavu a stav platby a nahraješ tam svou fotku, ať tě spoluhráči poznají:
+Na své Kartě hráče uvidíš postavu, stav platby a obsazení celého běhu. Nahraj tam svou fotku, ať tě spoluhráči poznají. Později tam najdeš i odkaz na spis postavy:
 
 {{odkaz}}
 
@@ -71,7 +71,7 @@ Akano3`,
     vars: [
       { key: "jmeno", label: "Přezdívka, jinak křestní jméno", sample: "Terka" },
       { key: "chybi", label: "Co chybí („zaplatit hru a nahrát fotku“)", sample: "zaplatit hru a nahrát fotku" },
-      { key: "odkaz", label: "Tajný odkaz přihlášky", sample: "https://akano3.cz/prihlaska/ukazkovy-odkaz-123456" },
+      { key: "odkaz", label: "Tajný odkaz na Kartu hráče", sample: "https://akano3.cz/karta/ukazkovy-odkaz-123456" },
       { key: "kontakt", label: "Kontaktní e-mail", sample: MAIL_CONTACT },
     ],
     subject: "Akano3: ještě ti chybí {{chybi}}",
@@ -79,7 +79,7 @@ Akano3`,
 
 připomínáme, že před hrou ti ještě zbývá **{{chybi}}**.
 
-Stav platby a nahrání fotky najdeš na odkazu své přihlášky:
+Stav platby a nahrání fotky najdeš na své Kartě hráče:
 
 {{odkaz}}
 

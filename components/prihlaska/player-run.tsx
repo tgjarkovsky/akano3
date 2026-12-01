@@ -4,8 +4,8 @@ import React, { useRef, useState } from "react"
 import { PHOTO_MAX_BYTES } from "@/lib/cast"
 import { MAIL_CONTACT } from "@/lib/mail-templates"
 
-// Blok „Tvůj běh“ nad přihláškou: postava, stav platby a fotka hráče.
-// Ukáže se jen po zveřejnění obsazení běhu (app/prihlaska/[token]/page.tsx).
+// Blok „Tvůj běh“ na Kartě hráče: postava, stav platby a fotka hráče.
+// Ukáže se jen po zveřejnění obsazení běhu (app/karta/[token]/page.tsx).
 
 export type PlayerRunInfo = {
   runName: string
