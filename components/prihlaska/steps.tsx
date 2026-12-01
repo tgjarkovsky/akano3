@@ -237,10 +237,12 @@ export function Team({ draft: d, update }: StepProps) {
     <p className="pr-hint" style={{ marginTop: -4, marginBottom: 10 }}>
       Přihlášené losujeme po jednom. Když vylosujeme celou trojici, hrajete spolu; pokud vylosujeme dva z vás, přibereme i vašeho přihlášeného třetího. Když vylosujeme jen tebe, tým se nedoplňuje.
     </p>
-    <Choices name="solo" value={t.solo} disabled={readOnly} onChange={v => setTeam({ solo: v })} options={[
-      { value: false, label: "Bez nich nejedu", sub: "Moje místo přejde na dalšího vylosovaného." },
-      { value: true, label: "Pojedu i bez nich", sub: d.paths.student ? "Dostanu jinou studentskou postavu podle svých voleb." : "V dalším kroku si projdu i ostatní studentské postavy." },
-    ]} />
+    {d.paths.student
+      ? <p className="pr-okline">Hlásíš se i za studentskou postavu sólo, takže pojedeš i bez nich a dostaneš jinou postavu podle svých voleb.</p>
+      : <Choices name="solo" value={t.solo} disabled={readOnly} onChange={v => setTeam({ solo: v })} options={[
+          { value: false, label: "Bez nich nejedu", sub: "Moje místo přejde na dalšího vylosovaného." },
+          { value: true, label: "Pojedu i bez nich", sub: "V dalším kroku si projdu i ostatní studentské postavy." },
+        ]} />}
     <div className="pr-section"><h2>Týmy</h2><span className="pr-label">{count ? `vybráno ${count}` : "zatím žádný"}</span></div>
     <p className="pr-hint" style={{ marginTop: -4 }}>U každého týmu, do kterého se hlásíte, klikni na postavu, kterou bys hrál(a).{other && ` Hraješ jen ${other} postavy, ostatní vybrat nejde.`}</p>
     <div className="pr-teams">
@@ -464,14 +466,19 @@ export function Summary({ draft: d, update, goTo }: StepProps & { goTo: (s: Step
         <div><dt>Tým</dt><dd>
           s: {d.team.mates || "—"}<br />
           {Object.entries(d.team.picks).map(([t, c]) => `${catalog.teams.find(x => x.id === t)?.name}: ${catalog.characters.find(x => x.id === c)?.name ?? "nevybráno"}`).join(" · ") || "žádný tým"}<br />
-          {d.team.solo === null ? "" : d.team.solo ? "Když vylosují jen mě, pojedu i bez nich." : "Bez nich nejedu."}
+          {d.paths.student || d.team.solo ? "Když vylosují jen mě, pojedu i bez nich." : d.team.solo === false ? "Bez nich nejedu." : ""}
         </dd>{edit("tym")}</div>
       )}
       {kinds.map(k => {
         const y = names(k, "yes"), n = names(k, "no")
+        // „Klidně“ je výchozí; bez počtu by to vypadalo, že hráč nic nevybral.
+        const ok = entries(k).length - y.length - n.length
         return (
-          <div key={k}><dt>{KIND_LABELS[k]}</dt><dd>
-            {y.length ? <span className="pr-sum-yes">★ {y.join(", ")}</span> : "bez silného přání"}
+          <div key={k}><dt>{KIND_LABELS[k]}{k === "character" && d.paths.team && " mimo tým"}</dt><dd>
+            {y.length > 0 && <span className="pr-sum-yes">★ {y.join(", ")}</span>}
+            {y.length > 0 && ok > 0 && <br />}
+            {ok > 0 && `klidně: ${ok === entries(k).length ? "všechny" : `${y.length ? "dalších " : ""}${ok}`}`}
+            {!y.length && !ok && "vše vyřazeno"}
             {n.length > 0 && <><br /><span className="pr-sum-no">{n.join(", ")}</span></>}
           </dd>{edit(STEP_OF[k])}</div>
         )

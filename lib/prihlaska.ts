@@ -120,7 +120,8 @@ function parsePrefs(raw: unknown, ids: PrihlaskaIds): Ok<Prefs> | Err {
   return { ok: true, value: out }
 }
 
-function parseTeam(raw: unknown, ids: PrihlaskaIds): Ok<Prihlaska["team"]> | Err {
+/** student: hlásí se i sólo, takže když vylosujeme jen jeho, jede i bez týmu */
+function parseTeam(raw: unknown, ids: PrihlaskaIds, student: boolean): Ok<Prihlaska["team"]> | Err {
   if (!isObj(raw)) return { ok: false, error: "Vyplň údaje o týmu." }
   const mates = text(raw.mates, "Spoluhráče", 300, true)
   if (!mates.ok) return mates
@@ -133,6 +134,7 @@ function parseTeam(raw: unknown, ids: PrihlaskaIds): Ok<Prihlaska["team"]> | Err
     picks[teamId] = who
   }
   if (Object.keys(picks).length === 0) return { ok: false, error: "Vyber aspoň jeden tým." }
+  if (student) return { ok: true, value: { mates: mates.value, solo: true, picks } }
   if (typeof raw.solo !== "boolean") return { ok: false, error: "Vyber, co když vylosují jen tebe." }
   return { ok: true, value: { mates: mates.value, solo: raw.solo, picks } }
 }
@@ -159,7 +161,7 @@ export function parsePrihlaska(raw: unknown, ids: PrihlaskaIds): Ok<Prihlaska> |
   if (!oneOf(raw.genderPref, GENDER_CHOICES)) return { ok: false, error: "Vyber, jaké postavy chceš hrát." }
   let team: Prihlaska["team"] = { mates: "", solo: false, picks: {} }
   if (paths.team) {
-    const t = parseTeam(raw.team, ids); if (!t.ok) return t
+    const t = parseTeam(raw.team, ids, paths.student); if (!t.ok) return t
     team = t.value
   }
   const prefs = parsePrefs(raw.prefs, ids); if (!prefs.ok) return prefs

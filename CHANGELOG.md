@@ -1,3 +1,5 @@
+## [2026-12-01] - Přihláška: kdo se hlásí sólo i za tým, jede i bez týmu (volba „Bez nich nejedu“ se mu neukáže, server ukládá solo = true); souhrn u postav, jednotek a kruhů ukazuje i počet voleb na „Klidně“ a řádek postav se při týmu jmenuje „Postavy mimo tým“.
+
 ## [2026-12-01] - Přihláška podle poznámek designérky: čísla kroků v okrových rámečcích s černým písmem; rozbalovací boxy petrolejové s bílým textem v plné velikosti a nadpisem v Inknut Antiqua; hover tlačítek ve spodní liště petrolejový s bílým okrajem; všechny štítky na kartách rudé s bílým textem; graf v souhrnu rudý (hodně chci) a petrolejový (klidně) s rudým okrajem.
 
 ## [2026-12-01] - Přihláška: v kroku Tým čtečka medailonku neukazuje volbu ★/Klidně/✕ (postava se vybírá jen v kartě týmu); pevně dané prvky (◆) jsou vždy u postav, ne v hlavičce týmu; hvězdička povinné otázky „Za co se hlásíš?“ je v nadpisu.

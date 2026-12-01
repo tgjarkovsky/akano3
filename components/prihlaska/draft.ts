@@ -96,7 +96,7 @@ export function stepError(step: StepId, d: Draft): string | null {
   }
   if (step === "tym") {
     if (!d.team.mates.trim()) return "Napiš, s kým se hlásíš."
-    if (d.team.solo === null) return "Vyber, co když vylosují jen tebe."
+    if (d.team.solo === null && !d.paths.student) return "Vyber, co když vylosují jen tebe."
     const picks = Object.values(d.team.picks)
     if (picks.length === 0) return "Vyber aspoň jeden tým: klikni na postavu, kterou bys v něm hrál(a)."
   }
