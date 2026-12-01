@@ -1498,7 +1498,7 @@ textarea.pr-input { min-height: 110px; resize: vertical; line-height: 1.5; }
   .pr-reader-tri { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 }
 
-.pr-bar { position: fixed; z-index: 14; left: 0; right: 0; bottom: 0; background: var(--p-desk); color: var(--p-white); padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.pr-bar { position: fixed; z-index: 14; left: 0; right: 0; bottom: 0; background: var(--p-desk); border-top: 2px solid var(--p-white); color: var(--p-white); padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
 .pr-bar-in { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pr-tally { font-size: 0.9rem; display: flex; gap: 6px 14px; flex-wrap: wrap; min-width: 0; }
 .pr-tally-low { background: var(--p-ochre); color: var(--p-black); padding: 2px 8px; }
