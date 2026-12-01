@@ -478,7 +478,7 @@ export function Summary({ draft: d, update, goTo }: StepProps & { goTo: (s: Step
       })}
     </dl>
     {kinds.length > 0 && <>
-      <div className="pr-section"><h2>Jaké možnosti necháváš otevřené</h2><span className="pr-label">★ hodně chci · ▬ klidně · zbytek vyřazeno</span></div>
+      <div className="pr-section"><h2>Jaké možnosti necháváš otevřené</h2><span className="pr-label"><span className="pr-key-yes">■</span> hodně chci · <span className="pr-key-ok">■</span> klidně · zbytek vyřazeno</span></div>
       <div className="pr-meter">
         {kinds.map(k => {
           const c = openCount(prefs, k, entries(k).map(e => e.id))

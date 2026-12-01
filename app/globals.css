@@ -1273,7 +1273,7 @@ button.kn-tile { width: 100%; height: 100%; text-align: left; cursor: pointer; f
 .pr-steps::-webkit-scrollbar { display: none; }
 .pr-step { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 0; border-radius: 0; background: none; cursor: pointer;
   font-family: var(--font-display); font-size: 0.82rem; line-height: 1; color: var(--p-white); }
-.pr-step-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1px solid var(--p-white); font-family: var(--font-sans); font-size: 0.75rem; line-height: 1; }
+.pr-step-n { display: inline-grid; place-items: center; width: 20px; height: 20px; background: var(--p-ochre); color: var(--p-black); border: 1px solid var(--p-ochre); font-family: var(--font-sans); font-size: 0.75rem; line-height: 1; }
 .pr-step:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pr-step[aria-current="step"] { color: var(--p-black); background: var(--p-ochre); text-decoration: none; }
 .pr-step[aria-current="step"] .pr-step-n { background: var(--p-red); color: var(--p-white); border-color: var(--p-red); }
@@ -1286,7 +1286,10 @@ button.kn-tile { width: 100%; height: 100%; text-align: left; cursor: pointer; f
 .pr-section h2 { font-size: 1.25rem; }
 .pr-hint { font-size: 0.9rem; margin: 6px 0 0; max-width: 64ch; }
 .pr-note { border: 1px dashed var(--p-black); padding: 12px 14px; font-size: 0.95rem; margin: 16px 0 0; max-width: 72ch; }
-details.pr-note summary { cursor: pointer; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+/* rozbalovací box: petrolejová plocha, bílý text v plné velikosti */
+details.pr-note { background: var(--p-teal); color: var(--p-white); border: 0; font-size: 1rem; }
+details.pr-note summary { cursor: pointer; font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.04em; }
+details.pr-note :focus-visible { outline-color: var(--p-white); }
 details.pr-note[open] summary { margin-bottom: 8px; }
 
 .pr-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px 18px; margin-top: 18px; }
@@ -1364,8 +1367,7 @@ textarea.pr-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 .pr-sheet { overflow-x: clip; }
 .pr-excerpt { margin: 0; font-size: 0.92rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .pr-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.pr-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 7px; border: 1px solid var(--p-black); }
-.pr-chip-fixed { background: var(--p-black); color: var(--p-white); }
+.pr-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 7px; background: var(--p-red); color: var(--p-white); }
 .pr-read { align-self: flex-start; background: none; border: 0; padding: 4px 0; cursor: pointer; font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-ink); text-decoration: underline; text-underline-offset: 3px; }
 .pr-facts-inline { margin: 0; font-size: 0.86rem; }
 
@@ -1508,9 +1510,10 @@ textarea.pr-input { min-height: 110px; resize: vertical; line-height: 1.5; }
   font-family: var(--font-display); font-size: 0.9rem; line-height: 1; }
 .pr-btn:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--p-black); }
 .pr .pr-btn-primary, .pr .pr-btn-accent { background: var(--p-teal); border-color: var(--p-teal); color: var(--p-white); }
-/* ve spodní liště na rudé: vedlejší bílou linkou, hlavní okrovou plochou */
+/* ve spodní liště na rudé: vedlejší bílou linkou, hlavní okrovou plochou.
+   Hover petrolejový; bílý okraj ho odděluje od rudé (manuál: rudá a petrolejová mají malý kontrast). */
 .pr-bar .pr-btn { border-color: var(--p-white); color: var(--p-white); }
-.pr-bar .pr-btn:hover:not(:disabled), .pr .pr-bar .pr-btn-primary:hover:not(:disabled), .pr .pr-bar .pr-btn-accent:hover:not(:disabled) { background: var(--p-white); border-color: var(--p-white); color: var(--p-black); box-shadow: none; }
+.pr-bar .pr-btn:hover:not(:disabled), .pr .pr-bar .pr-btn-primary:hover:not(:disabled), .pr .pr-bar .pr-btn-accent:hover:not(:disabled) { background: var(--p-teal); border-color: var(--p-white); color: var(--p-white); box-shadow: none; }
 .pr .pr-bar .pr-btn-primary, .pr .pr-bar .pr-btn-accent { background: var(--p-ochre); border-color: var(--p-ochre); color: var(--p-black); }
 .pr-btn:disabled { opacity: 0.35; cursor: default; }
 /* Inknut je široký: na telefonu užší tlačítka, ať se „Odeslat přihlášku“ vejde vedle „Zpět“. */
@@ -1532,10 +1535,13 @@ textarea.pr-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 .pr-meter { display: grid; gap: 8px; margin-top: 16px; }
 .pr-meter-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 64px; gap: 10px; align-items: center; }
 .pr-meter-row > span { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
-.pr-track { height: 10px; border: 1px solid var(--p-black); overflow: hidden; display: flex; }
+/* graf v rudé (vědomá výjimka z „linky černé nebo bílé“, přání designérky) */
+.pr-track { height: 10px; border: 1px solid var(--p-red); overflow: hidden; display: flex; }
 .pr-track i { display: block; height: 100%; }
 .pr-track-yes { background: var(--p-red); }
-.pr-track-ok { background: var(--p-black); }
+.pr-track-ok { background: var(--p-teal); }
+.pr-key-yes { color: var(--p-red); }
+.pr-key-ok { color: var(--p-teal); }
 .pr-meter-row output { font-size: 0.75rem; text-align: right; font-variant-numeric: tabular-nums; }
 .pr-linkbox { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .pr-linkbox code { flex: 1 1 260px; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 11px 12px; border: 1px dashed var(--p-black); background: var(--p-field); font-family: var(--font-sans); font-size: 0.85rem; user-select: all; }
