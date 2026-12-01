@@ -6,16 +6,16 @@ import {
   RUN_CHOICES, SUBSTITUTE_CHOICES, NEWSLETTER_CHOICES, GENDER_CHOICES, KIND_LABELS, EDIT_UNTIL,
   findConflicts, fitsGender, openCount, prefOf, type Pref, type PrefKind,
 } from "@/lib/prihlaska"
-import { activeSteps, entriesOf, genderMark, onCard, showsCharacters, visibleEntries, type Draft, type StepId } from "./draft"
+import { activeSteps, entriesOf, genderMark, showsCharacters, visibleEntries, type Draft, type StepId } from "./draft"
 import { PrefCard, Motto, usePr } from "./parts"
 
 // Obsah jednotlivých kroků přihlášky.
 
 type StepProps = { draft: Draft; update: (fn: (d: Draft) => Draft) => void }
 
-export function Head({ title, lead }: { title: string; lead?: React.ReactNode }) {
+export function Head({ title, lead, required }: { title: string; lead?: React.ReactNode; required?: boolean }) {
   return <>
-    <h1>{title}</h1>
+    <h1>{title}{required && <span className="pr-req"> *</span>}</h1>
     {lead && <p className="pr-lead">{lead}</p>}
   </>
 }
@@ -162,7 +162,7 @@ export function Paths({ draft: d, update }: StepProps) {
   }))
   const next = activeSteps(d).slice(3, -1).map(s => s.label)
   return <>
-    <Head title="Za co se hlásíš?" lead={<>Zaškrtni aspoň jednu možnost, zároveň však klidně všechny, které tě lákají.<span className="pr-req"> *</span></>} />
+    <Head title="Za co se hlásíš?" required lead="Zaškrtni aspoň jednu možnost, zároveň však klidně všechny, které tě lákají." />
     <div className="pr-paths">
       {path("student", "Studentská postava, sólo", "Hlásíš se sám za sebe. U každé postavy řekneš, jestli ji chceš hrát.", "30 postav")}
       {path("team", "Studentská postava, jako tým", "Hlásíte se ve třech na celý tým. Každý vyplní vlastní přihlášku a vybere, koho z týmu by hrál.", "10 týmů")}
@@ -303,9 +303,6 @@ export function Characters({ howTo }: { howTo?: boolean }) {
       const members = visible.filter(c => c.teamId === team.id)
       const playable = members.filter(c => fits.has(c.id))
       if (!playable.length) return null
-      // Pevně dané prvky, které má celý tým, patří do hlavičky, ne na každou kartu.
-      const all = catalog.characters.filter(c => c.teamId === team.id)
-      const shared = (all[0]?.fixed ?? []).filter(f => onCard(f) && all.every(c => c.fixed?.includes(f)))
       const allNo = playable.every(c => prefOf(prefs, "character", c.id) === "no")
       return (
         <section key={team.id} className="pr-team">
@@ -316,12 +313,9 @@ export function Characters({ howTo }: { howTo?: boolean }) {
               ? <button type="button" className="pr-mini" onClick={() => bulk(team.id, "ok")}>Vrátit tým na klidně</button>
               : <button type="button" className="pr-mini" onClick={() => bulk(team.id, "no")}>✕ Nechci nikoho z týmu</button>)}
           </div>
-          <div className="pr-team-meta">
-            {shared.map(f => <span key={f} className="pr-chip pr-chip-fixed" title="Pevně dané celému týmu">◆ {f}</span>)}
-            {team.themes.length > 0 && <span className="pr-themes">Témata: {team.themes.join(", ")}</span>}
-          </div>
+          {team.themes.length > 0 && <div className="pr-team-meta"><span className="pr-themes">Témata: {team.themes.join(", ")}</span></div>}
           {team.body && <div className="pr-team-text"><SpisText body={team.body} /></div>}
-          <div className="pr-grid">{members.map(c => <PrefCard key={c.id} kind="character" entry={c} list={list} shared={shared} inactive={!fits.has(c.id)} />)}</div>
+          <div className="pr-grid">{members.map(c => <PrefCard key={c.id} kind="character" entry={c} list={list} inactive={!fits.has(c.id)} />)}</div>
         </section>
       )
     })}

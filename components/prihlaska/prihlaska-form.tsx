@@ -198,7 +198,7 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true, above 
           </main>
           {reader && <>
             <div className="pr-scrim" onClick={closeReader} />
-            <Reader state={reader} onClose={closeReader}
+            <Reader state={reader} onClose={closeReader} teamStep={step === "tym"}
               onMove={(id, kind, list) => setReader(r => r && ({ kind: kind ?? r.kind, id, list: list ?? r.list }))} />
           </>}
         </div>

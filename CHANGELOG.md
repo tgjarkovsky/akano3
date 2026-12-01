@@ -1,3 +1,5 @@
+## [2026-12-01] - Přihláška: v kroku Tým čtečka medailonku neukazuje volbu ★/Klidně/✕ (postava se vybírá jen v kartě týmu); pevně dané prvky (◆) jsou vždy u postav, ne v hlavičce týmu; hvězdička povinné otázky „Za co se hlásíš?“ je v nadpisu.
+
 ## [2026-12-01] - Přihláška: spodní lišta s tlačítky má bílou horní linku, aby bylo vidět, že list pod ní pokračuje a dá se scrollovat.
 
 ## [2026-12-01] - Přihlášky v Přípravě: stav se přepíná tlačítky (Nová / Přijat / Náhradník / Nejede) místo selectu; křížek na konci řádku smaže přihlášku po potvrzení (i s postavou, fotkou a záznamem o mailech). Selecty mají tmavý nativní popup.

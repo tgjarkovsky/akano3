@@ -66,15 +66,13 @@ export const OffNote = ({ gender, circle }: { gender?: "m" | "f" | null; circle?
 const ONLY: Record<string, string> = { f: "jen ženské postavy", m: "jen mužské postavy" }
 
 /** Karta s výňatkem medailonku, štítky a volbou. Klik na jméno nebo výňatek otevře čtečku. */
-export function PrefCard({ kind, entry, list, inactive, shared, children }: {
+export function PrefCard({ kind, entry, list, inactive, children }: {
   kind: PrefKind
   entry: KindEntry
   /** pořadí pro šipky ve čtečce */
   list: string[]
   /** postava mimo hráčovu volbu genderu: jen ke čtení, bez volby */
   inactive?: boolean
-  /** pevně dané prvky, které už ukazuje hlavička týmu */
-  shared?: string[]
   children?: React.ReactNode
 }) {
   const { catalog, prefs, openReader } = usePr()
@@ -85,7 +83,7 @@ export function PrefCard({ kind, entry, list, inactive, shared, children }: {
   const genderWord = kind === "adult" ? entry.facts.find(([k]) => k === "Gender")?.[1] : entry.gender === "f" ? "dívka" : entry.gender === "m" ? "chlapec" : undefined
   const role = kind === "adult" ? entry.facts.find(([k]) => k === "Role")?.[1] : undefined
   const only = kind === "circle" ? CIRCLE_ONLY_GENDER[entry.id] : undefined
-  const fixed = (entry.fixed ?? []).filter(f => onCard(f) && !shared?.includes(f))
+  const fixed = (entry.fixed ?? []).filter(f => onCard(f))
   // Specializace mají krátký popis, který se vejde celý; čtečku nepotřebují.
   const whole = kind === "specialization"
   const lead = excerpt(entry.body, 220) || entry.facts.filter(([k]) => k !== "Gender").map(([k, x]) => `${k}: ${x}`).join(" · ")

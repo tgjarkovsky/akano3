@@ -14,8 +14,10 @@ export type ReaderState = { kind: PrefKind; id: string; list: string[] }
 
 const GENDER_WORD = { m: "muž", f: "žena" } as const
 
-export function Reader({ state, onMove, onClose }: {
+export function Reader({ state, onMove, onClose, teamStep }: {
   state: ReaderState
+  /** v kroku Tým se postava vybírá v kartě týmu; ★/klidně/✕ by tu mátlo */
+  teamStep?: boolean
   onMove: (id: string, kind?: PrefKind, list?: string[]) => void
   onClose: () => void
 }) {
@@ -100,6 +102,8 @@ export function Reader({ state, onMove, onClose }: {
       <div className="pr-reader-tri">
         {(kind === "character" || kind === "adult") && !fitsGender(genderPref, kind === "adult" ? adultGender(entry) : entry.gender)
           ? <OffNote gender={kind === "adult" ? adultGender(entry) : entry.gender} />
+          : teamStep && kind === "character"
+          ? <p className="pr-hint">Postavu, kterou bys v týmu hrál(a), vybíráš kliknutím na její jméno v kartě týmu.</p>
           : <Tri kind={kind} id={id} name={entry.name} where="reader" />}
       </div>
     </section>
