@@ -7,8 +7,8 @@
 // 4. URL nasazení dej do PRIHLASKA_BACKUP_URL (Vercel env + .env.local).
 //
 // Každé odeslání i úprava přihlášky přidá řádek do listu „Přihlášky“.
-
-const HEADER = ["čas", "typ", "id", "jméno", "příjmení", "přezdívka", "e-mail", "telefon", "data"]
+// Hlavičku posílá aplikace, zapíše se do prázdného listu.
+// Po změně tohoto kódu: Nasadit → Spravovat nasazení → upravit → Nová verze.
 
 function doPost(e) {
   const body = JSON.parse(e.postData.contents)
@@ -19,7 +19,7 @@ function doPost(e) {
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet()
     const sheet = ss.getSheetByName("Přihlášky") || ss.insertSheet("Přihlášky")
-    if (sheet.getLastRow() === 0) sheet.appendRow(HEADER)
+    if (sheet.getLastRow() === 0) sheet.appendRow(body.header)
     sheet.appendRow(body.row)
   } finally {
     lock.releaseLock()

@@ -4,11 +4,9 @@ import React, { useEffect, useMemo, useState } from "react"
 import { IconDownload, IconExternalLink, IconChevronDown, IconChevronRight, IconMail, IconUsersGroup, IconX, IconCheck, IconUnlink } from "@tabler/icons-react"
 import { adminFetch, getOrganizer } from "@/lib/admin-client"
 import { downloadText } from "@/lib/download"
-import { CHARACTERS, TEAMS, UNITS, CIRCLES } from "@/lib/data"
-import { SPECIALIZATION_OPTIONS, ORIGIN_OPTIONS } from "@/lib/setup-options"
+import { nameOf } from "@/lib/prihlaska-names"
 import {
   buildPrihlaskyCsv, PREF_KINDS, KIND_LABELS, RUN_CHOICES, SUBSTITUTE_CHOICES, NEWSLETTER_CHOICES, GENDER_CHOICES,
-  type PrefKind,
 } from "@/lib/prihlaska"
 import type { StoredPrihlaska } from "@/lib/prihlaska-store"
 import { useGame } from "@/lib/game-context"
@@ -28,16 +26,6 @@ type Row = StoredPrihlaska & {
 // Obsahují osobní údaje, čte je jen Příprava. Tady se přihlášce nastavuje stav
 // (Přijat / Náhradník / Nejede) a běh; obsazení na postavy je v Obsazení.
 
-const NAMES: Record<PrefKind | "team", Map<string, string>> = {
-  adult: new Map(CHARACTERS.filter(c => c.role === "teacher").map(c => [c.id, c.name])),
-  character: new Map(CHARACTERS.map(c => [c.id, c.name])),
-  team: new Map(TEAMS.map(t => [t.id, t.name])),
-  unit: new Map(UNITS.map(u => [u.id, u.name])),
-  circle: new Map(CIRCLES.map(c => [c.id, c.name])),
-  specialization: new Map(SPECIALIZATION_OPTIONS.map(o => [o.value, o.label])),
-  origin: new Map(ORIGIN_OPTIONS.map(o => [o.value, o.label])),
-}
-const nameOf = (kind: PrefKind | "team", id: string) => NAMES[kind].get(id) ?? id
 const label = (list: readonly { value: string; label: string }[], v: string) => list.find(o => o.value === v)?.label ?? v
 const date = (iso: string) => new Date(iso).toLocaleString("cs-CZ", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })
 

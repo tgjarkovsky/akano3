@@ -1,3 +1,5 @@
+## [2026-12-01] - Záloha přihlášek do Sheetu po sloupcích jako CSV export v Přípravě (volby jmény), místo jedné buňky s JSONem
+
 ## [2026-12-01] - Přihlášky: záloha do Google Sheetu. Každé odeslání i úprava přidá řádek přes Apps Script webhook (docs/prihlasky-backup.gs, env PRIHLASKA_BACKUP_URL a PRIHLASKA_BACKUP_SECRET). Selhání zálohy přihlášku neblokuje.
 
 ## [2026-11-28] - Spis hráče jako úřední spis: bílý list s rudým hřbetem na okrové ploše, nadpisy černě, rudá v římských číslech, iniciále, kartě „Já“ a tiskovém tlačítku, pás se vzorem seigaiha (okrová na rudé) v patce titulní strany a na konci nástěnky; petrolejová jen na štítku Jen ty; v tisku rudý hřbet jen na titulní straně

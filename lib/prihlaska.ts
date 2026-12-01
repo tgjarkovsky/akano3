@@ -277,28 +277,38 @@ export function escapeCsv(value: string | number): string {
 const yesNo = (b: boolean) => (b ? "ano" : "ne")
 const labelOf = (list: readonly { value: string; label: string }[], v: string) => list.find(o => o.value === v)?.label ?? v
 
-/** Jeden řádek na přihlášku; volby jako seznamy jmen „chci moc“ a „nechci“. */
-export function buildPrihlaskyCsv(
-  rows: readonly { createdAt: string; updatedAt: string; data: Prihlaska }[],
-  nameOf: (kind: PrefKind | "team", id: string) => string,
-): string {
+export type NameOf = (kind: PrefKind | "team", id: string) => string
+
+/** Sloupce přihlášky pro export (CSV, záloha do Sheetu), bez data odeslání. */
+export const prihlaskaHeader = (): string[] => [
+  "Jméno", "Příjmení", "Přezdívka", "E-mail", "Telefon", "Běh", "Náhradník", "Newsletter",
+  "Dospělá", "Tým", "Studentská", "Rod postav", "Spoluhráči", "Bez trojice", "Týmy a postava",
+  ...PREF_KINDS.flatMap(k => [`${KIND_LABELS[k]} chci moc`, `${KIND_LABELS[k]} nechci`]),
+  "Zrakové postižení", "Poznámka k výběru", "Vzkaz",
+]
+
+/** Hodnoty k prihlaskaHeader; volby jako seznamy jmen „chci moc“ a „nechci“. */
+export function prihlaskaCells(d: Prihlaska, nameOf: NameOf): string[] {
   const names = (p: Prefs, kind: PrefKind, v: "yes" | "no") =>
     Object.entries(p[kind]).filter(([, x]) => x === v).map(([id]) => nameOf(kind, id)).join(", ")
-  const header = [
-    "Odesláno", "Upraveno", "Jméno", "Příjmení", "Přezdívka", "E-mail", "Telefon", "Běh", "Náhradník", "Newsletter",
-    "Dospělá", "Tým", "Studentská", "Rod postav", "Spoluhráči", "Bez trojice", "Týmy a postava",
-    ...PREF_KINDS.flatMap(k => [`${KIND_LABELS[k]} chci moc`, `${KIND_LABELS[k]} nechci`]),
-    "Zrakové postižení", "Poznámka k výběru", "Vzkaz",
-  ]
-  const lines = rows.map(({ createdAt, updatedAt, data: d }) => [
-    createdAt, updatedAt, d.firstName, d.lastName, d.nickname, d.email, d.phone,
+  return [
+    d.firstName, d.lastName, d.nickname, d.email, d.phone,
     labelOf(RUN_CHOICES, d.run), labelOf(SUBSTITUTE_CHOICES, d.substitute), labelOf(NEWSLETTER_CHOICES, d.newsletter),
     yesNo(d.paths.adult), yesNo(d.paths.team), yesNo(d.paths.student), labelOf(GENDER_CHOICES, d.genderPref ?? ""),
     d.team.mates, d.paths.team ? yesNo(d.team.solo) : "",
     Object.entries(d.team.picks).map(([t, c]) => `${nameOf("team", t)}: ${nameOf("character", c)}`).join(", "),
     ...PREF_KINDS.flatMap(k => [names(d.prefs, k, "yes"), names(d.prefs, k, "no")]),
     yesNo(d.visionImpaired), d.noteCasting, d.noteOrg,
-  ])
+  ]
+}
+
+/** Jeden řádek na přihlášku. */
+export function buildPrihlaskyCsv(
+  rows: readonly { createdAt: string; updatedAt: string; data: Prihlaska }[],
+  nameOf: NameOf,
+): string {
+  const header = ["Odesláno", "Upraveno", ...prihlaskaHeader()]
+  const lines = rows.map(({ createdAt, updatedAt, data }) => [createdAt, updatedAt, ...prihlaskaCells(data, nameOf)])
   return [header, ...lines].map(l => l.map(escapeCsv).join(",")).join("\n")
 }
 
