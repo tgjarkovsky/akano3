@@ -121,17 +121,35 @@ const escapeHtml = (s: string) =>
 const URL_RE = /https?:\/\/[^\s<>"]+[^\s<>".,;:!?)]/g
 const isLoneUrl = (line: string) => /^https?:\/\/\S+$/.test(line.trim())
 
+// Vizuální manuál (docs/vizualni-manual.md), stejně jako přihláška: okrové tělo
+// na rudé ploše, jen pět barev, ostré rohy, bez stínů. Inria Serif na text,
+// Inknut Antiqua (jen regular) na hlavičku a tlačítko. Gmail a Outlook webová
+// písma nenačtou, tam naskočí Georgia.
+const RED = "#72150C", TEAL = "#14797C", OCHRE = "#DDB57E", BLACK = "#060606", WHITE = "#FFFFFF"
+const TEXT_FONT = "'Inria Serif',Georgia,serif"
+const TITLE_FONT = "'Inknut Antiqua',Georgia,serif"
+const FONTS_CSS = "https://fonts.googleapis.com/css2?family=Inknut+Antiqua&family=Inria+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+
 function inlineHtml(line: string): string {
   return escapeHtml(line)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
-    .replace(URL_RE, url => `<a href="${url}" style="color:#8a1c1c">${url}</a>`)
+    .replace(URL_RE, url => `<a href="${url}" style="color:${BLACK};text-decoration:underline">${url}</a>`)
 }
 
 function button(url: string): string {
   const href = escapeHtml(url.trim())
-  return `<p style="margin:0 0 16px"><a href="${href}" style="display:inline-block;padding:12px 22px;background:#8a1c1c;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:600">Otevřít odkaz</a></p>`
-    + `<p style="margin:0 0 16px;font-size:13px;color:#6b6b6b;word-break:break-all">${href}</p>`
+  return `<p style="margin:0 0 10px"><a href="${href}" style="display:inline-block;padding:12px 22px;background:${TEAL};color:${WHITE};text-decoration:none;border-radius:0;font:400 15px/1.3 ${TITLE_FONT}">Otevřít odkaz</a></p>`
+    + `<p style="margin:0 0 16px;font-size:13px;color:${BLACK};word-break:break-all">${href}</p>`
+}
+
+function header(siteUrl?: string): string {
+  const logo = siteUrl
+    ? `<img src="${escapeHtml(siteUrl.replace(/\/+$/, ""))}/akano3-kruh.png" alt="" width="40" height="42" style="display:block;border:0">`
+    : ""
+  return `<table role="presentation" cellpadding="0" cellspacing="0"><tr>`
+    + (logo ? `<td style="padding:0 12px 0 0;vertical-align:middle">${logo}</td>` : "")
+    + `<td style="vertical-align:middle;font:400 20px/1.3 ${TITLE_FONT};color:${WHITE}">Akano3</td></tr></table>`
 }
 
 function bodyHtml(text: string): string {
@@ -141,18 +159,18 @@ function bodyHtml(text: string): string {
   ).join("\n")
 }
 
-/** Celé HTML mailu s jednoduchým rámem (inline styly kvůli poštovním klientům). */
-export function mailHtml(subject: string, text: string): string {
+/** Celé HTML mailu (inline styly kvůli poštovním klientům). Logo jen se známou adresou webu. */
+export function mailHtml(subject: string, text: string, siteUrl = process.env.NEXT_PUBLIC_SITE_URL): string {
   return `<!doctype html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(subject)}</title></head>
-<body style="margin:0;padding:0;background:#f2efe9">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2efe9"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:10px">
-<tr><td style="padding:20px 28px;border-bottom:3px solid #8a1c1c;font:700 18px/1.2 Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#1f1f1f">Akano3</td></tr>
-<tr><td style="padding:24px 28px 8px;font:16px/1.55 Arial,Helvetica,sans-serif;color:#1f1f1f">
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${escapeHtml(subject)}</title><link href="${FONTS_CSS}" rel="stylesheet"></head>
+<body style="margin:0;padding:0;background:${RED}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${RED}"><tr><td align="center" style="padding:20px 12px 28px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
+<tr><td style="padding:0 0 14px">${header(siteUrl)}</td></tr>
+<tr><td style="padding:28px 28px 12px;background:${OCHRE};font:17px/1.55 ${TEXT_FONT};color:${BLACK}">
 ${bodyHtml(text)}
 </td></tr>
-<tr><td style="padding:16px 28px 22px;border-top:1px solid #e6e1d8;font:13px/1.5 Arial,Helvetica,sans-serif;color:#6b6b6b">Dotazy: <a href="mailto:${MAIL_CONTACT}" style="color:#6b6b6b">${MAIL_CONTACT}</a></td></tr>
+<tr><td style="padding:14px 0 0;font:13px/1.5 ${TEXT_FONT};color:${WHITE}">Dotazy: <a href="mailto:${MAIL_CONTACT}" style="color:${WHITE};text-decoration:underline">${MAIL_CONTACT}</a></td></tr>
 </table></td></tr></table>
 </body></html>`
 }
