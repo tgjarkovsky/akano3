@@ -41,7 +41,7 @@ export function Intro() {
 /** Jak volit u postav a prvků; ukazuje se v prvním kroku s volbami. */
 export function HowToChoose() {
   return (
-    <div className="pr-note"><b>Jak vybírat.</b> U každé možnosti volíš <b>★ Chci moc</b>, <b>Klidně</b> nebo <b>✕ Nechci</b>. Všechno začíná na „Klidně“. Nevybírej jedinou postavu, spíš vyřaď, co hrát nechceš. Čím víc necháš otevřené, tím snáz ti postavu sestavíme. Když toho vyřadíš moc, nemusí se pro tebe postava najít, i když projdeš losováním.</div>
+    <div className="pr-note"><b>Jak vybírat.</b> U každé možnosti volíš <b>★ Hodně chci</b>, <b>Klidně</b> nebo <b>✕ Nechci</b>. Na začátku je všude zakliknuto „Klidně“. Nevybírej jedinou postavu, ale spíš vyřaď, co hrát nechceš. Čím víc možností necháš otevřených, tím snáz ti postavu sestavíme. Když toho vyřadíš moc, nemusí se pro tebe postava najít, i když projdeš losováním.</div>
   )
 }
 
@@ -120,7 +120,7 @@ export function Person({ draft: d, update }: StepProps) {
       <Choices name="run" label="Běh" value={d.run} cols={3} disabled={readOnly} onChange={v => update(x => ({ ...x, run: v }))}
         options={RUN_CHOICES.map(o => ({ value: o.value, label: o.label.split(",")[0], sub: o.label.split(", ")[1] }))} />
     </Question>
-    <Question title="Náhradnický seznam" required hint="Když se nedostaneš při prvním rozdělování, můžeme ti později nabídnout uvolněnou roli podle tvých preferencí. Jak dlouho ti můžeme psát?">
+    <Question title="Náhradnický seznam" required hint="Když bude příliš mnoho zájemců a nedostaneš se na hru při prvním rozdělování, můžeme ti později nabídnout uvolněnou roli podle tvých preferencí. Dokdy ti můžeme psát?">
       <Choices name="substitute" label="Náhradnický seznam" value={d.substitute} cols={2} disabled={readOnly} onChange={v => update(x => ({ ...x, substitute: v }))}
         options={SUBSTITUTE_CHOICES.map(o => ({ value: o.value, label: o.label.replace(/ \(.*\)$/, ""), sub: o.label.match(/\((.*)\)/)?.[1] }))} />
     </Question>
@@ -162,14 +162,14 @@ export function Paths({ draft: d, update }: StepProps) {
   }))
   const next = activeSteps(d).slice(3, -1).map(s => s.label)
   return <>
-    <Head title="Za co se hlásíš?" lead={<>Zaškrtni aspoň jednu možnost, klidně všechny, které tě lákají. Každá volba přidá do přihlášky vlastní krok.<span className="pr-req"> *</span></>} />
+    <Head title="Za co se hlásíš?" lead={<>Zaškrtni aspoň jednu možnost, zároveň však klidně všechny, které tě lákají.<span className="pr-req"> *</span></>} />
     <div className="pr-paths">
       {path("student", "Studentská postava, sólo", "Hlásíš se sám za sebe. U každé postavy řekneš, jestli ji chceš hrát.", "30 postav")}
       {path("team", "Studentská postava, jako tým", "Hlásíte se ve třech na celý tým. Každý vyplní vlastní přihlášku a vybere, koho z týmu by hrál.", "10 týmů")}
       {path("adult", "Dospělá postava", "Učitelé a vedení akademie. Část hry hraješ monstrum se skriptovanějším obsahem.", "6 postav")}
     </div>
     <div className="pr-section"><h2>Jaké postavy chceš hrát?<span className="pr-req"> *</span></h2></div>
-    <p className="pr-hint" style={{ marginTop: -4, marginBottom: 10 }}>Gender postav je pevný, crossgender je možný. Vybírat pak půjde jen z postav podle téhle volby, ostatní si můžeš přečíst. Nakamura je nebinární a vybrat ji můžeš vždy.</p>
+    <p className="pr-hint" style={{ marginTop: -4, marginBottom: 10 }}>Gender postav je pevně daný, ale hráčky/hráči je můžou hrát bez ohledu na vlastní gender. Vybírat pak půjde jen z postav podle téhle volby. (Ostatní si můžeš přečíst.) Postava Nakamury je nebinární a vybrat ji můžeš vždy.</p>
     <Choices name="genderPref" value={d.genderPref} disabled={readOnly} onChange={setGender}
       options={GENDER_CHOICES.map(o => ({ value: o.value, label: o.label }))} />
     {next.length > 0 && <p className="pr-okline">Další kroky: {next.join(" → ")} → Souhrn</p>}
@@ -230,12 +230,12 @@ export function Team({ draft: d, update }: StepProps) {
     </div>
     <div className="pr-warns">
       <p className="pr-warn"><span className="pr-warn-tag">Důležité</span>
-        <span>Před odesláním se v týmu domluvte na běhu. Buď si všichni tři vyberete stejný běh, nebo všichni zvolíte „Je mi to jedno, mohu oba“. Když se volby budou lišit, je to trapné.</span>
+        <span>Před odesláním se v týmu domluvte, na který běh se budete hlásit. Buď si všichni tři vyberete stejný běh, nebo všichni zvolíte „Je mi to jedno, mohu oba“. Když se volby budou lišit, je to trapné.</span>
       </p>
     </div>
-    <div className="pr-section"><h2>Když vylosují jen tebe</h2></div>
+    <div className="pr-section"><h2>Když vylosujeme jen tebe</h2></div>
     <p className="pr-hint" style={{ marginTop: -4, marginBottom: 10 }}>
-      Losujeme jednotlivce. Když vylosují celou trojici, hrajete spolu; dvojici doplníme třetího z vás. Když vylosují jen tebe, tým se nedoplňuje.
+      Přihlášené losujeme po jednom. Když vylosujeme celou trojici, hrajete spolu; pokud vylosujeme dva z vás, přibereme i vašeho přihlášeného třetího. Když vylosujeme jen tebe, tým se nedoplňuje.
     </p>
     <Choices name="solo" value={t.solo} disabled={readOnly} onChange={v => setTeam({ solo: v })} options={[
       { value: false, label: "Bez nich nejedu", sub: "Moje místo přejde na dalšího vylosovaného." },
@@ -297,7 +297,7 @@ export function Characters({ howTo }: { howTo?: boolean }) {
   const which = genderPref === "f" ? "ženské postavy" : genderPref === "m" ? "mužské postavy" : null
   return <>
     <Head title="Studentské postavy"
-      lead={<>Postavy jsou po týmech{which && <>; vybírat můžeš jen {which}, ostatní členy týmů si můžeš přečíst</>}. ◆ označuje prvky, které má postava dané pevně.</>} />
+      lead={<>Každá postava vždy patří do nějakého týmu{which && <>; vybírat můžeš jen {which}, ostatní členy týmů si můžeš přečíst</>}. ◆ označuje prvky, které má postava dané pevně.</>} />
     {howTo && <HowToChoose />}
     {catalog.teams.map(team => {
       const members = visible.filter(c => c.teamId === team.id)
@@ -342,7 +342,7 @@ export function Conflicts() {
     <div className="pr-warns">
       {wanted.map(c => (
         <div key={`${c.characterId}-${c.kind}`} className="pr-warn"><span className="pr-warn-tag">Střet</span>
-          <span><b>{name(c.characterId)}</b> (★ chci moc) může mít jen {LIMIT_WORD[c.kind]} {c.allowed.map(v => entriesOf(catalog, c.kind).find(e => e.id === v)?.name ?? v).join(" nebo ")}, a to máš vyřazené. Vrať to na „Klidně“, nebo {name(c.characterId)} hrát nebudeš.</span></div>
+          <span><b>{name(c.characterId)}</b> (★ hodně chci) může mít jen {LIMIT_WORD[c.kind]} {c.allowed.map(v => entriesOf(catalog, c.kind).find(e => e.id === v)?.name ?? v).join(" nebo ")}, a to máš vyřazené. Vrať to na „Klidně“, nebo {name(c.characterId)} hrát nebudeš.</span></div>
       ))}
       {rest.length > 0 && <div className="pr-warn"><span className="pr-warn-tag">Info</span><span>Kvůli vyřazeným prvkům pro tebe nepřichází v úvahu: {rest.join(", ")}.</span></div>}
     </div>
@@ -351,7 +351,7 @@ export function Conflicts() {
 
 const GROUPS: { kind: PrefKind; title: string; hint: string }[] = [
   { kind: "unit", title: "Jednotky", hint: "Každá jednotka má dva týmy a vlastní velký příběh." },
-  { kind: "circle", title: "Kruhy", hint: "Volnočasové skupiny, každý kruh řeší svůj příběh." },
+  { kind: "circle", title: "Kruhy", hint: "Volnočasové skupiny. Každý kruh řeší vlastní příběh." },
   { kind: "specialization", title: "Specializace", hint: "Role v týmu při lovu. Taktická a bojová specializace budou přímo bojovat ve střetech s monstry, bojová typicky nablízko, taktická variabilně nablízko a střelnými zbraněmi." },
 ]
 
@@ -359,7 +359,7 @@ export function Elements({ howTo }: { howTo?: boolean }) {
   const { catalog, prefs, genderPref } = usePr()
   return <>
     <Head title="Jednotky, kruhy a specializace"
-      lead="Tyhle prvky se mění běh od běhu. Když volba vyloučí postavu, kterou chceš, upozorníme tě. Při křížení s předchozími kroky přidělujeme hlavně podle týmů a postav." />
+      lead="Tyhle prvky se běh od běhu mění. Když nějaká tvoje volba v téhle sekci vyloučí postavu, kterou chceš, upozorníme tě. Při rozporu s předchozími kroky jsou pro přidělení zásadnější týmy a postavy." />
     {howTo && <HowToChoose />}
     <Conflicts />
     {GROUPS.map(g => {
@@ -417,7 +417,7 @@ export function Sensitive({ draft: d, update, goTo }: StepProps & { goTo: (s: St
     <Head title="Citlivá témata" />
     {SENSITIVE_INTRO.map((p, i) => <p key={i} className="pr-lead">{p}</p>)}
     <div className="pr-section"><h2>Co tě podle tvých voleb čeká</h2></div>
-    <p className="pr-hint" style={{ marginTop: -4 }}>Počítá se všechno, co máš na „★ Chci moc“ nebo „Klidně“{picked.size > 0 && ", a postavy, které jste si vybrali v týmu"}. Když ti něco nesedí, vyřaď to křížkem ✕ v řádku. Vrátit to jde v příslušném kroku.</p>
+    <p className="pr-hint" style={{ marginTop: -4 }}>Počítá se všechno, co máš na „★ Hodně chci“ nebo „Klidně“{picked.size > 0 && ", a postavy, které jste si vybrali v týmu"}. Když ti něco nesedí, vyřaď to křížkem ✕ v řádku. Vrátit to jde v příslušném kroku.</p>
     <dl className="pr-sum pr-sens-sum">
       <div><dt>Vždy na hře</dt><dd>{ALWAYS.join(", ")}</dd><span /></div>
       <div><dt>Navíc u tvých voleb</dt><dd>{topics.length ? <b>{topics.join(", ")}</b> : "nic dalšího"}</dd><span /></div>
@@ -444,7 +444,7 @@ export function Sensitive({ draft: d, update, goTo }: StepProps & { goTo: (s: St
     ))}
     <div className="pr-checks" style={{ marginTop: 28 }}>
       <Check checked={d.sensitiveOk} disabled={readOnly} onChange={v => update(x => ({ ...x, sensitiveOk: v }))}>
-        Přečetl(a) jsem si citlivá témata svých voleb i témata, která jsou na hře vždy, a jsem s nimi v pořádku.
+        Přečetl(a) jsem si, jaká jsou citlivá témata u mých voleb i témata, která jsou na hře vždy, a nevadí mi.
       </Check>
     </div>
   </>
@@ -484,7 +484,7 @@ export function Summary({ draft: d, update, goTo }: StepProps & { goTo: (s: Step
       })}
     </dl>
     {kinds.length > 0 && <>
-      <div className="pr-section"><h2>Kolik necháváš otevřené</h2><span className="pr-label">★ chci moc · ▬ klidně · zbytek vyřazeno</span></div>
+      <div className="pr-section"><h2>Jaké možnosti necháváš otevřené</h2><span className="pr-label">★ hodně chci · ▬ klidně · zbytek vyřazeno</span></div>
       <div className="pr-meter">
         {kinds.map(k => {
           const c = openCount(prefs, k, entries(k).map(e => e.id))

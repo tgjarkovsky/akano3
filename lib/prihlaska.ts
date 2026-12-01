@@ -149,7 +149,7 @@ export function parsePrihlaska(raw: unknown, ids: PrihlaskaIds): Ok<Prihlaska> |
   if (!PHONE.test(phone.value)) return { ok: false, error: "Telefon nevypadá správně." }
   if (raw.adult !== true) return { ok: false, error: "Účast je možná jen pro plnoleté." }
   if (raw.consent !== true) return { ok: false, error: "Potvrď souhlas se zpracováním osobních údajů." }
-  if (raw.sensitiveOk !== true) return { ok: false, error: "Potvrď, že sis přečetl(a) citlivá témata a jsi s nimi v pořádku." }
+  if (raw.sensitiveOk !== true) return { ok: false, error: "Potvrď, že sis přečetl(a) citlivá témata a nevadí ti." }
   if (!oneOf(raw.run, RUN_CHOICES)) return { ok: false, error: "Vyber běh." }
   if (!oneOf(raw.substitute, SUBSTITUTE_CHOICES)) return { ok: false, error: "Vyber, jak dlouho chceš být náhradník*ice." }
   if (!oneOf(raw.newsletter, NEWSLETTER_CHOICES)) return { ok: false, error: "Vyber, jestli chceš newsletter." }

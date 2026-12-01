@@ -27,7 +27,7 @@ export function usePr(): PrCtx {
 }
 
 const OPTIONS: { v: Pref; label: string; cls: string }[] = [
-  { v: "yes", label: "★ Chci moc", cls: "pr-tri-yes" },
+  { v: "yes", label: "★ Hodně chci", cls: "pr-tri-yes" },
   { v: "ok", label: "Klidně", cls: "pr-tri-ok" },
   { v: "no", label: "✕ Nechci", cls: "pr-tri-no" },
 ]

@@ -89,7 +89,7 @@ export function stepError(step: StepId, d: Draft): string | null {
     if (d.adult !== true) return "Potvrď, že ti v době hry bude aspoň 18 let."
     if (!d.consent) return "Potvrď souhlas se zpracováním osobních údajů."
   }
-  if (step === "citliva" && !d.sensitiveOk) return "Potvrď, že sis přečetl(a) citlivá témata a jsi s nimi v pořádku."
+  if (step === "citliva" && !d.sensitiveOk) return "Potvrď, že sis přečetl(a) citlivá témata a nevadí ti."
   if (step === "cesta") {
     if (!d.paths.adult && !d.paths.team && !d.paths.student) return "Vyber, za co se hlásíš."
     if (!d.genderPref) return "Vyber, jaké postavy chceš hrát."

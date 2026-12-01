@@ -1,3 +1,5 @@
+## [2026-12-01] - Přihláška: texty podle korektur (náhradníci, výběr cest, gender, běh v týmu, losování, jak vybírat, jednotky a kruhy, citlivá témata, souhrn); „★ Chci moc“ ve formuláři přejmenováno na „★ Hodně chci“ (admin panel a hlavičky CSV beze změny)
+
 ## [2026-12-01] - Záloha přihlášek do Sheetu po sloupcích jako CSV export v Přípravě (volby jmény), místo jedné buňky s JSONem
 
 ## [2026-12-01] - Přihlášky: záloha do Google Sheetu. Každé odeslání i úprava přidá řádek přes Apps Script webhook (docs/prihlasky-backup.gs, env PRIHLASKA_BACKUP_URL a PRIHLASKA_BACKUP_SECRET). Selhání zálohy přihlášku neblokuje.
