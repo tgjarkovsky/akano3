@@ -446,7 +446,7 @@ export function Sensitive({ draft: d, update, goTo }: StepProps & { goTo: (s: St
   </>
 }
 
-export function Summary({ draft: d, update, goTo }: StepProps & { goTo: (s: StepId) => void }) {
+export function Summary({ draft: d, update, goTo, isNew }: StepProps & { goTo: (s: StepId) => void; isNew?: boolean }) {
   const { catalog, prefs, readOnly, genderPref } = usePr()
   const entries = (kind: PrefKind) => visibleEntries(catalog, kind, genderPref)
   const names = (kind: PrefKind, v: Pref) => entries(kind).filter(e => prefOf(prefs, kind, e.id) === v).map(e => e.name)
@@ -509,6 +509,13 @@ export function Summary({ draft: d, update, goTo }: StepProps & { goTo: (s: Step
         <textarea id="pr-noteOrg" className="pr-input" value={d.noteOrg} maxLength={4000} disabled={readOnly}
           onChange={e => { const v = e.target.value; update(x => ({ ...x, noteOrg: v })) }} />
       </Field>
+      {isNew && (
+        <Field id="pr-avoid" label="Je někdo, s kým by ses na hře nechtěl(a) dostat do bližšího kontaktu nebo hrát bližší vztah?" wide
+          help="Nepovinné. Odpověď uvidí jen malá část organizátorů. Po odeslání ji v přihlášce neuvidíš a nezměníš, když si to rozmyslíš, napiš nám.">
+          <textarea id="pr-avoid" className="pr-input" value={d.avoid} maxLength={2000} disabled={readOnly}
+            onChange={e => { const v = e.target.value; update(x => ({ ...x, avoid: v })) }} />
+        </Field>
+      )}
     </div>
   </>
 }

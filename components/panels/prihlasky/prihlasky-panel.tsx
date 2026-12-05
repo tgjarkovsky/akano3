@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useMemo, useState } from "react"
-import { IconDownload, IconExternalLink, IconChevronDown, IconChevronRight, IconMail, IconUsersGroup, IconX, IconCheck, IconUnlink } from "@tabler/icons-react"
+import { IconDownload, IconExternalLink, IconChevronDown, IconChevronRight, IconMail, IconUsersGroup, IconX, IconCheck, IconUnlink, IconLock } from "@tabler/icons-react"
 import { adminFetch, getOrganizer } from "@/lib/admin-client"
 import { downloadText } from "@/lib/download"
 import { nameOf } from "@/lib/prihlaska-names"
@@ -40,6 +40,8 @@ export function PrihlaskyPanel() {
   const [sending, setSending] = useState(false)
   const [pairing, setPairing] = useState<{ groups: number[][]; ambiguous: number[][] } | null>(null)
   const [linking, setLinking] = useState(false)
+  /** citlivé odpovědi podle id; null = zamčeno (drží se jen do obnovení stránky) */
+  const [avoid, setAvoid] = useState<Record<number, string> | null>(null)
 
   const reload = async () => {
     const fresh = await adminFetch("/api/priprava/prihlasky")
@@ -195,6 +197,11 @@ export function PrihlaskyPanel() {
           title="Navrhne trojice podle jmen v poli „S kým se hlásíš“. Před losováním musí být trojice propojené.">
           <IconUsersGroup size={15} /> Spárovat trojice{unpaired > 0 ? ` (nespárováno ${unpaired})` : ""}
         </button>
+        {avoid
+          ? <button className="tool-btn" onClick={() => setAvoid(null)} title="Skryje citlivé odpovědi. Po obnovení stránky jsou skryté i tak.">
+              <IconLock size={15} /> Zamknout citlivé odpovědi ({Object.keys(avoid).length})
+            </button>
+          : <AvoidUnlock onUnlock={setAvoid} />}
         {rows && counts && (
           <span style={{ fontSize: "0.82rem", color: "var(--c-text-muted)" }}>
             {rows.length} přihlášek · dospělí {counts.adult} · týmy {counts.team} · studenti {counts.student}
@@ -294,7 +301,7 @@ export function PrihlaskyPanel() {
                         title="Smazat přihlášku" onClick={() => remove(r)}><IconX size={15} /></button></td>
                     </tr>
                     {isOpen && <tr><td /><td colSpan={7}>
-                      <Detail p={r} />
+                      <Detail p={r} avoid={avoid ? avoid[r.id] ?? "" : null} />
                       {d.paths.team && (
                         <TeamLink row={r} mates={matesOf(r)} others={(rows ?? []).filter(x => x.id !== r.id && x.data.paths.team && !matesOf(r).includes(x))}
                           busy={linking} short={short} onJoin={id => joinGroups(r, id)} onUnlink={() => postGroups({ unlink: r.id })} />
@@ -333,7 +340,7 @@ function TeamLink({ row, mates, others, busy, short, onJoin, onUnlink }: {
   )
 }
 
-function Detail({ p: { data: d, updatedAt } }: { p: StoredPrihlaska }) {
+function Detail({ p: { data: d, updatedAt }, avoid }: { p: StoredPrihlaska; avoid: string | null }) {
   const row = (k: string, v: React.ReactNode) => <div style={{ display: "grid", gridTemplateColumns: "160px 1fr", gap: 12, padding: "4px 0" }}><span style={{ color: "var(--c-text-muted)" }}>{k}</span><span>{v}</span></div>
   return (
     <div style={{ fontSize: "0.88rem", lineHeight: 1.5, padding: "4px 0 10px" }}>
@@ -351,7 +358,41 @@ function Detail({ p: { data: d, updatedAt } }: { p: StoredPrihlaska }) {
       })}
       {d.noteCasting && row("K výběru postavy", d.noteCasting)}
       {d.noteOrg && row("Vzkaz", d.noteOrg)}
+      {avoid !== null && row("Nechce bližší vztah s", avoid || <span style={{ color: "var(--c-text-faint)" }}>—</span>)}
       {row("Naposledy upraveno", date(updatedAt))}
     </div>
+  )
+}
+
+/** Odemčení citlivých odpovědí dodatečným heslem; ověřuje server. */
+function AvoidUnlock({ onUnlock }: { onUnlock: (notes: Record<number, string>) => void }) {
+  const [open, setOpen] = useState(false)
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [busy, setBusy] = useState(false)
+  if (!open) return <button className="tool-btn" onClick={() => setOpen(true)}><IconLock size={15} /> Citlivé odpovědi</button>
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setBusy(true)
+    setError("")
+    try {
+      const res = await adminFetch("/api/priprava/prihlasky/citlive", { headers: { "x-avoid-password": encodeURIComponent(password) } })
+      if (res.ok) { onUnlock(await res.json()); return }
+      setError(res.status === 403 ? "Špatné heslo." : "Odpovědi se nenačetly.")
+    } catch {
+      setError("Chyba sítě. Zkus to znovu.")
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <form onSubmit={submit} style={{ display: "inline-flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+      <input type="password" className="circle-select" style={{ width: 200 }} autoFocus autoComplete="off" aria-label="Dodatečné heslo"
+        placeholder="Dodatečné heslo" value={password} onChange={e => setPassword(e.target.value)} />
+      <button className="tool-btn tool-btn-primary" disabled={busy || !password}>{busy ? "Ověřuji…" : "Odemknout"}</button>
+      <button type="button" className="tool-btn" onClick={() => { setOpen(false); setError("") }}>Zrušit</button>
+      {error && <span role="alert" className="conflict" style={{ margin: 0 }}>{error}</span>}
+    </form>
   )
 }

@@ -1,3 +1,5 @@
+## [2026-12-05] - Přihláška: pod souhrnem nepovinná otázka, s kým by hráč nechtěl bližší kontakt nebo vztah. Odpověď se ukládá zvlášť (sloupec avoid_note), nejde do zálohy, CSV ani zpět hráči; v Přípravě (Přihlášky → Citlivé odpovědi) ji ukáže jen dodatečné heslo, ověřené na serveru proti scrypt otisku.
+
 ## [2026-12-01] - Karta hráče na /karta/<token> (stejný token jako přihláška): postava, platba, fotka, obsazení běhu s fotkami spoluhráčů a odkaz na zveřejněný spis. Přihláška přijatého hráče po zveřejnění obsazení přesměruje na Kartu; maily o přijetí a upomínka odkazují na Kartu; ukázka /prihlaska/ukazka smazaná.
 
 ## [2026-12-01] - Přihláška: ukázka pohledu přijatého hráče na /prihlaska/ukazka (blok „Tvůj běh“ nad vyplněnou přihláškou, vymyšlená data, jen ke čtení).

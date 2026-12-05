@@ -31,6 +31,8 @@ export function ensurePrihlaskaTables(): Promise<void> {
         edits      INT NOT NULL DEFAULT 0
       )
     `
+    // citlivá odpověď mimo data, viz lib/avoid-note.ts
+    await sql`ALTER TABLE prihlasky ADD COLUMN IF NOT EXISTS avoid_note TEXT NOT NULL DEFAULT ''`
   })().catch(err => { ready = null; throw err })
   return ready
 }
@@ -129,10 +131,10 @@ const rowTo = (r: Record<string, unknown>): StoredPrihlaska => ({
   id: r.id as number, createdAt: iso(r.created_at), updatedAt: iso(r.updated_at), edits: r.edits as number, data: r.data as Prihlaska,
 })
 
-export async function createPrihlaska(data: Prihlaska): Promise<{ token: string; id: number }> {
+export async function createPrihlaska(data: Prihlaska, avoidNote = ""): Promise<{ token: string; id: number }> {
   await ensurePrihlaskaTables()
   const token = newToken()
-  const [row] = await sql`INSERT INTO prihlasky (token, data) VALUES (${token}, ${JSON.stringify(data)}::jsonb) RETURNING id`
+  const [row] = await sql`INSERT INTO prihlasky (token, data, avoid_note) VALUES (${token}, ${JSON.stringify(data)}::jsonb, ${avoidNote}) RETURNING id`
   return { token, id: row.id as number }
 }
 
@@ -157,4 +159,11 @@ export async function listPrihlasky(): Promise<StoredPrihlaska[]> {
   await ensurePrihlaskaTables()
   const rows = await sql`SELECT id, data, created_at, updated_at, edits FROM prihlasky ORDER BY created_at DESC`
   return rows.map(rowTo)
+}
+
+/** Neprázdné citlivé odpovědi podle id přihlášky. Volat jen po checkAvoidPassword. */
+export async function listAvoidNotes(): Promise<Record<number, string>> {
+  await ensurePrihlaskaTables()
+  const rows = await sql`SELECT id, avoid_note FROM prihlasky WHERE avoid_note <> ''`
+  return Object.fromEntries(rows.map(r => [r.id as number, r.avoid_note as string]))
 }

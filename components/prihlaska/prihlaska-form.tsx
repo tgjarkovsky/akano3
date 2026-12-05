@@ -190,7 +190,7 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
             {step === "postavy" && <Characters howTo={howTo} />}
             {step === "prvky" && <Elements howTo={howTo} />}
             {step === "citliva" && <Sensitive draft={draft} update={update} goTo={goTo} />}
-            {step === "souhrn" && <Summary draft={draft} update={update} goTo={goTo} />}
+            {step === "souhrn" && <Summary draft={draft} update={update} goTo={goTo} isNew={!token} />}
             {error && <div className="pr-warns" role="alert"><div className="pr-warn"><span className="pr-warn-tag">Chybí</span><span>{error}</span></div></div>}
           </main>
           {reader && <>

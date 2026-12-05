@@ -21,6 +21,8 @@ export type Draft = {
   visionImpaired: boolean
   noteCasting: string
   noteOrg: string
+  /** citlivá odpověď, posílá se jen s novou přihláškou (lib/avoid-note.ts) */
+  avoid: string
   consent: boolean
   sensitiveOk: boolean
 }
@@ -32,11 +34,11 @@ export const emptyDraft = (): Draft => ({
   genderPref: "",
   team: { mates: "", solo: null, picks: {} },
   prefs: emptyPrefs(),
-  visionImpaired: false, noteCasting: "", noteOrg: "", consent: false, sensitiveOk: false,
+  visionImpaired: false, noteCasting: "", noteOrg: "", avoid: "", consent: false, sensitiveOk: false,
 })
 
 export const draftOf = (p: Prihlaska): Draft => ({
-  ...p, adult: true, consent: p.consent === true, sensitiveOk: p.sensitiveOk === true, genderPref: p.genderPref ?? "any",
+  ...p, adult: true, avoid: "", consent: p.consent === true, sensitiveOk: p.sensitiveOk === true, genderPref: p.genderPref ?? "any",
   team: { mates: p.team.mates, solo: p.paths.team ? p.team.solo : null, picks: { ...p.team.picks } },
 })
 
