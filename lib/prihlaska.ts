@@ -56,6 +56,8 @@ export type Prihlaska = {
   }
   prefs: Prefs
   visionImpaired: boolean
+  /** nechce hrát romantické zápletky (starší přihlášky pole nemají) */
+  noRomance?: boolean
   noteCasting: string
   noteOrg: string
   /** souhlas se zpracováním osobních údajů (zaškrtnutý hráčem) */
@@ -182,6 +184,7 @@ export function parsePrihlaska(raw: unknown, ids: PrihlaskaIds): Ok<Prihlaska> |
       run: raw.run, substitute: raw.substitute, newsletter: raw.newsletter,
       paths, genderPref: raw.genderPref, team, prefs: prefs.value,
       visionImpaired: paths.adult && raw.visionImpaired === true,
+      noRomance: raw.noRomance === true,
       noteCasting: noteCasting.value, noteOrg: noteOrg.value,
       consent: true,
       sensitiveOk: true,
@@ -286,7 +289,7 @@ export const prihlaskaHeader = (): string[] => [
   "Jméno", "Příjmení", "Přezdívka", "E-mail", "Telefon", "Běh", "Náhradník", "Newsletter",
   "Dospělá", "Tým", "Studentská", "Rod postav", "Spoluhráči", "Bez trojice", "Týmy a postava",
   ...PREF_KINDS.flatMap(k => [`${KIND_LABELS[k]} chci moc`, `${KIND_LABELS[k]} nechci`]),
-  "Zrakové postižení", "Poznámka k výběru", "Vzkaz",
+  "Zrakové postižení", "Poznámka k výběru", "Vzkaz", "Bez romantiky",
 ]
 
 /** Hodnoty k prihlaskaHeader; volby jako seznamy jmen „chci moc“ a „nechci“. */
@@ -300,7 +303,7 @@ export function prihlaskaCells(d: Prihlaska, nameOf: NameOf): string[] {
     d.team.mates, d.paths.team ? yesNo(d.team.solo) : "",
     Object.entries(d.team.picks).map(([t, c]) => `${nameOf("team", t)}: ${nameOf("character", c)}`).join(", "),
     ...PREF_KINDS.flatMap(k => [names(d.prefs, k, "yes"), names(d.prefs, k, "no")]),
-    yesNo(d.visionImpaired), d.noteCasting, d.noteOrg,
+    yesNo(d.visionImpaired), d.noteCasting, d.noteOrg, yesNo(d.noRomance === true),
   ]
 }
 

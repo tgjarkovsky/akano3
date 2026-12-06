@@ -350,6 +350,7 @@ function Detail({ p: { data: d, updatedAt }, avoid }: { p: StoredPrihlaska; avoi
       {row("Newsletter", label(NEWSLETTER_CHOICES, d.newsletter))}
       {d.paths.team && row("Tým", <>s: {d.team.mates} · {Object.entries(d.team.picks).map(([t, c]) => `${nameOf("team", t)}: ${nameOf("character", c)}`).join(", ")} · {d.team.solo ? "pojede i bez nich" : "bez nich nejede"}</>)}
       {d.visionImpaired && row("Zrak", "má zrakové postižení (Nakamura)")}
+      {d.noRomance && row("Romantika", "nechce hrát romantické zápletky")}
       {PREF_KINDS.map(k => {
         const yes = Object.entries(d.prefs[k]).filter(([, v]) => v === "yes").map(([id]) => nameOf(k, id))
         const no = Object.entries(d.prefs[k]).filter(([, v]) => v === "no").map(([id]) => nameOf(k, id))

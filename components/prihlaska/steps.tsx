@@ -172,6 +172,13 @@ export function Paths({ draft: d, update }: StepProps) {
     <p className="pr-hint" style={{ marginTop: -4, marginBottom: 10 }}>Gender postav je pevně daný, ale hráčky/hráči je můžou hrát bez ohledu na vlastní gender. Vybírat pak půjde jen z postav podle téhle volby. (Ostatní si můžeš přečíst.) Postava Nakamury je nebinární a vybrat ji můžeš vždy.</p>
     <Choices name="genderPref" value={d.genderPref} disabled={readOnly} onChange={setGender}
       options={GENDER_CHOICES.map(o => ({ value: o.value, label: o.label }))} />
+    <div className="pr-section"><h2>Chceš se vyhnout romantickým zápletkám?</h2></div>
+    <p className="pr-hint" style={{ marginTop: -4, marginBottom: 10 }}>Na této hře se vyskytují romantické zápletky. Nevyskytuje se zde v žádné podobě sex. Romantika se dá hrát zcela nekontaktně a velmi civilně. Jak konkrétně ji se svým protějškem budete hrát, si domluvíte na místě. Kdyby tě hraní takovýchto zápletek přesto nelákalo, sděl nám to předem.</p>
+    <label className="pr-choice">
+      <input type="checkbox" checked={d.noRomance} disabled={readOnly}
+        onChange={e => { const v = e.target.checked; update(x => ({ ...x, noRomance: v })) }} />
+      <span><b>Nechci je hrát</b></span>
+    </label>
     {next.length > 0 && <p className="pr-okline">Další kroky: {next.join(" → ")} → Souhrn</p>}
   </>
 }
@@ -461,7 +468,7 @@ export function Summary({ draft: d, update, goTo, isNew }: StepProps & { goTo: (
     <dl className="pr-sum">
       <div><dt>Ty</dt><dd>{d.firstName} {d.lastName}{d.nickname && ` („${d.nickname}“)`} · {d.email} · {d.phone}</dd>{edit("udaje")}</div>
       <div><dt>Běh</dt><dd>{run}</dd>{edit("udaje")}</div>
-      <div><dt>Hraju</dt><dd>{GENDER_CHOICES.find(o => o.value === d.genderPref)?.label ?? "—"}</dd>{edit("cesta")}</div>
+      <div><dt>Hraju</dt><dd>{GENDER_CHOICES.find(o => o.value === d.genderPref)?.label ?? "—"}{d.noRomance && " · bez romantických zápletek"}</dd>{edit("cesta")}</div>
       {d.paths.team && (
         <div><dt>Tým</dt><dd>
           s: {d.team.mates || "—"}<br />
