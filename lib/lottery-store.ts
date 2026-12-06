@@ -68,7 +68,7 @@ const termsOf = (runs: LotteryRuns): Term[] => TERMS.filter(t => runs[t] != null
 async function loadPool(terms: Term[]): Promise<PoolRow[]> {
   const rows = await sql`
     SELECT id, data, team_group, updated_at FROM prihlasky
-    WHERE status = 'new' AND data->>'run' = ANY(${[...terms, "any"]})
+    WHERE status = 'new' AND deleted_at IS NULL AND data->>'run' = ANY(${[...terms, "any"]})
     ORDER BY id
   `
   return rows.map(r => ({

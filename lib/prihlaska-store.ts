@@ -33,6 +33,8 @@ export function ensurePrihlaskaTables(): Promise<void> {
     `
     // citlivá odpověď mimo data, viz lib/avoid-note.ts
     await sql`ALTER TABLE prihlasky ADD COLUMN IF NOT EXISTS avoid_note TEXT NOT NULL DEFAULT ''`
+    // soft delete: smazaná přihláška zůstává, jen ji nic mimo Přípravu nevidí
+    await sql`ALTER TABLE prihlasky ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ`
   })().catch(err => { ready = null; throw err })
   return ready
 }
@@ -124,11 +126,16 @@ export function buildCatalog({ text, gender, rules }: {
   }
 }
 
-export type StoredPrihlaska = { id: number; createdAt: string; updatedAt: string; edits: number; data: Prihlaska }
+export type StoredPrihlaska = {
+  id: number; createdAt: string; updatedAt: string; edits: number; data: Prihlaska
+  /** kdy ji Příprava smazala (soft delete), null = platná */
+  deletedAt: string | null
+}
 
 const iso = (v: unknown) => new Date(v as string).toISOString()
 const rowTo = (r: Record<string, unknown>): StoredPrihlaska => ({
   id: r.id as number, createdAt: iso(r.created_at), updatedAt: iso(r.updated_at), edits: r.edits as number, data: r.data as Prihlaska,
+  deletedAt: r.deleted_at ? iso(r.deleted_at) : null,
 })
 
 export async function createPrihlaska(data: Prihlaska, avoidNote = ""): Promise<{ token: string; id: number }> {
@@ -140,7 +147,7 @@ export async function createPrihlaska(data: Prihlaska, avoidNote = ""): Promise<
 
 export async function getPrihlaskaByToken(token: string): Promise<StoredPrihlaska | null> {
   await ensurePrihlaskaTables()
-  const [row] = await sql`SELECT id, data, created_at, updated_at, edits FROM prihlasky WHERE token = ${token}`
+  const [row] = await sql`SELECT id, data, created_at, updated_at, edits, deleted_at FROM prihlasky WHERE token = ${token}`
   return row ? rowTo(row) : null
 }
 
@@ -149,21 +156,21 @@ export async function updatePrihlaska(token: string, data: Prihlaska): Promise<n
   await ensurePrihlaskaTables()
   const rows = await sql`
     UPDATE prihlasky SET data = ${JSON.stringify(data)}::jsonb, updated_at = NOW(), edits = edits + 1
-    WHERE token = ${token} RETURNING id
+    WHERE token = ${token} AND deleted_at IS NULL RETURNING id
   `
   return rows.length ? (rows[0].id as number) : null
 }
 
-/** Všechny přihlášky pro Přípravu, nejnovější první. Token se nevrací. */
+/** Všechny přihlášky pro Přípravu včetně smazaných, nejnovější první. Token se nevrací. */
 export async function listPrihlasky(): Promise<StoredPrihlaska[]> {
   await ensurePrihlaskaTables()
-  const rows = await sql`SELECT id, data, created_at, updated_at, edits FROM prihlasky ORDER BY created_at DESC`
+  const rows = await sql`SELECT id, data, created_at, updated_at, edits, deleted_at FROM prihlasky ORDER BY created_at DESC`
   return rows.map(rowTo)
 }
 
 /** Neprázdné citlivé odpovědi podle id přihlášky. Volat jen po checkAvoidPassword. */
 export async function listAvoidNotes(): Promise<Record<number, string>> {
   await ensurePrihlaskaTables()
-  const rows = await sql`SELECT id, avoid_note FROM prihlasky WHERE avoid_note <> ''`
+  const rows = await sql`SELECT id, avoid_note FROM prihlasky WHERE avoid_note <> '' AND deleted_at IS NULL`
   return Object.fromEntries(rows.map(r => [r.id as number, r.avoid_note as string]))
 }

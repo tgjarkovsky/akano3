@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/admin-password"
 import { parseStatusChange } from "@/lib/cast"
-import { deletePrihlaska, setPayment, setStatus } from "@/lib/cast-store"
+import { deletePrihlaska, restorePrihlaska, setPayment, setStatus } from "@/lib/cast-store"
 import { isIsoDate } from "@/lib/character-doc"
 import { runExists } from "@/lib/spis-store"
 
@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic"
 // POST /api/priprava/prihlasky/[id]
 //   { status, runId }         stav přihlášky a běh (přijatý a náhradník běh mají, ostatní ne)
 //   { paidAt, paymentNote }   platba hry (paidAt null = nezaplaceno)
+//   { restore: true }         vrátí smazanou přihlášku
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const denied = await requireAdmin(req)
   if (denied) return denied
@@ -19,6 +20,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const b = await req.json().catch(() => null) as Record<string, unknown> | null
     if (!b) return new Response("Bad request", { status: 400 })
 
+    if (b.restore === true) {
+      if (!(await restorePrihlaska(id))) return new Response("Smazaná přihláška neexistuje", { status: 404 })
+      return new Response(null, { status: 204 })
+    }
     if ("status" in b) {
       const change = parseStatusChange(b.status, b.runId)
       if ("error" in change) return new Response(change.error, { status: 400 })
@@ -39,7 +44,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
 }
 
-// DELETE /api/priprava/prihlasky/[id]   smaže přihlášku (duplikát, troll, test)
+// DELETE /api/priprava/prihlasky/[id]   smaže přihlášku (duplikát, troll, test), jen soft delete
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const denied = await requireAdmin(req)
   if (denied) return denied

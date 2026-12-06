@@ -284,6 +284,12 @@ const labelOf = (list: readonly { value: string; label: string }[], v: string) =
 
 export type NameOf = (kind: PrefKind | "team", id: string) => string
 
+/** Co uvidí hráč na odkazu přihlášky nebo karty, kterou Příprava smazala. */
+export const CANCELLED = {
+  title: "Přihláška je zrušená",
+  text: "Tuhle přihlášku jsme zrušili, nejčastěji proto, že šlo o duplikát nebo test. Jestli jde o omyl, napiš organizátorům.",
+}
+
 /** Sloupce přihlášky pro export (CSV, záloha do Sheetu), bez data odeslání. */
 export const prihlaskaHeader = (): string[] => [
   "Jméno", "Příjmení", "Přezdívka", "E-mail", "Telefon", "Běh", "Náhradník", "Newsletter",

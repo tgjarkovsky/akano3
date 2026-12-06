@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
-import { getCatalog, isPrihlaskaToken } from "@/lib/prihlaska-store"
+import { getCatalog, getPrihlaskaByToken, isPrihlaskaToken } from "@/lib/prihlaska-store"
+import { CANCELLED } from "@/lib/prihlaska"
 import { getPlayerRun, getRunCast } from "@/lib/cast-store"
 import { publishedSpisToken } from "@/lib/spis-store"
 import { formatRunDate } from "@/lib/character-doc"
@@ -39,6 +40,16 @@ function Shell({ children }: { children: ReactNode }) {
 export default async function KartaPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params
   const run = isPrihlaskaToken(token) ? await getPlayerRun(token) : null
+  if (!run && isPrihlaskaToken(token) && (await getPrihlaskaByToken(token))?.deletedAt) {
+    return (
+      <Shell>
+        <main className="pr-sheet" style={{ maxWidth: 560 }}>
+          <h1 style={{ margin: "0 0 14px", fontSize: "2rem" }}>{CANCELLED.title}</h1>
+          <p style={{ margin: 0 }}>{CANCELLED.text}</p>
+        </main>
+      </Shell>
+    )
+  }
   if (!run) {
     return (
       <Shell>

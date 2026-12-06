@@ -1,3 +1,5 @@
+## [2026-12-06] - Přihlášky: mazání je jen soft delete (sloupec deleted_at) s dvojitým potvrzením. Smazaná přihláška uvolní postavu a vypadne z trojice, fotka a záznam o mailech zůstanou. V Přípravě je filtr Smazané s tlačítkem Vrátit; obsazení, losování, maily a karta smazané vynechávají. Hráč na odkazu přihlášky nebo karty uvidí „Přihláška je zrušená“.
+
 ## [2026-12-06] - Přihláška: v kroku „Za co se hlásíš“ volba „Nechci je hrát“ u romantických zápletek (pole noRomance). Ukazuje se v souhrnu, v detailu přihlášky v Přípravě a jako sloupec „Bez romantiky“ na konci CSV a zálohy.
 
 ## [2026-12-05] - Přihláška: pod souhrnem nepovinná otázka, s kým by hráč nechtěl bližší kontakt nebo vztah. Odpověď se ukládá zvlášť (sloupec avoid_note), nejde do zálohy, CSV ani zpět hráči; v Přípravě (Přihlášky → Citlivé odpovědi) ji ukáže jen dodatečné heslo, ověřené na serveru proti scrypt otisku.

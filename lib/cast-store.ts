@@ -102,7 +102,7 @@ export async function listAdminStates(): Promise<AdminState[]> {
 /** Týmové údaje všech přihlášek pro kontrolu skupin (lib/team-groups.ts). */
 export async function teamEntries(): Promise<{ id: number; teamGroup: number | null; data: Prihlaska }[]> {
   await ensureCastTables()
-  const rows = await sql`SELECT id, team_group, data FROM prihlasky`
+  const rows = await sql`SELECT id, team_group, data FROM prihlasky WHERE deleted_at IS NULL`
   return rows.map(r => ({ id: r.id as number, teamGroup: (r.team_group as number | null) ?? null, data: r.data as Prihlaska }))
 }
 
@@ -150,16 +150,24 @@ export async function setStatus(id: number, status: CastStatus, runId: number | 
   return true
 }
 
-/** Smaže přihlášku se vším, co k ní patří (postava, fotka, maily). Duplikáty a trollové. */
+/**
+ * Soft delete (duplikáty, testy, trollové): přihláška zůstane v databázi, ale
+ * uvolní postavu a vypadne z trojice. Fotka a záznam o mailech zůstávají.
+ */
 export async function deletePrihlaska(id: number): Promise<boolean> {
   await ensureCastTables()
   const [rows] = await sql.transaction([
-    sql`DELETE FROM prihlasky WHERE id = ${id} RETURNING id`,
+    sql`UPDATE prihlasky SET deleted_at = NOW(), team_group = NULL WHERE id = ${id} AND deleted_at IS NULL RETURNING id`,
     sql`DELETE FROM run_cast WHERE prihlaska_id = ${id}`,
-    sql`DELETE FROM player_photos WHERE prihlaska_id = ${id}`,
-    sql`DELETE FROM mail_log WHERE prihlaska_id = ${id}`,
     dissolveSingles(),
   ])
+  return rows.length > 0
+}
+
+/** Vrátí smazanou přihlášku. Postavu a trojici je potřeba nastavit znovu. */
+export async function restorePrihlaska(id: number): Promise<boolean> {
+  await ensureCastTables()
+  const rows = await sql`UPDATE prihlasky SET deleted_at = NULL WHERE id = ${id} AND deleted_at IS NOT NULL RETURNING id`
   return rows.length > 0
 }
 
@@ -186,8 +194,8 @@ export async function getCastBoard(runId: number): Promise<{ candidates: CastCan
     sql`
       SELECT p.id, p.status, p.data, c.character_id
       FROM prihlasky p LEFT JOIN run_cast c ON c.prihlaska_id = p.id AND c.run_id = ${runId}
-      WHERE (p.run_id = ${runId} AND p.status IN ('accepted', 'substitute'))
-         OR (p.run_id IS NULL AND p.status = 'substitute')
+      WHERE p.deleted_at IS NULL AND ((p.run_id = ${runId} AND p.status IN ('accepted', 'substitute'))
+         OR (p.run_id IS NULL AND p.status = 'substitute'))
       ORDER BY p.data->>'lastName', p.data->>'firstName'
     `,
     sql`SELECT cast_published_at FROM runs WHERE id = ${runId}`,
@@ -213,7 +221,7 @@ export async function assignCast(runId: number, characterId: string, prihlaskaId
     await sql`DELETE FROM run_cast WHERE run_id = ${runId} AND character_id = ${characterId}`
     return null
   }
-  const [p] = await sql`SELECT status, run_id FROM prihlasky WHERE id = ${prihlaskaId}`
+  const [p] = await sql`SELECT status, run_id FROM prihlasky WHERE id = ${prihlaskaId} AND deleted_at IS NULL`
   if (!p) return "Přihláška neexistuje"
   if (!canBeCast({ status: p.status as CastStatus, runId: p.run_id as number | null }, runId)) return "Hráč není přijatý na tenhle běh"
   await sql.transaction([
@@ -232,7 +240,7 @@ export async function assignCastMany(runId: number, pairs: { characterId: string
   if (pairs.length === 0) return null
   const ids = pairs.map(p => p.prihlaskaId)
   if (new Set(ids).size !== ids.length || new Set(pairs.map(p => p.characterId)).size !== pairs.length) return "Návrh obsazuje někoho dvakrát"
-  const rows = await sql`SELECT id, status, run_id FROM prihlasky WHERE id = ANY(${ids})`
+  const rows = await sql`SELECT id, status, run_id FROM prihlasky WHERE id = ANY(${ids}) AND deleted_at IS NULL`
   if (rows.length !== ids.length) return "Přihláška neexistuje"
   if (!rows.every(r => canBeCast({ status: r.status as CastStatus, runId: r.run_id as number | null }, runId))) return "Návrh obsahuje hráče, který není přijatý na tenhle běh"
   const chars = pairs.map(p => p.characterId)
@@ -284,8 +292,8 @@ export async function getRoster(runId: number): Promise<Roster | null> {
       FROM prihlasky p
       LEFT JOIN run_cast c ON c.prihlaska_id = p.id AND c.run_id = ${runId}
       LEFT JOIN player_photos f ON f.prihlaska_id = p.id
-      WHERE (p.run_id = ${runId} AND p.status IN ('accepted', 'substitute'))
-         OR (p.run_id IS NULL AND p.status = 'substitute')
+      WHERE p.deleted_at IS NULL AND ((p.run_id = ${runId} AND p.status IN ('accepted', 'substitute'))
+         OR (p.run_id IS NULL AND p.status = 'substitute'))
       ORDER BY p.status, p.substitute_rank NULLS LAST, p.data->>'lastName', p.data->>'firstName'
     `,
     sql`
@@ -327,7 +335,7 @@ export async function getMailTargets(ids: number[]): Promise<{ id: number; token
     FROM prihlasky p
     LEFT JOIN run_cast c ON c.prihlaska_id = p.id AND c.run_id = p.run_id
     LEFT JOIN player_photos f ON f.prihlaska_id = p.id
-    WHERE p.id = ANY(${ids}::int[])
+    WHERE p.id = ANY(${ids}::int[]) AND p.deleted_at IS NULL
   `
   return rows.map(r => ({
     id: r.id as number, token: r.token as string, status: r.status as CastStatus, runId: (r.run_id as number | null) ?? null, data: r.data as Prihlaska,
@@ -368,7 +376,7 @@ export async function getPlayerRun(token: string): Promise<PlayerRun | null> {
     JOIN runs r ON r.id = p.run_id AND r.cast_published_at IS NOT NULL
     JOIN run_cast c ON c.prihlaska_id = p.id AND c.run_id = p.run_id
     LEFT JOIN player_photos f ON f.prihlaska_id = p.id
-    WHERE p.token = ${token} AND p.status = 'accepted'
+    WHERE p.token = ${token} AND p.status = 'accepted' AND p.deleted_at IS NULL
   `
   if (!r) return null
   return {
@@ -438,7 +446,7 @@ export async function getRunCast(runId: number): Promise<CastMember[]> {
   const rows = await sql`
     SELECT c.character_id, p.data, f.uploaded_at FROM run_cast c
     JOIN runs r ON r.id = c.run_id AND r.cast_published_at IS NOT NULL
-    JOIN prihlasky p ON p.id = c.prihlaska_id
+    JOIN prihlasky p ON p.id = c.prihlaska_id AND p.deleted_at IS NULL
     LEFT JOIN player_photos f ON f.prihlaska_id = c.prihlaska_id
     WHERE c.run_id = ${runId}
   `

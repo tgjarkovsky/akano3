@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useMemo, useState } from "react"
-import { IconDownload, IconExternalLink, IconChevronDown, IconChevronRight, IconMail, IconUsersGroup, IconX, IconCheck, IconUnlink, IconLock } from "@tabler/icons-react"
+import { IconDownload, IconExternalLink, IconChevronDown, IconChevronRight, IconMail, IconUsersGroup, IconX, IconCheck, IconUnlink, IconLock, IconArrowBackUp } from "@tabler/icons-react"
 import { adminFetch, getOrganizer } from "@/lib/admin-client"
 import { downloadText } from "@/lib/download"
 import { nameOf } from "@/lib/prihlaska-names"
@@ -32,10 +32,13 @@ const date = (iso: string) => new Date(iso).toLocaleString("cs-CZ", { day: "nume
 
 export function PrihlaskyPanel() {
   const { runs, activeRunId, addToast } = useGame()
-  const [rows, setRows] = useState<Row[] | null>(null)
+  const [allRows, setRows] = useState<Row[] | null>(null)
+  // Smazané (soft delete) se ukazují jen ve filtru Smazané, jinak se nikam nepočítají.
+  const rows = useMemo(() => allRows?.filter(r => !r.deletedAt) ?? null, [allRows])
+  const deleted = useMemo(() => allRows?.filter(r => r.deletedAt) ?? [], [allRows])
   const [error, setError] = useState("")
   const [open, setOpen] = useState<number | null>(null)
-  const [filter, setFilter] = useState<CastStatus | "all">("all")
+  const [filter, setFilter] = useState<CastStatus | "all" | "deleted">("all")
   const [busy, setBusy] = useState<number | null>(null)
   const [sending, setSending] = useState(false)
   const [pairing, setPairing] = useState<{ groups: number[][]; ambiguous: number[][] } | null>(null)
@@ -48,7 +51,7 @@ export function PrihlaskyPanel() {
     if (fresh.ok) setRows(await fresh.json())
   }
   const short = (id: number) => {
-    const d = rows?.find(r => r.id === id)?.data
+    const d = allRows?.find(r => r.id === id)?.data
     return d ? `${d.firstName} ${d.lastName}` : `#${id}`
   }
   /** Ostatní členové trojice přihlášky. */
@@ -112,7 +115,8 @@ export function PrihlaskyPanel() {
 
   const remove = async (r: Row) => {
     const who = `${r.data.firstName} ${r.data.lastName}`
-    if (!window.confirm(`Smazat přihlášku ${who} (${r.data.email})?\nZmizí i postava, fotka a záznam o mailech. Nejde to vrátit.`)) return
+    if (!window.confirm(`Smazat přihlášku ${who} (${r.data.email})?`)) return
+    if (!window.confirm(`Opravdu smazat ${who}?\nHráč přijde o odkaz na přihlášku i kartu, uvolní se postava a vypadne z trojice. Vrátit to jde ve filtru Smazané, postavu a trojici pak ale nastav znovu.`)) return
     setBusy(r.id)
     try {
       const res = await adminFetch(`/api/priprava/prihlasky/${r.id}`, { method: "DELETE" })
@@ -121,6 +125,22 @@ export function PrihlaskyPanel() {
       addToast(`Přihláška ${who} smazána`, "success")
     } catch (e) {
       addToast((e as Error).message || "Přihlášku se nepodařilo smazat.", "error")
+    } finally {
+      setBusy(null)
+    }
+  }
+  const restore = async (r: Row) => {
+    const who = `${r.data.firstName} ${r.data.lastName}`
+    setBusy(r.id)
+    try {
+      const res = await adminFetch(`/api/priprava/prihlasky/${r.id}`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ restore: true }),
+      })
+      if (!res.ok) throw new Error(await res.text())
+      await reload()
+      addToast(`Přihláška ${who} vrácena. Postavu a trojici nastav znovu.`, "success")
+    } catch (e) {
+      addToast((e as Error).message || "Přihlášku se nepodařilo vrátit.", "error")
     } finally {
       setBusy(null)
     }
@@ -164,7 +184,7 @@ export function PrihlaskyPanel() {
     for (const r of rows ?? []) m[r.status] = (m[r.status] ?? 0) + 1
     return m
   }, [rows])
-  const shown = (rows?.filter(r => filter === "all" || r.status === filter) ?? [])
+  const shown = (filter === "deleted" ? deleted : rows?.filter(r => filter === "all" || r.status === filter) ?? [])
     .sort((a, b) => filter === "substitute" ? (a.substituteRank ?? 1e9) - (b.substituteRank ?? 1e9) : 0)
   const unpaired = rows?.filter(r => r.data.paths.team && r.teamGroup === null).length ?? 0
 
@@ -236,19 +256,24 @@ export function PrihlaskyPanel() {
           </div>
         </div>
       )}
-      {rows && rows.length > 0 && (
+      {allRows && allRows.length > 0 && (
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }} role="group" aria-label="Filtr podle stavu">
           {([{ value: "all", label: "Všechny" }, ...CAST_STATUSES] as const).map(o => (
             <button key={o.value} className={filter === o.value ? "filter-chip filter-chip-on" : "filter-chip"} aria-pressed={filter === o.value} onClick={() => setFilter(o.value)}>
-              {o.label} <span style={{ opacity: 0.7 }}>{o.value === "all" ? rows.length : statusCounts[o.value] ?? 0}</span>
+              {o.label} <span style={{ opacity: 0.7 }}>{o.value === "all" ? rows?.length ?? 0 : statusCounts[o.value] ?? 0}</span>
             </button>
           ))}
+          {deleted.length > 0 && (
+            <button className={filter === "deleted" ? "filter-chip filter-chip-on" : "filter-chip"} aria-pressed={filter === "deleted"} onClick={() => setFilter("deleted")}>
+              Smazané <span style={{ opacity: 0.7 }}>{deleted.length}</span>
+            </button>
+          )}
         </div>
       )}
       {error && <p role="alert" className="conflict" style={{ margin: 0 }}>{error}</p>}
-      {rows && rows.length === 0 && <p style={{ color: "var(--c-text-muted)" }}>Zatím žádná přihláška.</p>}
-      {rows && rows.length > 0 && shown.length === 0 && <p style={{ color: "var(--c-text-muted)" }}>V tomhle stavu žádná přihláška není.</p>}
-      {rows && rows.length > 0 && (
+      {allRows && allRows.length === 0 && <p style={{ color: "var(--c-text-muted)" }}>Zatím žádná přihláška.</p>}
+      {allRows && allRows.length > 0 && shown.length === 0 && <p style={{ color: "var(--c-text-muted)" }}>V tomhle stavu žádná přihláška není.</p>}
+      {allRows && allRows.length > 0 && shown.length > 0 && (
         <div className="spisy-table-wrap">
           <table className="spisy-table">
             <thead><tr><th aria-label="Detail" /><th>Hráč</th><th>Stav</th><th>Chce běh</th><th>Hlásí se za</th><th>★ Chci moc</th><th>Odesláno</th><th aria-label="Smazat" /></tr></thead>
@@ -263,7 +288,7 @@ export function PrihlaskyPanel() {
                       <td><button className="icon-btn" aria-expanded={isOpen} aria-label={`Detail ${d.firstName} ${d.lastName}`} onClick={() => setOpen(isOpen ? null : r.id)}>
                         {isOpen ? <IconChevronDown size={15} /> : <IconChevronRight size={15} />}</button></td>
                       <td><span style={{ fontWeight: 700 }}>{d.firstName} {d.lastName}</span>{d.nickname && <span style={{ color: "var(--c-text-muted)" }}> · {d.nickname}</span>}</td>
-                      <td>
+                      {r.deletedAt ? <td style={{ color: "var(--c-text-muted)" }}>smazáno {date(r.deletedAt)}</td> : <td>
                         <span style={{ display: "inline-flex", gap: 6, whiteSpace: "nowrap" }}>
                           <Segmented label={`Stav ${d.firstName} ${d.lastName}`} options={[...CAST_STATUSES]} value={r.status} busy={busy === r.id}
                             onChange={s => setStatus(r, s, r.runId ?? undefined)} />
@@ -285,7 +310,7 @@ export function PrihlaskyPanel() {
                             mail o nepřijetí {new Date(r.rejectionSentAt).toLocaleDateString("cs-CZ")}
                           </span>
                         )}
-                      </td>
+                      </td>}
                       <td style={{ color: "var(--c-text-muted)" }}>{label(RUN_CHOICES, d.run).split(",")[0]}</td>
                       <td>
                         {[d.paths.adult && "dospělý", d.paths.team && `tým (${Object.keys(d.team.picks).map(t => nameOf("team", t).replace("Tým ", "")).join(", ")})`, d.paths.student && "student"].filter(Boolean).join(", ")}
@@ -297,12 +322,15 @@ export function PrihlaskyPanel() {
                       </td>
                       <td>{wants.join(", ") || <span style={{ color: "var(--c-text-faint)" }}>—</span>}</td>
                       <td style={{ color: "var(--c-text-muted)", whiteSpace: "nowrap" }}>{date(r.createdAt)}{r.edits > 0 && ` · upr. ${r.edits}×`}</td>
-                      <td><button className="cast-drop" disabled={busy === r.id} aria-label={`Smazat přihlášku ${d.firstName} ${d.lastName}`}
-                        title="Smazat přihlášku" onClick={() => remove(r)}><IconX size={15} /></button></td>
+                      <td>{r.deletedAt
+                        ? <button className="cast-drop" disabled={busy === r.id} aria-label={`Vrátit přihlášku ${d.firstName} ${d.lastName}`}
+                            title="Vrátit smazanou přihlášku" onClick={() => restore(r)}><IconArrowBackUp size={15} /></button>
+                        : <button className="cast-drop" disabled={busy === r.id} aria-label={`Smazat přihlášku ${d.firstName} ${d.lastName}`}
+                            title="Smazat přihlášku" onClick={() => remove(r)}><IconX size={15} /></button>}</td>
                     </tr>
                     {isOpen && <tr><td /><td colSpan={7}>
                       <Detail p={r} avoid={avoid ? avoid[r.id] ?? "" : null} />
-                      {d.paths.team && (
+                      {d.paths.team && !r.deletedAt && (
                         <TeamLink row={r} mates={matesOf(r)} others={(rows ?? []).filter(x => x.id !== r.id && x.data.paths.team && !matesOf(r).includes(x))}
                           busy={linking} short={short} onJoin={id => joinGroups(r, id)} onUnlink={() => postGroups({ unlink: r.id })} />
                       )}
