@@ -6,7 +6,7 @@ import {
   RUN_CHOICES, SUBSTITUTE_CHOICES, NEWSLETTER_CHOICES, GENDER_CHOICES, KIND_LABELS, EDIT_UNTIL,
   findConflicts, fitsGender, openCount, prefOf, type Pref, type PrefKind,
 } from "@/lib/prihlaska"
-import { activeSteps, entriesOf, genderMark, showsCharacters, visibleEntries, type Draft, type StepId } from "./draft"
+import { activeSteps, entriesOf, genderMark, genderWord, showsCharacters, visibleEntries, type Draft, type StepId } from "./draft"
 import { PrefCard, Motto, usePr } from "./parts"
 
 // Obsah jednotlivých kroků přihlášky.
@@ -15,7 +15,8 @@ type StepProps = { draft: Draft; update: (fn: (d: Draft) => Draft) => void }
 
 export function Head({ title, lead, required }: { title: string; lead?: React.ReactNode; required?: boolean }) {
   return <>
-    <h1>{title}{required && <span className="pr-req"> *</span>}</h1>
+    {/* tabIndex: po přechodu na krok sem skočí fokus (čtečka ohlásí nový krok) */}
+    <h1 tabIndex={-1}>{title}{required && <Req />}</h1>
     {lead && <p className="pr-lead">{lead}</p>}
   </>
 }
@@ -26,7 +27,7 @@ export function Intro() {
   return <>
     <Head title="Přihláška na Akano3"
       lead="Hrajeme dva běhy: 22.–25. 7. a 29. 7.–1. 8. 2027. Přihláška slouží k registraci i k výběru postavy. Medailonky postav, týmů, jednotek a kruhů čteš přímo tady." />
-    <p className="pr-hint">O hře, světě a organizaci se dočteš na webu <a href="https://akano.rolling.cz" target="_blank" rel="noreferrer">akano.rolling.cz</a>.</p>
+    <p className="pr-hint">O hře, světě a organizaci se dočteš na webu <a href="https://akano.rolling.cz" target="_blank" rel="noreferrer">akano.rolling.cz<span className="sr-only"> (otevře se v novém okně)</span></a>.</p>
     <details className="pr-note"><summary>Jak přidělujeme postavy</summary>
       Losujeme 6 lidí na dospělé role a 30 na studentské. Z vylosovaných nejdřív sestavíme kompletní trojice, které se hlásily jako tým (nejvýš 5 týmů). Dvojicím doplníme jejich třetího. Zbytek obsadíme podle preferencí. Nakamuru přednostně dostane člověk se zrakovým postižením, když se jich přihlásí víc, losujeme mezi nimi.
     </details>
@@ -41,29 +42,34 @@ export function Intro() {
 /** Jak volit u postav a prvků; ukazuje se v prvním kroku s volbami. */
 export function HowToChoose() {
   return (
-    <div className="pr-note"><b>Jak vybírat.</b> U každé možnosti volíš <b>★ Hodně chci</b>, <b>Klidně</b> nebo <b>✕ Nechci</b>. Na začátku je všude zakliknuto „Klidně“. Nevybírej jedinou postavu, ale spíš vyřaď, co hrát nechceš. Čím víc možností necháš otevřených, tím snáz ti postavu sestavíme. Když toho vyřadíš moc, nemusí se pro tebe postava najít, i když projdeš losováním.</div>
+    <div className="pr-note"><b>Jak vybírat.</b> U každé možnosti volíš <b><span aria-hidden="true">★ </span>Hodně chci</b>, <b>Klidně</b> nebo <b><span aria-hidden="true">✕ </span>Nechci</b>. Na začátku je všude zakliknuto „Klidně“. Nevybírej jedinou postavu, ale spíš vyřaď, co hrát nechceš. Čím víc možností necháš otevřených, tím snáz ti postavu sestavíme. Když toho vyřadíš moc, nemusí se pro tebe postava najít, i když projdeš losováním.</div>
   )
 }
 
+/** Hvězdička povinného pole je jen pro oko; čtečka dostane aria-required u pole. */
+const Req = () => <span className="pr-req" aria-hidden="true"> *</span>
+
+/** Pole s popiskem. Nápověda má id `${id}-help`, pole na ni odkazuje přes aria-describedby. */
 function Field({ id, label, required, help, wide, children }: { id?: string; label: string; required?: boolean; help?: string; wide?: boolean; children: React.ReactNode }) {
   return (
     <div className={`pr-field${wide ? " pr-field-wide" : ""}`}>
-      {id ? <label className="pr-flabel" htmlFor={id}>{label}{required && <span className="pr-req"> *</span>}</label>
-        : <span className="pr-flabel">{label}{required && <span className="pr-req"> *</span>}</span>}
+      {id ? <label className="pr-flabel" htmlFor={id}>{label}{required && <Req />}</label>
+        : <span className="pr-flabel">{label}{required && <Req />}</span>}
       {children}
-      {help && <small>{help}</small>}
+      {help && <small id={id ? `${id}-help` : undefined}>{help}</small>}
     </div>
   )
 }
 
-function Choices<T extends string | boolean>({ name, value, options, onChange, disabled, cols, label }: {
+function Choices<T extends string | boolean>({ name, value, options, onChange, disabled, cols, label, required }: {
   name: string; value: T | "" | null; options: { value: T; label: string; sub?: string }[]; onChange: (v: T) => void; disabled?: boolean
   /** pevný počet sloupců; bez něj se volby skládají podle šířky */
   cols?: 2 | 3
   label?: string
+  required?: boolean
 }) {
   return (
-    <div className={`pr-choices${cols ? ` pr-choices-${cols}` : ""}`} role="radiogroup" aria-label={label}>
+    <div className={`pr-choices${cols ? ` pr-choices-${cols}` : ""}`} role="radiogroup" aria-label={label} aria-required={required || undefined}>
       {options.map(o => (
         <label key={String(o.value)} className="pr-choice">
           <input type="radio" name={name} checked={value === o.value} onChange={() => onChange(o.value)} disabled={disabled} />
@@ -78,7 +84,7 @@ function Choices<T extends string | boolean>({ name, value, options, onChange, d
 function Question({ title, hint, required, children }: { title: string; hint?: string; required?: boolean; children: React.ReactNode }) {
   return (
     <section className="pr-question">
-      <div className="pr-section"><h2>{title}{required && <span className="pr-req"> *</span>}</h2></div>
+      <div className="pr-section"><h2>{title}{required && <Req />}</h2></div>
       {hint && <p className="pr-hint pr-question-hint">{hint}</p>}
       {children}
     </section>
@@ -86,11 +92,11 @@ function Question({ title, hint, required, children }: { title: string; hint?: s
 }
 
 /** Zaškrtávací potvrzení: celý řádek je klikací, text v normálním písmu. */
-function Check({ checked, onChange, disabled, children }: { checked: boolean; onChange: (v: boolean) => void; disabled?: boolean; children: React.ReactNode }) {
+function Check({ id, checked, onChange, disabled, children }: { id: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean; children: React.ReactNode }) {
   return (
     <label className="pr-check">
-      <input type="checkbox" checked={checked} disabled={disabled} onChange={e => onChange(e.target.checked)} />
-      <span>{children}<span className="pr-req"> *</span></span>
+      <input id={id} type="checkbox" checked={checked} disabled={disabled} aria-required="true" onChange={e => onChange(e.target.checked)} />
+      <span>{children}<Req /></span>
     </label>
   )
 }
@@ -100,8 +106,9 @@ type TextKey = "firstName" | "lastName" | "nickname" | "email" | "phone"
 export function Person({ draft: d, update }: StepProps) {
   const { readOnly } = usePr()
   // name + autocomplete, ať prohlížeč nabídne uložené jméno, e-mail a telefon
-  const text = (k: TextKey, name: string, type = "text", autoComplete = name) => (
+  const text = (k: TextKey, name: string, type = "text", autoComplete = name, { required = true, help = false } = {}) => (
     <input id={`pr-${k}`} name={name} className="pr-input" type={type} value={d[k]} autoComplete={autoComplete} disabled={readOnly}
+      aria-required={required || undefined} aria-describedby={help ? `pr-${k}-help` : undefined}
       onChange={e => { const v = e.target.value; update(x => ({ ...x, [k]: v })) }} />
   )
   return <>
@@ -113,27 +120,27 @@ export function Person({ draft: d, update }: StepProps) {
         <Field id="pr-email" label="E-mail" required>{text("email", "email", "email")}</Field>
         <Field id="pr-phone" label="Telefon" required>{text("phone", "tel", "tel")}</Field>
         <Field id="pr-nickname" label="Jméno do seznamů hráčů (nepovinné)" wide
-          help="Když tě lidi znají jinak než podle občanského jména.">{text("nickname", "nickname", "text", "off")}</Field>
+          help="Když tě lidi znají jinak než podle občanského jména.">{text("nickname", "nickname", "text", "off", { required: false, help: true })}</Field>
       </form>
     </Question>
     <Question title="Na který běh chceš jet?" required>
-      <Choices name="run" label="Běh" value={d.run} cols={3} disabled={readOnly} onChange={v => update(x => ({ ...x, run: v }))}
+      <Choices name="run" label="Běh" required value={d.run} cols={3} disabled={readOnly} onChange={v => update(x => ({ ...x, run: v }))}
         options={RUN_CHOICES.map(o => ({ value: o.value, label: o.label.split(",")[0], sub: o.label.split(", ")[1] }))} />
     </Question>
     <Question title="Náhradnický seznam" required hint="Když bude příliš mnoho zájemců a nedostaneš se na hru při prvním rozdělování, můžeme ti později nabídnout uvolněnou roli podle tvých preferencí. Dokdy ti můžeme psát?">
-      <Choices name="substitute" label="Náhradnický seznam" value={d.substitute} cols={2} disabled={readOnly} onChange={v => update(x => ({ ...x, substitute: v }))}
+      <Choices name="substitute" label="Náhradnický seznam" required value={d.substitute} cols={2} disabled={readOnly} onChange={v => update(x => ({ ...x, substitute: v }))}
         options={SUBSTITUTE_CHOICES.map(o => ({ value: o.value, label: o.label.replace(/ \(.*\)$/, ""), sub: o.label.match(/\((.*)\)/)?.[1] }))} />
     </Question>
     <Question title="Newsletter spolku Rolling" required hint="Chceš dostávat newsletter Rollingu do e-mailu?">
-      <Choices name="newsletter" label="Newsletter" value={d.newsletter} cols={3} disabled={readOnly} onChange={v => update(x => ({ ...x, newsletter: v }))}
+      <Choices name="newsletter" label="Newsletter" required value={d.newsletter} cols={3} disabled={readOnly} onChange={v => update(x => ({ ...x, newsletter: v }))}
         options={NEWSLETTER_CHOICES.map(o => ({ value: o.value, label: o.label }))} />
     </Question>
     <Question title="Potvrzení">
       <div className="pr-checks">
-        <Check checked={d.adult === true} disabled={readOnly} onChange={v => update(x => ({ ...x, adult: v }))}>
+        <Check id="pr-adult" checked={d.adult === true} disabled={readOnly} onChange={v => update(x => ({ ...x, adult: v }))}>
           V době hry mi bude aspoň 18 let.
         </Check>
-        <Check checked={d.consent} disabled={readOnly} onChange={v => update(x => ({ ...x, consent: v }))}>
+        <Check id="pr-consent" checked={d.consent} disabled={readOnly} onChange={v => update(x => ({ ...x, consent: v }))}>
           Souhlasím se zpracováním osobních údajů z přihlášky spolkem Rolling (IČ 02296802) pro přípravu a organizaci hry Akano3. Podrobnosti jsou v dokumentu Informace o zpracování osobních údajů na webu spolku.
         </Check>
       </div>
@@ -145,9 +152,11 @@ export function Paths({ draft: d, update }: StepProps) {
   const { catalog, readOnly } = usePr()
   const path = (k: keyof Draft["paths"], title: string, text: string, meta: string) => (
     <label className="pr-path">
+      {/* Jménem je nadpis volby, popis a počet čtečka řekne až potom. */}
       <input type="checkbox" checked={d.paths[k]} disabled={readOnly}
+        aria-labelledby={`pr-path-${k}`} aria-describedby={`pr-path-${k}-text pr-path-${k}-meta`}
         onChange={e => { const v = e.target.checked; update(x => ({ ...x, paths: { ...x.paths, [k]: v } })) }} />
-      <h3>{title}</h3><p>{text}</p><span className="pr-path-meta">{meta}</span>
+      <h3 id={`pr-path-${k}`}>{title}</h3><p id={`pr-path-${k}-text`}>{text}</p><span className="pr-path-meta" id={`pr-path-${k}-meta`}>{meta}</span>
     </label>
   )
   // Změna rodu zruší tým, jehož vybraná postava už do volby nepatří.
@@ -168,9 +177,9 @@ export function Paths({ draft: d, update }: StepProps) {
       {path("team", "Studentská postava, jako tým", "Hlásíte se ve třech na celý tým. Každý vyplní vlastní přihlášku a vybere, koho z týmu by hrál.", "10 týmů")}
       {path("adult", "Dospělá postava", "Učitelé a vedení akademie. Část hry hraješ monstrum se skriptovanějším obsahem.", "6 postav")}
     </div>
-    <div className="pr-section"><h2>Jaké postavy chceš hrát?<span className="pr-req"> *</span></h2></div>
+    <div className="pr-section"><h2>Jaké postavy chceš hrát?<Req /></h2></div>
     <p className="pr-hint" style={{ marginTop: -4, marginBottom: 10 }}>Gender postav je pevně daný, ale hráčky/hráči je můžou hrát bez ohledu na vlastní gender. Vybírat pak půjde jen z postav podle téhle volby. (Ostatní si můžeš přečíst.) Postava Nakamury je nebinární a vybrat ji můžeš vždy.</p>
-    <Choices name="genderPref" value={d.genderPref} disabled={readOnly} onChange={setGender}
+    <Choices name="genderPref" label="Jaké postavy chceš hrát?" required value={d.genderPref} disabled={readOnly} onChange={setGender}
       options={GENDER_CHOICES.map(o => ({ value: o.value, label: o.label }))} />
     <div className="pr-section"><h2>Chceš se vyhnout romantickým zápletkám?</h2></div>
     <p className="pr-hint" style={{ marginTop: -4, marginBottom: 10 }}>Na této hře se vyskytují romantické zápletky. Nevyskytuje se zde v žádné podobě sex. Romantika se dá hrát zcela nekontaktně a velmi civilně. Jak konkrétně ji se svým protějškem budete hrát, si domluvíte na místě. Kdyby tě hraní takovýchto zápletek přesto nelákalo, sděl nám to předem.</p>
@@ -232,7 +241,7 @@ export function Team({ draft: d, update }: StepProps) {
     <Head title="Hlásíme se jako tým" lead="Vybrat můžete i víc týmů, jen se domluvte, kdo bude hrát koho. Každý z trojice vyplní svou přihlášku." />
     <div className="pr-fields">
       <Field id="pr-mates" label="S kým se hlásíš (jména a příjmení obou)" required wide>
-        <input id="pr-mates" className="pr-input" value={t.mates} disabled={readOnly} onChange={e => setTeam({ mates: e.target.value })} />
+        <input id="pr-mates" className="pr-input" aria-required="true" value={t.mates} disabled={readOnly} onChange={e => setTeam({ mates: e.target.value })} />
       </Field>
     </div>
     <div className="pr-warns">
@@ -246,7 +255,7 @@ export function Team({ draft: d, update }: StepProps) {
     </p>
     {d.paths.student
       ? <p className="pr-okline">Hlásíš se i za studentskou postavu sólo, takže pojedeš i bez nich a dostaneš jinou postavu podle svých voleb.</p>
-      : <Choices name="solo" value={t.solo} disabled={readOnly} onChange={v => setTeam({ solo: v })} options={[
+      : <Choices name="solo" label="Když vylosují jen tebe" required value={t.solo} disabled={readOnly} onChange={v => setTeam({ solo: v })} options={[
           { value: false, label: "Bez nich nejedu", sub: "Moje místo přejde na dalšího vylosovaného." },
           { value: true, label: "Pojedu i bez nich", sub: "V dalším kroku si projdu i ostatní studentské postavy." },
         ]} />}
@@ -278,7 +287,7 @@ export function Team({ draft: d, update }: StepProps) {
                       <label>
                         <input type="radio" name={`who-${team.id}`} checked={t.picks[team.id] === m.id} disabled={!ok || readOnly}
                           onClick={() => pick(team.id, m.id)} onChange={() => {}} />
-                        <b>{m.name}</b><span>{genderMark(m.gender) || " "}</span>
+                        <b>{m.name}</b><span aria-hidden="true">{genderMark(m.gender) || " "}</span>{m.gender && <span className="sr-only">, {genderWord(m.gender)}</span>}
                       </label>
                       <button type="button" className="pr-who-read" onClick={() => openReader("character", m.id, ids)} aria-label={`Číst medailonek: ${m.name}`}>číst</button>
                     </div>
@@ -316,11 +325,11 @@ export function Characters({ howTo }: { howTo?: boolean }) {
       return (
         <section key={team.id} className="pr-team">
           <div className="pr-team-head">
-            <h3>{team.name}</h3>
+            <h2>{team.name}</h2>
             <Motto motto={team.motto} />
             {!readOnly && (allNo
               ? <button type="button" className="pr-mini" onClick={() => bulk(team.id, "ok")}>Vrátit tým na klidně</button>
-              : <button type="button" className="pr-mini" onClick={() => bulk(team.id, "no")}>✕ Nechci nikoho z týmu</button>)}
+              : <button type="button" className="pr-mini" onClick={() => bulk(team.id, "no")}><span aria-hidden="true">✕ </span>Nechci nikoho z týmu</button>)}
           </div>
           {team.themes.length > 0 && <div className="pr-team-meta"><span className="pr-themes">Témata: {team.themes.join(", ")}</span></div>}
           {team.body && <div className="pr-team-text"><SpisText body={team.body} /></div>}
@@ -420,7 +429,7 @@ export function Sensitive({ draft: d, update, goTo }: StepProps & { goTo: (s: St
     <Head title="Citlivá témata" />
     {SENSITIVE_INTRO.map((p, i) => <p key={i} className="pr-lead">{p}</p>)}
     <div className="pr-section"><h2>Co tě podle tvých voleb čeká</h2></div>
-    <p className="pr-hint" style={{ marginTop: -4 }}>Počítá se všechno, co máš na „★ Hodně chci“ nebo „Klidně“{picked.size > 0 && ", a postavy, které jste si vybrali v týmu"}. Když ti něco nesedí, vyřaď to křížkem ✕ v řádku. Vrátit to jde v příslušném kroku.</p>
+    <p className="pr-hint" style={{ marginTop: -4 }}>Počítá se všechno, co máš na „Hodně chci“ nebo „Klidně“{picked.size > 0 && ", a postavy, které jste si vybrali v týmu"}. Když ti něco nesedí, vyřaď to křížkem ✕ v řádku. Vrátit to jde v příslušném kroku.</p>
     <dl className="pr-sum pr-sens-sum">
       <div><dt>Vždy na hře</dt><dd>{ALWAYS.join(", ")}</dd><span /></div>
       <div><dt>Navíc u tvých voleb</dt><dd>{topics.length ? <b>{topics.join(", ")}</b> : "nic dalšího"}</dd><span /></div>
@@ -446,7 +455,7 @@ export function Sensitive({ draft: d, update, goTo }: StepProps & { goTo: (s: St
       </section>
     ))}
     <div className="pr-checks" style={{ marginTop: 28 }}>
-      <Check checked={d.sensitiveOk} disabled={readOnly} onChange={v => update(x => ({ ...x, sensitiveOk: v }))}>
+      <Check id="pr-sensitiveOk" checked={d.sensitiveOk} disabled={readOnly} onChange={v => update(x => ({ ...x, sensitiveOk: v }))}>
         Přečetl(a) jsem si, jaká jsou citlivá témata u mých voleb i témata, která jsou na hře vždy, a nevadí mi.
       </Check>
     </div>
@@ -482,17 +491,17 @@ export function Summary({ draft: d, update, goTo, isNew }: StepProps & { goTo: (
         const ok = entries(k).length - y.length - n.length
         return (
           <div key={k}><dt>{KIND_LABELS[k]}{k === "character" && d.paths.team && " mimo tým"}</dt><dd>
-            {y.length > 0 && <span className="pr-sum-yes">★ {y.join(", ")}</span>}
+            {y.length > 0 && <span className="pr-sum-yes"><span aria-hidden="true">★ </span><span className="sr-only">Hodně chci: </span>{y.join(", ")}</span>}
             {y.length > 0 && ok > 0 && <br />}
             {ok > 0 && `klidně: ${ok === entries(k).length ? "všechny" : `${y.length ? "dalších " : ""}${ok}`}`}
             {!y.length && !ok && "vše vyřazeno"}
-            {n.length > 0 && <><br /><span className="pr-sum-no">{n.join(", ")}</span></>}
+            {n.length > 0 && <><br /><span className="pr-sum-no"><span className="sr-only">Nechci: </span>{n.join(", ")}</span></>}
           </dd>{edit(STEP_OF[k])}</div>
         )
       })}
     </dl>
     {kinds.length > 0 && <>
-      <div className="pr-section"><h2>Jaké možnosti necháváš otevřené</h2><span className="pr-label"><span className="pr-key-yes">■</span> hodně chci · <span className="pr-key-ok">■</span> klidně · zbytek vyřazeno</span></div>
+      <div className="pr-section"><h2>Jaké možnosti necháváš otevřené</h2><span className="pr-label" aria-hidden="true"><span className="pr-key-yes">■</span> hodně chci · <span className="pr-key-ok">■</span> klidně · zbytek vyřazeno</span></div>
       <div className="pr-meter">
         {kinds.map(k => {
           const c = openCount(prefs, k, entries(k).map(e => e.id))

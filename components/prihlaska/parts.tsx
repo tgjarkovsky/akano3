@@ -1,6 +1,6 @@
 "use client"
 
-import React, { createContext, useContext } from "react"
+import React, { createContext, useContext, useId } from "react"
 import { excerpt } from "@/lib/character-doc"
 import { SpisText } from "@/components/spis/spis-text"
 import { CIRCLE_ONLY_GENDER, prefOf, type Catalog, type CatalogEntry, type GenderChoice, type Pref, type PrefKind, type Prefs } from "@/lib/prihlaska"
@@ -26,10 +26,11 @@ export function usePr(): PrCtx {
   return ctx
 }
 
-const OPTIONS: { v: Pref; label: string; cls: string }[] = [
-  { v: "yes", label: "★ Hodně chci", cls: "pr-tri-yes" },
+// Symbol je jen pro oko; čtečka obrazovky by ho četla nahlas („černá hvězda“).
+const OPTIONS: { v: Pref; icon?: string; label: string; cls: string }[] = [
+  { v: "yes", icon: "★", label: "Hodně chci", cls: "pr-tri-yes" },
   { v: "ok", label: "Klidně", cls: "pr-tri-ok" },
-  { v: "no", label: "✕ Nechci", cls: "pr-tri-no" },
+  { v: "no", icon: "✕", label: "Nechci", cls: "pr-tri-no" },
 ]
 
 export function Tri({ kind, id, name, where = "card" }: { kind: PrefKind; id: string; name: string; where?: string }) {
@@ -41,7 +42,7 @@ export function Tri({ kind, id, name, where = "card" }: { kind: PrefKind; id: st
         <label key={o.v} className={o.cls}>
           <input type="radio" name={`${where}-${kind}-${id}`} value={o.v} checked={value === o.v} disabled={readOnly}
             onChange={() => setPref(kind, id, o.v)} />
-          {o.label}
+          {o.icon && <span aria-hidden="true">{o.icon} </span>}{o.label}
         </label>
       ))}
     </div>
@@ -76,6 +77,7 @@ export function PrefCard({ kind, entry, list, inactive, children }: {
   children?: React.ReactNode
 }) {
   const { catalog, prefs, openReader } = usePr()
+  const excerptId = useId()
   const v = prefOf(prefs, kind, entry.id)
   // U studentských postav je tým v hlavičce sekce; štítek by se opakoval.
   const team = kind !== "character" && entry.teamId ? catalog.teams.find(t => t.id === entry.teamId) : undefined
@@ -92,13 +94,14 @@ export function PrefCard({ kind, entry, list, inactive, children }: {
       {team && <span className="pr-chip">{team.name}</span>}
       {role && <span className="pr-chip">{role}</span>}
       {only && <span className="pr-chip pr-chip-fixed">{ONLY[only]}</span>}
-      {fixed.map(f => <span key={f} className="pr-chip pr-chip-fixed" title="Pevně dané">◆ {f}</span>)}
+      {fixed.map(f => <span key={f} className="pr-chip pr-chip-fixed" title="Pevně dané"><span aria-hidden="true">◆ </span><span className="sr-only">Pevně dané: </span>{f}</span>)}
     </div>
   )
   const head = (
     <span className="pr-card-head">
       <span className="pr-name">{entry.name}</span>
-      {gender && <span className="pr-gender" title={genderWord} aria-label={genderWord}>{gender}</span>}
+      {gender && <span className="pr-gender" title={genderWord} aria-hidden="true">{gender}</span>}
+      {genderWord && <span className="sr-only">, {genderWord}</span>}
     </span>
   )
   return (
@@ -114,10 +117,11 @@ export function PrefCard({ kind, entry, list, inactive, children }: {
             </div>
           : <p className="pr-excerpt">Popis zatím chybí.</p>}
       </> : <>
-        <button type="button" className="pr-card-open" onClick={() => openReader(kind, entry.id, list)} title="Číst celý medailonek" aria-label={`${entry.name}: číst celý medailonek`}>
+        <button type="button" className="pr-card-open" onClick={() => openReader(kind, entry.id, list)} title="Číst celý medailonek"
+          aria-label={`${entry.name}${genderWord ? `, ${genderWord}` : ""}: číst celý medailonek`} aria-describedby={excerptId}>
           {head}
           {kind !== "character" && <Motto motto={entry.motto} inline />}
-          <span className="pr-excerpt">{lead || "Medailonek zatím chybí."}</span>
+          <span className="pr-excerpt" id={excerptId}>{lead || "Medailonek zatím chybí."}</span>
         </button>
         {chips}
       </>}

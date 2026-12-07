@@ -1,8 +1,8 @@
 "use client"
 
-import React, { useCallback, useEffect, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { openCount, KIND_LABELS, type Catalog, type Pref, type PrefKind } from "@/lib/prihlaska"
-import { activeSteps, draftOf, emptyDraft, isStepId, restoreDraft, stepError, visibleEntries, visiblePrefs, type Draft, type StepId } from "./draft"
+import { activeSteps, draftOf, emptyDraft, isStepId, restoreDraft, stepError, stepProblem, visibleEntries, visiblePrefs, type Draft, type StepId } from "./draft"
 import { PrContext, type PrCtx } from "./parts"
 import { Reader, type ReaderState } from "./reader"
 import { Head, Intro, Person, Paths, Adults, Team, Characters, Elements, Sensitive, Summary } from "./steps"
@@ -26,7 +26,8 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
   const [draft, setDraft] = useState<Draft>(() => (initial ? draftOf(initial) : emptyDraft()))
   const [wanted, setStep] = useState<StepId>("uvod")
   const [reader, setReader] = useState<ReaderState | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  /** chybová hláška a pole, ke kterému patří (na to skočí fokus) */
+  const [error, setError] = useState<{ msg: string; field?: string } | null>(null)
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState<string | null>(null)
   const [saved, setSaved] = useState<string>("")
@@ -66,6 +67,7 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
       const h = decodeURIComponent(window.location.hash.slice(1))
       setStep(isStepId(h) ? h : "uvod")
       setReader(null)
+      setError(null)
       window.scrollTo(0, 0)
     }
     sync()
@@ -74,9 +76,35 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
   }, [])
 
   // Na úzkém displeji lišta kroků ujede; aktuální krok drž na očích.
+  // Po přechodu na jiný krok jde fokus na jeho nadpis, ať čtečka obrazovky
+  // ohlásí nový obsah (jinak by zůstal na tlačítku Pokračovat dole).
+  const firstStep = useRef(true)
+  const baseTitle = useRef("")
+  const stepLabel = steps[index]?.label
   useEffect(() => {
     document.querySelector(".pr-step[aria-current]")?.scrollIntoView({ inline: "center", block: "nearest" })
-  }, [step])
+    if (!baseTitle.current) baseTitle.current = document.title
+    document.title = stepLabel ? `${stepLabel} · ${baseTitle.current}` : baseTitle.current
+    if (firstStep.current) { firstStep.current = false; return }
+    document.querySelector<HTMLElement>(".pr-sheet h1")?.focus({ preventScroll: true })
+  }, [step, stepLabel])
+
+  // Chyba: pole se označí jako neplatné, propojí s hláškou a dostane fokus.
+  useEffect(() => {
+    if (!error?.field) return
+    const el = document.querySelector<HTMLElement>(`.pr-sheet ${error.field}`)
+    if (!el) return
+    const target = el.closest<HTMLElement>("[role=radiogroup]") ?? el
+    const before = target.getAttribute("aria-describedby")
+    target.setAttribute("aria-invalid", "true")
+    target.setAttribute("aria-describedby", [before, "pr-error"].filter(Boolean).join(" "))
+    el.focus()
+    el.scrollIntoView({ block: "center" })
+    return () => {
+      target.removeAttribute("aria-invalid")
+      if (before) target.setAttribute("aria-describedby", before); else target.removeAttribute("aria-describedby")
+    }
+  }, [error])
 
   const goTo = useCallback((s: StepId) => {
     if (window.location.hash === `#${s}`) return
@@ -84,8 +112,8 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
   }, [])
 
   const next = () => {
-    const err = stepError(step, draft)
-    if (err) { setError(err); return }
+    const problem = stepProblem(step, draft)
+    if (problem) { setError(problem); return }
     if (step === "souhrn") { submit(); return }
     goTo(steps[index + 1].id)
   }
@@ -93,7 +121,7 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
   async function submit() {
     for (const s of steps) {
       const err = stepError(s.id, draft)
-      if (err) { setError(`${s.label}: ${err}`); return }
+      if (err) { setError({ msg: `${s.label}: ${err}` }); return }
     }
     setSending(true)
     try {
@@ -103,7 +131,7 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
         body: JSON.stringify({ ...draft, prefs: visiblePrefs(catalog, draft) }),
       })
       if (!res.ok) {
-        setError(res.status >= 500 ? "Přihlášku se nepodařilo uložit. Zkus to za chvíli znovu, nic se neztratilo." : await res.text() || "Přihlášku se nepodařilo odeslat.")
+        setError({ msg: res.status >= 500 ? "Přihlášku se nepodařilo uložit. Zkus to za chvíli znovu, nic se neztratilo." : await res.text() || "Přihlášku se nepodařilo odeslat." })
         return
       }
       if (token) { setSent(token); return }
@@ -111,7 +139,7 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
       try { localStorage.removeItem(DRAFT_KEY) } catch { /* nic */ }
       setSent(t)
     } catch {
-      setError("Chyba sítě. Zkus to znovu, nic se neztratilo.")
+      setError({ msg: "Chyba sítě. Zkus to znovu, nic se neztratilo." })
     } finally {
       setSending(false)
     }
@@ -172,7 +200,8 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
                   <button key={s.id} type="button" className={`pr-step${cls}`}
                     aria-current={s.id === step ? "step" : undefined} onClick={() => goTo(s.id)}
                     title={missing ?? undefined} aria-label={missing ? `${s.label}: ${missing}` : undefined}>
-                    <span className="pr-step-n">{i < index ? (missing ? "!" : "✓") : i + 1}</span>{s.label}
+                    <span className="pr-step-n" aria-hidden="true">{i < index ? (missing ? "!" : "✓") : i + 1}</span>{s.label}
+                    {i < index && !missing && <span className="sr-only">, hotovo</span>}
                   </button>
                 )
               })}
@@ -191,7 +220,6 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
             {step === "prvky" && <Elements howTo={howTo} />}
             {step === "citliva" && <Sensitive draft={draft} update={update} goTo={goTo} />}
             {step === "souhrn" && <Summary draft={draft} update={update} goTo={goTo} isNew={!token} />}
-            {error && <div className="pr-warns" role="alert"><div className="pr-warn"><span className="pr-warn-tag">Chybí</span><span>{error}</span></div></div>}
           </main>
           {reader && <>
             <div className="pr-scrim" onClick={closeReader} />
@@ -202,7 +230,12 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
 
         <footer className="pr-bar">
           <div className="pr-bar-in">
-            <div className="pr-tally">{step === "uvod" ? "Vyplnění zabere zhruba 20 minut." : tally}</div>
+            {/* Chyba je v liště vedle tlačítka, které ji vyvolalo: vidět je i při zvětšení. */}
+            <div className="pr-tally">
+              {error
+                ? <div className="pr-warn" id="pr-error" role="alert"><span className="pr-warn-tag">Chybí</span><span>{error.msg}</span></div>
+                : step === "uvod" ? "Vyplnění zabere zhruba 20 minut." : tally}
+            </div>
             <div className="pr-btns">
               <button type="button" className="pr-btn" disabled={index <= 0} onClick={() => goTo(steps[index - 1].id)}>Zpět</button>
               {step === "souhrn"

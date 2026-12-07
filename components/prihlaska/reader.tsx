@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react"
 import { IconArrowLeft, IconArrowRight, IconX } from "@tabler/icons-react"
 import { SpisText } from "@/components/spis/spis-text"
 import { CIRCLE_ONLY_GENDER, fitsGender, type PrefKind } from "@/lib/prihlaska"
-import { adultGender, entriesOf, genderMark, KIND_ONE } from "./draft"
+import { adultGender, entriesOf, genderMark, genderWord, KIND_ONE } from "./draft"
 import { Motto, OffNote, Tri, usePr } from "./parts"
 
 // Čtečka celého medailonku jako modální okno (na telefonu list zespodu).
@@ -13,6 +13,16 @@ import { Motto, OffNote, Tri, usePr } from "./parts"
 export type ReaderState = { kind: PrefKind; id: string; list: string[] }
 
 const GENDER_WORD = { m: "muž", f: "žena" } as const
+
+/** Prvky, na které jde Tab (u přepínačů jen zvolený, jinak první ze skupiny). */
+function tabbables(box: HTMLElement): HTMLElement[] {
+  const all = [...box.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])')]
+  return all.filter(el => {
+    if (!(el instanceof HTMLInputElement) || el.type !== "radio") return true
+    const group = all.filter(o => o instanceof HTMLInputElement && o.type === "radio" && o.name === el.name) as HTMLInputElement[]
+    return el.checked || (!group.some(o => o.checked) && group[0] === el)
+  })
+}
 
 export function Reader({ state, onMove, onClose, teamStep }: {
   state: ReaderState
@@ -30,6 +40,15 @@ export function Reader({ state, onMove, onClose, teamStep }: {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose()
+      // Tab z posledního prvku skočí na první, Shift+Tab z prvního (nebo z okna) na poslední.
+      if (e.key === "Tab" && ref.current) {
+        const f = tabbables(ref.current)
+        const at = document.activeElement
+        if (!f.length) return
+        if (e.shiftKey && (at === f[0] || at === ref.current)) { e.preventDefault(); f[f.length - 1].focus() }
+        else if (!e.shiftKey && at === f[f.length - 1]) { e.preventDefault(); f[0].focus() }
+        return
+      }
       const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea, select")
       if (typing || e.altKey || e.metaKey || e.ctrlKey) return
       if (e.key === "ArrowLeft" && i > 0) onMove(list[i - 1])
@@ -38,6 +57,16 @@ export function Reader({ state, onMove, onClose, teamStep }: {
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
   }, [onClose, onMove, i, list])
+  // Pojistka: když fokus přesto přejde mimo okno (třeba klik vedle), vrátí se na první prvek.
+  useEffect(() => {
+    const onFocus = (e: FocusEvent) => {
+      const box = ref.current
+      if (!box || !(e.target instanceof Node) || box.contains(e.target)) return
+      ;(tabbables(box)[0] ?? box).focus()
+    }
+    document.addEventListener("focusin", onFocus)
+    return () => document.removeEventListener("focusin", onFocus)
+  }, [])
   // Stránka pod oknem neroluje; po zavření se fokus vrátí tam, odkud se čtečka otevřela.
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null
@@ -67,7 +96,7 @@ export function Reader({ state, onMove, onClose, teamStep }: {
         <div className="pr-mates">
           {mates.map(m => (
             <button key={m.id} type="button" onClick={() => onMove(m.id, "character", list.includes(m.id) ? list : mates.map(x => x.id).concat(id))}>
-              {m.name}{m.gender ? ` · ${genderMark(m.gender)}` : ""}
+              {m.name}{m.gender && <><span aria-hidden="true"> · {genderMark(m.gender)}</span><span className="sr-only">, {genderWord(m.gender)}</span></>}
             </button>
           ))}
         </div>

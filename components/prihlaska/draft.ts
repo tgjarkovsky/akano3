@@ -80,31 +80,37 @@ export function showsCharacters(d: Draft): boolean { return showsOtherCharacters
 export const activeSteps = (d: Draft) => STEPS.filter(s => !s.when || s.when(d))
 export const isStepId = (v: string): v is StepId => STEPS.some(s => s.id === v)
 
-/** Co v kroku chybí, aby šlo pokračovat. Kontroly obsahu voleb dělá až server. */
-export function stepError(step: StepId, d: Draft): string | null {
+/** Co v kroku chybí, aby šlo pokračovat, a pole (CSS selektor), na které skočí fokus.
+ *  Kontroly obsahu voleb dělá až server. */
+export type StepProblem = { msg: string; field: string }
+
+export function stepProblem(step: StepId, d: Draft): StepProblem | null {
+  const p = (msg: string, field: string) => ({ msg, field })
   if (step === "udaje") {
-    if (!d.firstName.trim() || !d.lastName.trim()) return "Vyplň jméno a příjmení."
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return "Vyplň platný e-mail."
-    if (!/^\+?\d[\d ()-]{5,24}$/.test(d.phone.trim())) return "Vyplň telefon."
-    if (!d.run) return "Vyber běh."
-    if (!d.substitute) return "Vyber, jak dlouho chceš být na náhradnickém seznamu."
-    if (!d.newsletter) return "Odpověz na otázku o newsletteru."
-    if (d.adult !== true) return "Potvrď, že ti v době hry bude aspoň 18 let."
-    if (!d.consent) return "Potvrď souhlas se zpracováním osobních údajů."
+    if (!d.firstName.trim() || !d.lastName.trim()) return p("Vyplň jméno a příjmení.", d.firstName.trim() ? "#pr-lastName" : "#pr-firstName")
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return p("Vyplň platný e-mail.", "#pr-email")
+    if (!/^\+?\d[\d ()-]{5,24}$/.test(d.phone.trim())) return p("Vyplň telefon.", "#pr-phone")
+    if (!d.run) return p("Vyber běh.", 'input[name="run"]')
+    if (!d.substitute) return p("Vyber, jak dlouho chceš být na náhradnickém seznamu.", 'input[name="substitute"]')
+    if (!d.newsletter) return p("Odpověz na otázku o newsletteru.", 'input[name="newsletter"]')
+    if (d.adult !== true) return p("Potvrď, že ti v době hry bude aspoň 18 let.", "#pr-adult")
+    if (!d.consent) return p("Potvrď souhlas se zpracováním osobních údajů.", "#pr-consent")
   }
-  if (step === "citliva" && !d.sensitiveOk) return "Potvrď, že sis přečetl(a) citlivá témata a nevadí ti."
+  if (step === "citliva" && !d.sensitiveOk) return p("Potvrď, že sis přečetl(a) citlivá témata a nevadí ti.", "#pr-sensitiveOk")
   if (step === "cesta") {
-    if (!d.paths.adult && !d.paths.team && !d.paths.student) return "Vyber, za co se hlásíš."
-    if (!d.genderPref) return "Vyber, jaké postavy chceš hrát."
+    if (!d.paths.adult && !d.paths.team && !d.paths.student) return p("Vyber, za co se hlásíš.", ".pr-path input")
+    if (!d.genderPref) return p("Vyber, jaké postavy chceš hrát.", 'input[name="genderPref"]')
   }
   if (step === "tym") {
-    if (!d.team.mates.trim()) return "Napiš, s kým se hlásíš."
-    if (d.team.solo === null && !d.paths.student) return "Vyber, co když vylosují jen tebe."
+    if (!d.team.mates.trim()) return p("Napiš, s kým se hlásíš.", "#pr-mates")
+    if (d.team.solo === null && !d.paths.student) return p("Vyber, co když vylosují jen tebe.", 'input[name="solo"]')
     const picks = Object.values(d.team.picks)
-    if (picks.length === 0) return "Vyber aspoň jeden tým: klikni na postavu, kterou bys v něm hrál(a)."
+    if (picks.length === 0) return p("Vyber aspoň jeden tým: klikni na postavu, kterou bys v něm hrál(a).", ".pr-who input:not(:disabled)")
   }
   return null
 }
+
+export const stepError = (step: StepId, d: Draft): string | null => stepProblem(step, d)?.msg ?? null
 
 export type KindEntry = CatalogEntry & { gender?: "m" | "f" | null; teamId?: string; fixed?: string[] }
 
@@ -154,5 +160,7 @@ export function visiblePrefs(c: Catalog, d: Draft): Draft["prefs"] {
 export const onCard = (fixed: string) => !fixed.startsWith("původ ")
 
 /** Gender jako symbol: ♀ žena/dívka, ♂ muž/chlapec, ⚲ nebinární. */
+/** Gender slovem pro čtečky obrazovky (vedle symbolu ♂/♀). */
+export const genderWord = (g: "m" | "f" | "n" | null | undefined) => (g === "f" ? "dívka" : g === "m" ? "chlapec" : g === "n" ? "nebinární" : "")
 export const genderMark = (g: "m" | "f" | "n" | null | undefined) => (g === "f" ? "♀" : g === "m" ? "♂" : g === "n" ? "⚲" : "")
 export const adultGenderMark = (e: CatalogEntry) => genderMark(adultGender(e) ?? (e.facts.some(([k]) => k === "Gender") ? "n" : null))

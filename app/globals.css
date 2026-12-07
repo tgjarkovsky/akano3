@@ -1254,9 +1254,11 @@ button.kn-tile { width: 100%; height: 100%; text-align: left; cursor: pointer; f
   --p-desk: var(--p-red); --p-ink: var(--p-black); --p-sheet: var(--p-ochre); --p-field: var(--p-white);
   --font-display: var(--font-inknut); --font-sans: var(--font-inria); --font-mono: var(--font-inria);
   flex: 1; min-height: 100vh; background: var(--p-desk); color: var(--p-ink);
-  font-family: var(--font-sans); font-size: 17px; line-height: 1.55;
+  font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; /* 17 px, ale řídí se velikostí písma v prohlížeči */
 }
 .pr :focus-visible { outline: 2px solid var(--p-black); outline-offset: 2px; }
+/* Nadpis kroku dostává fokus jen kvůli čtečce obrazovky; rámeček by mátl. */
+.pr-sheet h1[tabindex="-1"]:focus-visible { outline: none; }
 .pr-top :focus-visible, .pr-bar :focus-visible { outline-color: var(--p-white); }
 .pr h1, .pr h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; margin: 0; text-wrap: balance; line-height: 1.3; }
 .pr h3 { font-family: var(--font-sans); font-weight: 700; letter-spacing: 0; margin: 0; text-wrap: balance; line-height: 1.2; }
@@ -1387,7 +1389,8 @@ textarea.pr-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 .pr-team-head .pr-mini { margin-left: auto; }
 .pr-team-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .pr-team-meta:empty { display: none; }
-.pr-team-head h3 { font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+/* Nadpis týmu je h2 (pod h1 kroku), vzhledem ale zůstává jako h3. */
+.pr-team-head h2 { font-family: var(--font-sans); font-weight: 700; line-height: 1.2; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
 .pr-mini { min-height: 32px; padding: 0 10px; border: 1px solid var(--p-black); border-radius: 0; background: var(--p-sheet); color: var(--p-ink); cursor: pointer; font-family: var(--font-display); font-size: 0.75rem; line-height: 1; }
 .pr-mini:hover { box-shadow: inset 0 0 0 1px var(--p-black); }
 .pr-themes { font-size: 0.86rem; margin: 0; }
@@ -1518,6 +1521,15 @@ textarea.pr-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 .pr-btn:disabled { opacity: 0.35; cursor: default; }
 /* Inknut je široký: na telefonu užší tlačítka, ať se „Odeslat přihlášku“ vejde vedle „Zpět“. */
 @media (max-width: 480px) { .pr-btn { padding: 0 12px; font-size: 0.8rem; } .pr-bar-in { gap: 8px; } }
+/* Chyba v liště: rudá plocha na rudé liště, proto bílá linka. */
+.pr-bar .pr-warn { border: 1px solid var(--p-white); }
+@media (max-width: 560px) { .pr-bar-in:has(.pr-warn) { flex-wrap: wrap; } .pr-tally:has(.pr-warn) { flex-basis: 100%; } }
+/* Nízké okno (velké zvětšení stránky, telefon na šířku): hlavička ani lišta
+   nesmí zabrat obrazovku, proto se nelepí a lišta je až pod obsahem. */
+@media (max-height: 600px) {
+  .pr-top, .pr-bar { position: static; }
+  .pr-desk { padding-bottom: 18px; }
+}
 
 .pr-sum { display: grid; margin-top: 8px; }
 .pr-sum > div { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; border-bottom: 1px dotted var(--p-black); align-items: baseline; }
