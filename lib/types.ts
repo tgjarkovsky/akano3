@@ -17,7 +17,8 @@ export interface Team {
   triplet?: Triplet
 }
 export interface Character {
-  id: string; code: string; name: string
+  // Kód k přihlášení do hry tu není: drží ho jen server (lib/game-auth.ts).
+  id: string; name: string
   role: Role; teamId?: string; unitId?: string; circleIds: string[]
   specialization?: Specialization; origin?: Origin; kaichiLevel: number
   points: number; peerPointPool: number; lessonClaimedThisWindow: boolean

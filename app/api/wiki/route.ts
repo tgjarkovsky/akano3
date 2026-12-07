@@ -1,6 +1,7 @@
 import { sql } from "@/lib/db"
-import { findActiveRunId } from "@/lib/runs"
 import { requireAdmin } from "@/lib/admin-password"
+import { requireGame } from "@/lib/game-auth"
+import { canDo } from "@/lib/game-access"
 import { gateLinks, type RawLink } from "@/lib/wiki-links"
 import { validateWikiArticleInput } from "@/lib/wiki-validation"
 import type { WikiArticle } from "@/lib/types"
@@ -15,14 +16,14 @@ function rowToArticle(r: Record<string, unknown>): WikiArticle {
   } as WikiArticle
 }
 
-// GET /api/wiki?characterId=X  — { articles, links } podle kaichi postavy
-// GET /api/wiki?kaichi=N        — { articles, links } pro zadaný stupeň (knihovní view)
+// GET /api/wiki                — { articles, links } podle kaichi přihlášené postavy
+// GET /api/wiki?kaichi=N        — { articles, links } pro zadaný stupeň (jen Knihovna a GM)
+// Bez přihlášení do hry (relace na povoleném zařízení) se knihovna nevydá.
 // GET /api/wiki?admin=1         — všechny články (Příprava, s heslem)
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url)
     const admin = searchParams.get("admin") === "1"
-    const characterId = searchParams.get("characterId")
     const kaichiParam = searchParams.get("kaichi")
 
     if (admin) {
@@ -34,19 +35,17 @@ export async function GET(req: Request) {
       return Response.json(rows.map(rowToArticle))
     }
 
-    if (!characterId && kaichiParam === null) {
-      return new Response("characterId required", { status: 400 })
-    }
+    const { session, denied } = await requireGame("wiki")
+    if (denied) return denied
 
     let kaichiLevel: number
     if (kaichiParam !== null) {
+      if (!canDo(session.role, "wikiAnyKaichi")) return new Response("Na tohle tvoje postava nemá oprávnění.", { status: 403 })
       kaichiLevel = Math.max(0, Math.min(8, Number(kaichiParam) || 0))
     } else {
-      // Mimo hraní (žádný aktivní běh) vidí postava jen veřejné články (kaichi 0).
-      const runId = await findActiveRunId()
-      const [state] = runId === null ? [] : await sql`
+      const [state] = await sql`
         SELECT kaichi_level FROM character_state
-        WHERE character_id = ${characterId} AND run_id = ${runId}
+        WHERE character_id = ${session.characterId} AND run_id = ${session.runId}
       `
       kaichiLevel = (state?.kaichi_level as number) ?? 0
     }
@@ -64,7 +63,7 @@ export async function GET(req: Request) {
     return Response.json({ articles, links })
   } catch (err) {
     console.error("[wiki GET]", err)
-    return new Response(String(err), { status: 500 })
+    return new Response("Server error", { status: 500 })
   }
 }
 

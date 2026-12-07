@@ -4,6 +4,8 @@ import { reversalCredits, REVERSAL_PREFIX, type RunMapping } from "@/lib/point-r
 import { findActiveRunId } from "@/lib/runs"
 import { noActiveRun } from "@/lib/run-status"
 import type { PointEntry } from "@/lib/types"
+import { requireGame } from "@/lib/game-auth"
+import { canDo } from "@/lib/game-access"
 
 async function loadRunMapping(targetType: string, runId: number): Promise<RunMapping | undefined> {
   if (targetType !== "unit" && targetType !== "circle") return undefined
@@ -19,18 +21,26 @@ async function loadRunMapping(targetType: string, runId: number): Promise<RunMap
 }
 
 export async function POST(req: Request) {
+  const { session, denied } = await requireGame("points")
+  if (denied) return denied
   try {
     const body = await req.json() as Omit<PointEntry, "id" | "timestamp" | "resolvedTeamIds" | "resolvedCharacterIds"> & { reversesId?: string }
+    // Kdo body dává, určuje přihlášení, ne tělo požadavku.
+    body.sourceRole = session.role
+    body.sourceCharacterId = session.characterId
+    if (body.reversesId && !canDo(session.role, "pointsReverse")) {
+      return new Response("Storno smí jen GM.", { status: 403 })
+    }
+    if (!Number.isInteger(body.amount) || Math.abs(body.amount) > 10_000) {
+      return new Response("Neplatný počet bodů", { status: 400 })
+    }
 
     // Růže is limited to small nudges on individual students.
-    // ponytail: role comes from the client (no session auth anywhere in this API) —
-    // consistency guard, not security; real auth would need sessions.
     if (body.sourceRole === "ruze" && (body.targetType !== "student" || Math.abs(body.amount) > 5)) {
       return new Response("Ruze may only assign ±5 points to individual students", { status: 400 })
     }
 
-    const runId = await findActiveRunId()
-    if (runId === null) return noActiveRun()
+    const runId = session.runId
 
     let resolvedCharacterIds: string[]
     let resolvedTeamIds: string[]

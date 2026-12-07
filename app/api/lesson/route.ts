@@ -1,11 +1,13 @@
 import { sql } from "@/lib/db"
-import { findActiveRunId } from "@/lib/runs"
-import { noActiveRun } from "@/lib/run-status"
+import { requireGame } from "@/lib/game-auth"
+import { canDo } from "@/lib/game-access"
 import { CHARACTERS } from "@/lib/data"
 import { canClaimLesson, LESSON_POINTS } from "@/lib/lesson-claim"
 import { parseDurationMin, validateLessonBody } from "@/lib/request-validation"
 
 export async function POST(req: Request) {
+  const { session, denied } = await requireGame("state")
+  if (denied) return denied
   try {
     const raw: unknown = await req.json().catch(() => null)
     const error = validateLessonBody(raw, CHARACTERS.map(c => c.id))
@@ -14,8 +16,11 @@ export async function POST(req: Request) {
       | { action: "toggle"; active: boolean; durationMin?: number }
       | { action: "claim"; characterId: string }
 
-    const runId = await findActiveRunId()
-    if (runId === null) return noActiveRun()
+    const runId = session.runId
+    if (body.action === "toggle" && !canDo(session.role, "lessonToggle")) return new Response("Okno hodiny otevírá jen GM.", { status: 403 })
+    if (body.action === "claim" && (!canDo(session.role, "lessonClaim") || body.characterId !== session.characterId)) {
+      return new Response("Body za hodinu si uplatníš jen sám za sebe.", { status: 403 })
+    }
 
     if (body.action === "toggle") {
       const end = body.active

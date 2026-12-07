@@ -34,6 +34,7 @@ export async function verifyAdminToken(token: string): Promise<string | null> {
     const res = await fetch("/api/priprava/auth", { method: "POST", headers: { "x-admin-password": encodeURIComponent(token) } })
     if (res.ok) return null
     if (res.status === 401) return "Špatné heslo."
+    if (res.status === 429) return await res.text()
     if (res.status === 503) return "Heslo ještě není nastavené. Obnov stránku."
     return "Server neodpovídá. Zkus to znovu."
   } catch {

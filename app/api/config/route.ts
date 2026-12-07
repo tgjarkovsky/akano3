@@ -7,6 +7,7 @@ import { validateConfigBody } from "@/lib/request-validation"
 import { parsePoolRefill } from "@/lib/peer-pool"
 import { requireAdmin } from "@/lib/admin-password"
 import { configActionNeedsAdmin } from "@/lib/config-auth"
+import { requireGame } from "@/lib/game-auth"
 import { ensureSetupColumns } from "@/lib/setup-schema"
 import { computeUnitSlots, planTeamMove, type TeamPlacement } from "@/lib/unit-slots"
 import type { Triplet } from "@/lib/types"
@@ -27,6 +28,10 @@ export async function POST(req: Request) {
     const raw: unknown = await req.json().catch(() => null)
     if (configActionNeedsAdmin((raw as { action?: unknown } | null)?.action)) {
       const denied = await requireAdmin(req)
+      if (denied) return denied
+    } else {
+      // Doplnění poolu darů jen z Velína (GM).
+      const { denied } = await requireGame("refillPool")
       if (denied) return denied
     }
     const error = validateConfigBody(raw, {

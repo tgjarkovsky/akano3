@@ -1,16 +1,16 @@
 import { sql } from "@/lib/db"
 import { ALARM_COLORS } from "@/lib/constants"
-import { findActiveRunId } from "@/lib/runs"
-import { noActiveRun } from "@/lib/run-status"
+import { requireGame } from "@/lib/game-auth"
 import { parseAlarmBody } from "@/lib/alarm-validation"
 
 export async function POST(req: Request) {
+  const { session, denied } = await requireGame("alarm")
+  if (denied) return denied
   try {
     const parsed = parseAlarmBody(await req.json())
     if (!parsed.ok) return new Response(parsed.error, { status: 400 })
     const cmd = parsed.value
-    const runId = await findActiveRunId()
-    if (runId === null) return noActiveRun()
+    const runId = session.runId
 
     if (cmd.action === "dismiss") {
       await sql`UPDATE alarm_state SET active = false, updated_at = NOW() WHERE run_id = ${runId}`

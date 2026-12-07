@@ -3,6 +3,7 @@ import { CHARACTERS } from "@/lib/data"
 import { findTemplateRunId } from "@/lib/runs"
 import { ensureSetupColumns } from "@/lib/setup-schema"
 import { requireAdmin } from "@/lib/admin-password"
+import { ensureCodes } from "@/lib/game-auth"
 import { isIsoDate } from "@/lib/character-doc"
 
 export const dynamic = "force-dynamic"
@@ -127,6 +128,8 @@ export async function PATCH(req: Request) {
       sql`UPDATE runs SET is_active = FALSE WHERE is_active = TRUE`,
       sql`UPDATE runs SET is_active = TRUE WHERE id = ${body.runId}`,
     ])
+    // Bez kódů by se do spuštěného běhu nikdo nepřihlásil: chybějící se doplní.
+    await ensureCodes(body.runId)
 
     return new Response(null, { status: 204 })
   } catch (err) {

@@ -1,20 +1,21 @@
 import { sql } from "@/lib/db"
 import { CHARACTERS } from "@/lib/data"
 import { validateGift } from "@/lib/gift-validation"
-import { findActiveRunId } from "@/lib/runs"
-import { noActiveRun } from "@/lib/run-status"
+import { requireGame } from "@/lib/game-auth"
 
 export async function POST(req: Request) {
+  const { session, denied } = await requireGame("gift")
+  if (denied) return denied
   try {
     const { fromId, toId, amount } = await req.json() as { fromId: string; toId: string; amount: number }
+    if (fromId !== session.characterId) return new Response("Darovat smíš jen ze svého poolu.", { status: 403 })
     const error = validateGift(fromId, toId, amount, CHARACTERS)
     if (error) return new Response(error, { status: 400 })
 
     const from = CHARACTERS.find(c => c.id === fromId)!
     const to   = CHARACTERS.find(c => c.id === toId)!
 
-    const runId = await findActiveRunId()
-    if (runId === null) return noActiveRun()
+    const runId = session.runId
     const id = `PE${crypto.randomUUID()}`
 
     // Atomická operace: odečti pool + přidej body příjemci + zapiš log v jedné transakci

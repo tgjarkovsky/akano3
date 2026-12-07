@@ -1,6 +1,8 @@
 import { sql } from "@/lib/db"
 import { checkAdmin, adminDenied, readPresentedPassword, checkImportToken } from "@/lib/admin-auth"
 import { hashPassword } from "@/lib/password-hash"
+import { clientIp, recordFailure, tooManyFailures } from "@/lib/game-auth"
+import { ADMIN_LIMIT } from "@/lib/game-access"
 
 // Heslo Přípravy v databázi: jeden řádek s otiskem (scrypt). Tabulka se
 // zakládá sama při prvním dotazu, aby Příprava fungovala i před /api/admin/migrate.
@@ -51,10 +53,18 @@ export async function changePassword(password: string): Promise<void> {
  */
 export async function requireAdmin(req: Request): Promise<Response | null> {
   try {
-    const result = await checkAdmin(readPresentedPassword(req), {
+    const presented = readPresentedPassword(req)
+    const result = await checkAdmin(presented, {
       envToken: process.env.ADMIN_TOKEN,
       storedHash: await getStoredHash(),
     })
+    // Hádání hesla: po ADMIN_LIMIT.max různých špatných heslech z jedné adresy
+    // se na chvíli nepustí nikdo, ani se správným heslem.
+    const ip = clientIp(req)
+    if (result === "unauthorized" && presented) await recordFailure("admin", ip, presented)
+    if ((result === "ok" || presented) && await tooManyFailures("admin", ip, ADMIN_LIMIT)) {
+      return new Response(`Moc špatných hesel. Zkus to za ${ADMIN_LIMIT.windowMin} minut.`, { status: 429 })
+    }
     return adminDenied(result)
   } catch (err) {
     console.error("[requireAdmin]", err)

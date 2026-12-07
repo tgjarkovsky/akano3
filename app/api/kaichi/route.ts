@@ -1,13 +1,13 @@
 import { sql } from "@/lib/db"
-import { findActiveRunId } from "@/lib/runs"
-import { noActiveRun } from "@/lib/run-status"
+import { requireGame } from "@/lib/game-auth"
 import { parseKaichiLevel } from "@/lib/wiki-validation"
 
 export async function POST(req: Request) {
+  const { session, denied } = await requireGame("kaichi")
+  if (denied) return denied
   try {
     const { characterId, level } = await req.json() as { characterId: string; level?: number }
-    const runId = await findActiveRunId()
-    if (runId === null) return noActiveRun()
+    const runId = session.runId
     if (level !== undefined) {
       const parsed = parseKaichiLevel(level)
       if (!parsed.ok) return new Response(parsed.error, { status: 400 })

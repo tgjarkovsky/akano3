@@ -2,10 +2,23 @@ import { sql } from "@/lib/db"
 import { findActiveRunId } from "@/lib/runs"
 import { idleGameState } from "@/lib/run-status"
 import { ensureSetupColumns } from "@/lib/setup-schema"
+import { requireAdmin } from "@/lib/admin-password"
+import { requireGame } from "@/lib/game-auth"
 
 export const dynamic = "force-dynamic"
 
-export async function GET() {
+// Stav hry jen pro přihlášenou postavu (relace na povoleném zařízení),
+// nebo pro Přípravu s heslem. QR tokeny vidí jen GM a Příprava.
+export async function GET(req: Request) {
+  let isGM = true
+  if (req.headers.has("x-admin-password") || req.headers.has("x-admin-token")) {
+    const denied = await requireAdmin(req)
+    if (denied) return denied
+  } else {
+    const { session, denied } = await requireGame("state")
+    if (denied) return denied
+    isGM = session.role === "gm"
+  }
   try {
     const runId = await findActiveRunId()
     await ensureSetupColumns()
@@ -25,7 +38,7 @@ export async function GET() {
         sql`SELECT circle_id, character_id FROM circle_members WHERE run_id = ${runId}`,
         sql`SELECT team_id, unit_id, triplet FROM team_units WHERE run_id = ${runId} ORDER BY team_id`,
         sql`SELECT * FROM point_log WHERE run_id = ${runId} ORDER BY timestamp DESC LIMIT 200`,
-        sql`SELECT * FROM qr_codes ORDER BY created_at DESC`,
+        isGM ? sql`SELECT * FROM qr_codes ORDER BY created_at DESC` : Promise.resolve([]),
         sql`SELECT id, name, is_active, created_at, to_char(starts_on, 'YYYY-MM-DD') AS starts_on, to_char(ends_on, 'YYYY-MM-DD') AS ends_on FROM runs ORDER BY id ASC`,
       ])
 

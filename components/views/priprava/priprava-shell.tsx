@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react"
 import {
-  IconLayoutDashboard, IconRepeat, IconBook, IconLogout, IconUser, IconInfoCircle, IconBroadcast, IconAdjustments, IconFileText, IconPrinter, IconClipboardList, IconMail, IconUsers,
+  IconLayoutDashboard, IconRepeat, IconBook, IconLogout, IconUser, IconInfoCircle, IconBroadcast, IconAdjustments, IconFileText, IconPrinter, IconClipboardList, IconMail, IconUsers, IconKey,
 } from "@tabler/icons-react"
 import { useGame } from "@/lib/game-context"
 import { adminFetch, setAdminToken } from "@/lib/admin-client"
@@ -17,10 +17,11 @@ import { SpisPrintScreen } from "@/components/panels/spisy/spis-print-screen"
 import { PrihlaskyPanel } from "@/components/panels/prihlasky/prihlasky-panel"
 import { EmailyPanel } from "@/components/panels/emaily/emaily-panel"
 import { HraciPanel } from "@/components/panels/hraci/hraci-panel"
+import { PristupPanel } from "@/components/panels/pristup/pristup-panel"
 import { ToastContainer } from "@/components/shared/toast"
 import type { TablerIcon } from "@/lib/types"
 
-type Section = "overview" | "signups" | "mails" | "texts" | "runs" | "players" | "rules" | "docs" | "library"
+type Section = "overview" | "signups" | "mails" | "texts" | "runs" | "players" | "rules" | "docs" | "library" | "access"
 
 // Larp = nastavení společné všem během, Běhy = příprava konkrétního běhu.
 type Group = "larp" | "runs"
@@ -35,6 +36,7 @@ const SECTIONS: { value: Section; label: string; hint: string; Icon: TablerIcon;
   { value: "runs",     label: "Obsazení",    hint: "Hráči, jednotky, kruhy",     Icon: IconRepeat,        group: "runs" },
   { value: "players",  label: "Hráči",       hint: "Platby, fotky, maily",       Icon: IconUsers,         group: "runs" },
   { value: "docs",     label: "Spisy hráčů", hint: "Odkazy, zveřejnění, tisk",   Icon: IconPrinter,       group: "runs" },
+  { value: "access",   label: "Přístup do hry", hint: "Kódy postav, terminály",  Icon: IconKey,           group: "runs" },
 ]
 
 const GROUP_COLOR: Record<Group, string> = { larp: "var(--c-accent)", runs: "var(--c-teal)" }
@@ -61,8 +63,17 @@ export function PripravaShell({ organizer, onChangeOrganizer, onLogout }: {
     try { sessionStorage.setItem(SECTION_KEY, s) } catch { /* jen se nezapamatuje */ }
   }
   const current = SECTIONS.find(s => s.value === section)!
-  const { runs, activeRunId } = useGame()
+  const { runs, activeRunId, addToast } = useGame()
   const activeRun = runs.find(r => r.id === activeRunId)
+  const openVelin = async () => {
+    try {
+      const res = await adminFetch("/api/hra/velin", { method: "POST" })
+      if (res.ok) { window.location.href = "/character/GM1"; return }
+      addToast(res.status === 409 ? "Teď se nehraje žádný běh, Velín je zavřený." : "Velín se nepodařilo otevřít.", "error")
+    } catch {
+      addToast("Chyba sítě", "error")
+    }
+  }
   const [printJob, setPrintJob] = useState<PrintJob | null>(null)
 
   if (printJob) return <SpisPrintScreen job={printJob} onClose={() => setPrintJob(null)} />
@@ -82,10 +93,10 @@ export function PripravaShell({ organizer, onChangeOrganizer, onLogout }: {
           }}>Příprava</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          {/* Velín ve stejné záložce; zpět do Přípravy bez nového přihlášení. */}
-          <a href="/character/GM1" title="Řízení hry" style={{ ...chip, color: "var(--c-text)", fontWeight: 600, textDecoration: "none" }}>
+          {/* Velín ve stejné záložce; heslo Přípravy otevře relaci GM bez kódu. */}
+          <button onClick={openVelin} title="Řízení hry" style={{ ...chip, color: "var(--c-text)", fontWeight: 600 }}>
             <IconBroadcast size={14} /> Velín
-          </a>
+          </button>
           <button onClick={onChangeOrganizer} title="Změnit jméno" style={chip}>
             <IconUser size={14} /> <span className="priprava-hide-narrow">{organizer}</span>
           </button>
@@ -141,6 +152,7 @@ export function PripravaShell({ organizer, onChangeOrganizer, onLogout }: {
           {section === "signups"  && <PrihlaskyPanel />}
           {section === "players"  && <HraciPanel />}
           {section === "mails"    && <EmailyPanel />}
+          {section === "access"   && <PristupPanel />}
         </main>
       </div>
       <ToastContainer />

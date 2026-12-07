@@ -30,7 +30,7 @@ export interface GameCtx {
   toasts:             Toast[]
   currentUser:        Character | null
   setCurrentUser: (char: Character | null) => void
-  login:         (code: string) => Character | null
+  /** Odhlásí postavu z tohohle zařízení (i na serveru). */
   logout:        () => void
   assignPoints:  (entry: Omit<PointEntry, "id" | "timestamp" | "resolvedTeamIds" | "resolvedCharacterIds"> & { reversesId?: string }) => void
   updateKaichi:  (characterId: string, level?: number) => void
@@ -113,12 +113,9 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
   const [lessonWindowEnd, setLessonWindowEnd] = useState<Date | null>(null)
   const [qrCodes,         setQrCodes]         = useState<QRCode[]>([])
   const [toasts,          setToasts]          = useState<Toast[]>([])
-  const [currentUser,     setCurrentUser]     = useState<Character | null>(() => {
-    if (initialUserId) return CHARACTERS.find(c => c.id === initialUserId) ?? null
-    if (typeof window === "undefined") return null
-    const saved = sessionStorage.getItem("akano_user_id")
-    return saved ? (CHARACTERS.find(c => c.id === saved) ?? null) : null
-  })
+  // Kdo je přihlášený, ověřil server (app/character/[id]/page.tsx podle cookie).
+  const [currentUser,     setCurrentUser]     = useState<Character | null>(() =>
+    initialUserId ? (CHARACTERS.find(c => c.id === initialUserId) ?? null) : null)
   const [activeRunId,     setActiveRunId]     = useState<number | null>(null)
   const [runs,            setRuns]            = useState<RunSummary[]>([])
   const [stateLoaded,     setStateLoaded]     = useState(false)
@@ -180,7 +177,9 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
 
   const fetchGameState = useCallback(async () => {
     try {
-      const res = await fetch("/api/game-state")
+      const res = await fetch("/api/game-state", { headers: adminHeaders() })
+      // Přihlášení vypršelo, terminál byl zrušený nebo skončil běh: zpět na úvod.
+      if (res.status === 401) { setCurrentUser(null); return }
       if (!res.ok) {
         markFetchFailure()
         return
@@ -208,16 +207,9 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
     }
   }, [isLoggedIn, fetchGameState])
 
-  const login = useCallback((code: string): Character | null => {
-    const char = CHARACTERS.find(c => c.code === code.trim())
-    if (!char) return null
-    sessionStorage.setItem("akano_user_id", char.id)
-    setCurrentUser(char)
-    return char
-  }, [])
-
   const logout = useCallback(() => {
     sessionStorage.removeItem("akano_user_id")
+    fetch("/api/hra/logout", { method: "POST" }).catch(() => { /* relace na serveru stejně vyprší */ })
     setCurrentUser(null)
   }, [])
 
@@ -354,7 +346,7 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
 
   const value = useMemo<GameCtx>(() => ({
     teams, characters, pointLog, alarmState, broadcastActive,
-    lessonWindowActive, lessonWindowEnd, qrCodes, toasts, currentUser, setCurrentUser, login, logout,
+    lessonWindowActive, lessonWindowEnd, qrCodes, toasts, currentUser, setCurrentUser, logout,
     assignPoints, updateKaichi,
     triggerAlarm, dismissAlarm, setBroadcast, generateQR,
     toggleLesson, giftPoints, claimLesson, refillPeerPools, addToast,
@@ -362,7 +354,7 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
     activeRunId, noActiveRun: stateLoaded && activeRunId === null, runs, setActiveRun, deactivateRun, createRun, setRunDates,
   }), [teams, characters, pointLog, alarmState, broadcastActive,
     lessonWindowActive, lessonWindowEnd, qrCodes, toasts, currentUser,
-    login, logout, assignPoints, updateKaichi,
+    logout, assignPoints, updateKaichi,
     triggerAlarm, dismissAlarm, setBroadcast, generateQR,
     toggleLesson, giftPoints, claimLesson, refillPeerPools, addToast, fetchGameState,
     activeRunId, stateLoaded, runs, setActiveRun, deactivateRun, createRun, setRunDates])
