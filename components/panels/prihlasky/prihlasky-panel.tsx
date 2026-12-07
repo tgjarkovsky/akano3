@@ -13,6 +13,7 @@ import { useGame } from "@/lib/game-context"
 import { CAST_STATUSES, statusNeedsRun, getsRejection, type CastStatus } from "@/lib/cast"
 import { MAX_GROUP } from "@/lib/team-groups"
 import { Segmented } from "@/components/panels/obsazeni/shared"
+import { PrihlaskyStats } from "./stats"
 
 /** Přihláška se stavem a během z Přípravy (GET /api/priprava/prihlasky). */
 type Row = StoredPrihlaska & {
@@ -256,6 +257,7 @@ export function PrihlaskyPanel() {
           </div>
         </div>
       )}
+      {rows && rows.length > 0 && <PrihlaskyStats rows={rows} />}
       {allRows && allRows.length > 0 && (
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }} role="group" aria-label="Filtr podle stavu">
           {([{ value: "all", label: "Všechny" }, ...CAST_STATUSES] as const).map(o => (

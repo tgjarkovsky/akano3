@@ -1,3 +1,5 @@
+## [2026-12-07] - Přihlášky v Přípravě: sbalitelná sekce Statistiky (bez smazaných): zájem o běhy s rodem postav, přihlášky po dnech, top 5 nejžádanějších a nejméně chtěných dospělých i studentských postav, oblíbenost týmů, jednotek, kruhů a specializací.
+
 ## [2026-12-07] - Přihláška: v úvodu „Pikachu“ místo „Pikaču“.
 
 ## [2026-12-06] - Přihlášky: mazání je jen soft delete (sloupec deleted_at) s dvojitým potvrzením. Smazaná přihláška uvolní postavu a vypadne z trojice, fotka a záznam o mailech zůstanou. V Přípravě je filtr Smazané s tlačítkem Vrátit; obsazení, losování, maily a karta smazané vynechávají. Hráč na odkazu přihlášky nebo karty uvidí „Přihláška je zrušená“.
