@@ -32,7 +32,7 @@ export function Intro() {
       Losujeme 6 lidí na dospělé role a 30 na studentské. Z vylosovaných nejdřív sestavíme kompletní trojice, které se hlásily jako tým (nejvýš 5 týmů). Dvojicím doplníme jejich třetího. Zbytek obsadíme podle preferencí. Nakamuru přednostně dostane člověk se zrakovým postižením, když se jich přihlásí víc, losujeme mezi nimi.
     </details>
     <details className="pr-note"><summary>Kdo uvidí odpovědi</summary>
-      Odpovědi čtou za tým Kla a Guth, za admin Pikaču. Osobní údaje zpracovává Rolling, spolek pro rozvoj zážitkových vzdělávacích her (IČ 02296802), podrobnosti jsou v dokumentu Informace o zpracování osobních údajů na webu spolku. Když nám chceš něco říct mimo přihlášku, napiš na akano3@rolling.cz nebo Guthovi či Kle přes FB stránku Akano3.
+      Odpovědi čtou za tým Kla a Guth, za admin Pikachu. Osobní údaje zpracovává Rolling, spolek pro rozvoj zážitkových vzdělávacích her (IČ 02296802), podrobnosti jsou v dokumentu Informace o zpracování osobních údajů na webu spolku. Když nám chceš něco říct mimo přihlášku, napiš na akano3@rolling.cz nebo Guthovi či Kle přes FB stránku Akano3.
     </details>
     <p className="pr-hint">Účast je možná jen pro plnoleté. Vyplnění zabere zhruba 20 minut, rozpracovaná přihláška se ukládá v tomhle prohlížeči. Po odeslání ji můžeš upravovat do {until}.</p>
     <p className="pr-hint">Všechny přihlášky odeslané do {until} mají stejnou váhu, nezáleží na tom, kdo přijde dřív. Postavy rozdělíme do konce února, platí se do 30. 4.</p>

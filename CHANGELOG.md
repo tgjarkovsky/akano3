@@ -1,3 +1,5 @@
+## [2026-12-07] - Přihláška: v úvodu „Pikachu“ místo „Pikaču“.
+
 ## [2026-12-06] - Přihlášky: mazání je jen soft delete (sloupec deleted_at) s dvojitým potvrzením. Smazaná přihláška uvolní postavu a vypadne z trojice, fotka a záznam o mailech zůstanou. V Přípravě je filtr Smazané s tlačítkem Vrátit; obsazení, losování, maily a karta smazané vynechávají. Hráč na odkazu přihlášky nebo karty uvidí „Přihláška je zrušená“.
 
 ## [2026-12-06] - Přihláška: v kroku „Za co se hlásíš“ volba „Nechci je hrát“ u romantických zápletek (pole noRomance). Ukazuje se v souhrnu, v detailu přihlášky v Přípravě a jako sloupec „Bez romantiky“ na konci CSV a zálohy.
