@@ -15,7 +15,7 @@ const IDS: StatIds = {
   unit: UNITS.map(u => u.id),
   circle: CIRCLES.map(c => c.id),
   specialization: SPECIALIZATION_OPTIONS.map(o => o.value),
-  team: TEAMS.map(t => t.id),
+  teams: Object.fromEntries(TEAMS.map(t => [t.id, t.memberIds])),
 }
 const TOP = 5
 const YES = "var(--c-success)"
@@ -83,7 +83,7 @@ function Ranking({ kind, list }: { kind: "adult" | "character"; list: Tally[] })
 export function PrihlaskyStats({ rows }: { rows: { createdAt: string; data: Prihlaska }[] }) {
   const s = useMemo(() => prihlaskyStats(rows, IDS), [rows])
   const runMax = Math.max(...Object.values(s.runs), 1)
-  const teamMax = Math.max(...s.teams.map(t => t.count), 1)
+  const teamMax = Math.max(...s.teams.map(t => t.yes + t.no), 1)
   const dayMax = Math.max(...s.perDay.map(d => d.count), 1)
   return (
     <details className="checks-box">
@@ -123,12 +123,13 @@ export function PrihlaskyStats({ rows }: { rows: { createdAt: string; data: Prih
         <Ranking kind="adult" list={s.prefs.adult} />
         <Ranking kind="character" list={s.prefs.character} />
         <section>
-          <h3 style={h3}>Týmy (výběr v kroku Tým)</h3>
+          <h3 style={h3}>Týmy</h3>
           {s.teams.map(t => (
-            <Line key={t.id} name={nameOf("team", t.id)} value={t.count}>
-              <Bar max={teamMax} parts={[{ n: t.count, color: TEAMS.find(x => x.id === t.id)?.color ?? YES, title: "Vybrali" }]} />
+            <Line key={t.id} name={nameOf("team", t.id)} value={`★${t.yes} ✗${t.no}`}>
+              <Bar max={teamMax} parts={[{ n: t.yes, color: YES, title: "Hodně chci" }, { n: t.no, color: NO, title: "Nechci" }]} />
             </Line>
           ))}
+          <p style={{ margin: "6px 0 0", fontSize: "0.78rem", color: "var(--c-text-muted)" }}>Součet ★ a ✗ postav týmu, k ★ se přičítá výběr týmu v kroku Tým.</p>
         </section>
         <Likes kind="unit" list={s.prefs.unit} />
         <Likes kind="circle" list={s.prefs.circle} />

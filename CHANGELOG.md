@@ -1,3 +1,5 @@
+## [2026-12-07] - Statistiky přihlášek: oblíbenost týmů jako součet ★ a ✗ jejich postav plus výběry v kroku Tým.
+
 ## [2026-12-07] - Přihlášky v Přípravě: sbalitelná sekce Statistiky (bez smazaných): zájem o běhy s rodem postav, přihlášky po dnech, top 5 nejžádanějších a nejméně chtěných dospělých i studentských postav, oblíbenost týmů, jednotek, kruhů a specializací.
 
 ## [2026-12-07] - Přihláška: v úvodu „Pikachu“ místo „Pikaču“.

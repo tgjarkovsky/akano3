@@ -14,14 +14,17 @@ export type PrihlaskyStats = {
   genderByRun: Record<RunChoice, Record<GenderChoice, number>>
   /** seřazeno od nejvíc ★, při shodě od nejméně ✗ */
   prefs: Record<StatKind, Tally[]>
-  /** kolikrát hráči vybrali tým v kroku Tým, od nejčastějšího */
-  teams: { id: string; count: number }[]
+  /** ★ a ✗ postav týmu, k ★ se přičítá výběr týmu v kroku Tým */
+  teams: Tally[]
   /** po dnech (pražský čas) od první přihlášky po poslední, včetně dnů bez přihlášky */
   perDay: { day: string; count: number }[]
 }
 
 type Input = { createdAt: string; data: Prihlaska }
-export type StatIds = Record<StatKind | "team", readonly string[]>
+export type StatIds = Record<StatKind, readonly string[]> & {
+  /** tým → jeho postavy */
+  teams: Readonly<Record<string, readonly string[]>>
+}
 
 const zeroBy = <K extends string, V>(keys: readonly { value: K }[], make: () => V) =>
   Object.fromEntries(keys.map(k => [k.value, make()])) as Record<K, V>
@@ -37,7 +40,26 @@ function tallies(rows: readonly Input[], kind: StatKind, ids: readonly string[])
       out.set(id, t)
     }
   }
-  return [...out.values()].sort((a, b) => b.yes - a.yes || a.no - b.no)
+  return [...out.values()].sort(byLikes)
+}
+
+const byLikes = (a: Tally, b: Tally) => b.yes - a.yes || a.no - b.no
+
+function teamTallies(rows: readonly Input[], characters: Tally[], teams: StatIds["teams"]): Tally[] {
+  const of = new Map(characters.map(t => [t.id, t]))
+  const out = Object.entries(teams).map(([id, members]) => ({
+    id,
+    yes: members.reduce((n, m) => n + (of.get(m)?.yes ?? 0), 0),
+    no: members.reduce((n, m) => n + (of.get(m)?.no ?? 0), 0),
+  }))
+  for (const { data } of rows) {
+    if (!data.paths.team) continue
+    for (const id of Object.keys(data.team.picks)) {
+      const t = out.find(x => x.id === id)
+      if (t) t.yes++
+    }
+  }
+  return out.sort(byLikes)
 }
 
 function perDay(rows: readonly Input[]): PrihlaskyStats["perDay"] {
@@ -57,18 +79,17 @@ function perDay(rows: readonly Input[]): PrihlaskyStats["perDay"] {
 export function prihlaskyStats(rows: readonly Input[], ids: StatIds): PrihlaskyStats {
   const runs = zeroBy(RUN_CHOICES, () => 0)
   const genderByRun = zeroBy(RUN_CHOICES, () => zeroBy(GENDER_CHOICES, () => 0))
-  const teams = new Map(ids.team.map(id => [id, 0]))
   for (const { data: d } of rows) {
     runs[d.run]++
     if (d.genderPref in genderByRun[d.run]) genderByRun[d.run][d.genderPref]++
-    if (d.paths.team) for (const t of Object.keys(d.team.picks)) teams.set(t, (teams.get(t) ?? 0) + 1)
   }
+  const prefs = Object.fromEntries(STAT_KINDS.map(k => [k, tallies(rows, k, ids[k])])) as Record<StatKind, Tally[]>
   return {
     total: rows.length,
     runs,
     genderByRun,
-    prefs: Object.fromEntries(STAT_KINDS.map(k => [k, tallies(rows, k, ids[k])])) as Record<StatKind, Tally[]>,
-    teams: [...teams].map(([id, count]) => ({ id, count })).sort((a, b) => b.count - a.count),
+    prefs,
+    teams: teamTallies(rows, prefs.character, ids.teams),
     perDay: perDay(rows),
   }
 }
