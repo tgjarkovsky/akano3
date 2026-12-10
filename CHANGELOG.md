@@ -1,3 +1,5 @@
+## [2026-12-10] - Přihlášky: skript scripts/zaloha-doplnit.mjs doplní do zálohy v Sheetu přihlášky, které se tam neposlaly (z databáze nebo z JSON exportu Přípravy; nanečisto, přes webhook nebo jako TSV k vložení). Záloha stála od 8. 12., protože se Sheet přesunul do sdíleného disku a Apps Script přestal přijímat požadavky.
+
 ## [2026-12-07] - Statistiky přihlášek: oblíbenost týmů jako součet ★ a ✗ jejich postav plus výběry v kroku Tým.
 
 ## [2026-12-07] - Přihlášky v Přípravě: sbalitelná sekce Statistiky (bez smazaných): zájem o běhy s rodem postav, přihlášky po dnech, top 5 nejžádanějších a nejméně chtěných dospělých i studentských postav, oblíbenost týmů, jednotek, kruhů a specializací.
