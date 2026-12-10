@@ -9,6 +9,10 @@
 // Každé odeslání i úprava přihlášky přidá řádek do listu „Přihlášky“.
 // Hlavičku posílá aplikace, zapíše se do prázdného listu.
 // Po změně tohoto kódu: Nasadit → Spravovat nasazení → upravit → Nová verze.
+//
+// Tabulka musí zůstat v Mém disku. Ve sdíleném disku rolling.cz nejde skript nasadit
+// (ani jako Správce), po přesunu tam záloha od 8. 12. 2026 tiše přestala běžet.
+// Výpadek se dá doplnit skriptem scripts/zaloha-doplnit.mjs.
 
 function doPost(e) {
   const body = JSON.parse(e.postData.contents)
