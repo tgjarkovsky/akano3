@@ -48,9 +48,9 @@ export function canDo(role: Role, action: GameAction): boolean {
 /** hraci = jen studenti a Růže; organizatori = všechny role (GM, učitelé, obrazovky, Knihovna). */
 export type TerminalKind = "hraci" | "organizatori"
 
-export const TERMINAL_KINDS: { value: TerminalKind; label: string; hint: string }[] = [
-  { value: "hraci",        label: "Hráčský",        hint: "Přihlásí se jen studenti a Růže." },
-  { value: "organizatori", label: "Organizátorský", hint: "Přihlásí se kdokoli, i GM, učitelé, obrazovky a Knihovna." },
+export const TERMINAL_KINDS: { value: TerminalKind; label: string }[] = [
+  { value: "hraci",        label: "Hráčský" },
+  { value: "organizatori", label: "Organizátorský" },
 ]
 
 export const isTerminalKind = (v: unknown): v is TerminalKind => v === "hraci" || v === "organizatori"

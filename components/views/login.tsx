@@ -251,11 +251,11 @@ function EnrollTerminal({ onDone }: { onDone: () => void }) {
           placeholder="např. Jídelna 1" autoComplete="off" style={{ marginTop:6, color:"var(--c-text)" }} />
       </div>
       <fieldset style={{ border:0, padding:0, margin:0, display:"flex", flexDirection:"column", gap:8 }}>
-        <legend style={{ color:"var(--c-text)", fontSize:"0.8rem", marginBottom:6 }}>Kdo se tu smí přihlásit</legend>
+        <legend style={{ color:"var(--c-text)", fontSize:"0.8rem", marginBottom:6 }}>Typ zařízení</legend>
         {TERMINAL_KINDS.map(k => (
           <label key={k.value} style={{ display:"flex", gap:8, alignItems:"flex-start", cursor:"pointer", color:"var(--c-text)", fontSize:"0.85rem" }}>
             <input type="radio" name="t-kind" value={k.value} checked={kind === k.value} onChange={() => setKind(k.value)} style={{ marginTop:3 }} />
-            <span><b>{k.label}</b><br /><span style={{ color:"var(--c-text-muted)", fontSize:"0.78rem" }}>{k.hint}</span></span>
+            <b>{k.label}</b>
           </label>
         ))}
       </fieldset>
