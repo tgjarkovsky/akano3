@@ -18,7 +18,6 @@ export function idleGameState(runs: unknown[]) {
     circleMembers: [],
     teamUnits: [],
     pointLog: [],
-    qrCodes: [],
   }
 }
 

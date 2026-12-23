@@ -7,6 +7,7 @@ import { WikiMap } from "@/components/panels/wiki-map"
 import { WikiReader } from "@/components/panels/wiki-reader"
 import { computeLayout } from "@/lib/wiki-map-layout"
 import { matchesQuery } from "@/lib/wiki-search"
+import { zkusebnaHeaders } from "@/lib/zkusebna"
 import type { WikiArticle, WikiLink } from "@/lib/types"
 
 export function WikiPanel({ characterId, kaichiLevel, kaichiOverride }: {
@@ -27,7 +28,7 @@ export function WikiPanel({ characterId, kaichiLevel, kaichiOverride }: {
     try {
       const res = await fetch(kaichiOverride !== undefined
         ? `/api/wiki?kaichi=${kaichiOverride}`
-        : `/api/wiki?characterId=${characterId}`)
+        : `/api/wiki?characterId=${characterId}`, { headers: zkusebnaHeaders() ?? {} })
       if (res.ok) {
         const data: { articles: WikiArticle[]; links: WikiLink[] } = await res.json()
         setArticles(data.articles)

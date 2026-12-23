@@ -12,7 +12,7 @@ export function StudentHeader({ student, team, teamRank, playerStanding, teamSta
 }) {
   const specColor = student.specialization ? specColors[student.specialization] : null
   return (
-    <div style={{ position:"sticky", top:0, zIndex:20, backgroundColor:"var(--c-topbar)", borderBottom:"1px solid var(--c-border)", padding:"14px 28px 12px", }}>
+    <div style={{ position:"sticky", top:"var(--zkusebna-h, 0px)", zIndex:20, backgroundColor:"var(--c-topbar)", borderBottom:"1px solid var(--c-border)", padding:"14px 28px 12px", }}>
       <div style={{ display:"flex", alignItems:"center", gap:14 }}>
         {specColor && <div style={{ width:5, alignSelf:"stretch", borderRadius:3, backgroundColor:specColor, flexShrink:0 }} />}
         <div style={{ flex:1, minWidth:0 }}>

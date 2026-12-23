@@ -7,7 +7,7 @@ export type Origin = "mistni" | "pribuzni" | "cizi"
 export type Triplet = "A" | "B"
 export type ActionType =
   | "mission_success" | "mission_fail" | "lesson" | "shidosei"
-  | "informant" | "monster" | "simulation" | "qr_quest"
+  | "informant" | "monster" | "simulation"
   | "peer_gift" | "correction"
 
 export interface Team {
@@ -30,13 +30,6 @@ export interface PointEntry {
   sourceCharacterId: string; targetType: "team" | "unit" | "circle" | "student"
   targetId: string; resolvedTeamIds: string[]; resolvedCharacterIds?: string[]
   amount: number; actionType: ActionType; note?: string
-}
-export interface QRCode {
-  id: string; token: string; label: string
-  targetType: "team" | "unit" | "circle"; targetId: string
-  points: number; validity: "once" | "timed" | "repeat"
-  validUntil?: Date; timesScanned: number
-  status: "active" | "expired" | "used"; createdAt: Date
 }
 export interface AlarmState {
   active: boolean

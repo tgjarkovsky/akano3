@@ -114,7 +114,7 @@ export function PointAssignmentForm({
           setAmount(ACTION_DEFAULT_PTS[v as ActionType] || 10)
         }}>
           <SelectTrigger style={{ backgroundColor:"var(--c-input)", border:"1px solid var(--c-input-border)" }}>
-            <SelectValue />
+            <SelectValue>{(v: ActionType) => ACTION_LABELS[v]}</SelectValue>
           </SelectTrigger>
           <SelectContent>
             {actions.map(([k,v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}

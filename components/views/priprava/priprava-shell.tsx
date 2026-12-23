@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react"
 import {
-  IconLayoutDashboard, IconRepeat, IconBook, IconLogout, IconUser, IconInfoCircle, IconBroadcast, IconAdjustments, IconFileText, IconPrinter, IconClipboardList, IconMail, IconUsers, IconKey,
+  IconLayoutDashboard, IconRepeat, IconBook, IconLogout, IconUser, IconInfoCircle, IconBroadcast, IconAdjustments, IconFileText, IconPrinter, IconClipboardList, IconMail, IconUsers, IconKey, IconFlask,
 } from "@tabler/icons-react"
 import { useGame } from "@/lib/game-context"
 import { adminFetch, setAdminToken } from "@/lib/admin-client"
@@ -18,10 +18,11 @@ import { PrihlaskyPanel } from "@/components/panels/prihlasky/prihlasky-panel"
 import { EmailyPanel } from "@/components/panels/emaily/emaily-panel"
 import { HraciPanel } from "@/components/panels/hraci/hraci-panel"
 import { PristupPanel } from "@/components/panels/pristup/pristup-panel"
+import { ZkusebnaPanel } from "@/components/panels/zkusebna/zkusebna-panel"
 import { ToastContainer } from "@/components/shared/toast"
 import type { TablerIcon } from "@/lib/types"
 
-type Section = "overview" | "signups" | "mails" | "texts" | "runs" | "players" | "rules" | "docs" | "library" | "access"
+type Section = "overview" | "signups" | "mails" | "texts" | "runs" | "players" | "rules" | "docs" | "library" | "access" | "zkusebna"
 
 // Larp = nastavení společné všem během, Běhy = příprava konkrétního běhu.
 type Group = "larp" | "runs"
@@ -37,6 +38,7 @@ const SECTIONS: { value: Section; label: string; hint: string; Icon: TablerIcon;
   { value: "players",  label: "Hráči",       hint: "Platby, fotky, maily",       Icon: IconUsers,         group: "runs" },
   { value: "docs",     label: "Spisy hráčů", hint: "Odkazy, zveřejnění, tisk",   Icon: IconPrinter,       group: "runs" },
   { value: "access",   label: "Přístup do hry", hint: "Kódy postav, terminály",  Icon: IconKey,           group: "runs" },
+  { value: "zkusebna", label: "Zkušebna",    hint: "Hra očima všech rolí",       Icon: IconFlask,         group: "runs" },
 ]
 
 const GROUP_COLOR: Record<Group, string> = { larp: "var(--c-accent)", runs: "var(--c-teal)" }
@@ -153,6 +155,7 @@ export function PripravaShell({ organizer, onChangeOrganizer, onLogout }: {
           {section === "players"  && <HraciPanel />}
           {section === "mails"    && <EmailyPanel />}
           {section === "access"   && <PristupPanel />}
+          {section === "zkusebna" && <ZkusebnaPanel />}
         </main>
       </div>
       <ToastContainer />

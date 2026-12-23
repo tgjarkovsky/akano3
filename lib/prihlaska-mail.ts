@@ -21,9 +21,9 @@ export async function sendMail(templateId: string, to: string, vars: Record<stri
 }
 
 /** Potvrzení přihlášky. Nikdy nevyhodí: přihláška je už uložená a odkaz vidí hráč i na stránce. */
-export async function sendConfirmation(to: string, name: string, link: string, until: string): Promise<void> {
+export async function sendConfirmation(to: string, name: string, link: string): Promise<void> {
   try {
-    await sendMail("prihlaska-potvrzeni", to, { jmeno: name, odkaz: link, do: until })
+    await sendMail("prihlaska-potvrzeni", to, { jmeno: name, odkaz: link })
   } catch (err) {
     console.error("[prihlaska mail]", err)
   }

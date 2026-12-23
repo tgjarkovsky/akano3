@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from "react"
 import {
   IconPlus, IconDashboard, IconList, IconChartLine, IconStar,
-  IconQrcode, IconBell, IconSettings, IconTrophy, IconClipboardList,
+  IconBell, IconSettings, IconTrophy, IconClipboardList,
 } from "@tabler/icons-react"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { useGame } from "@/lib/game-context"
@@ -14,7 +14,6 @@ import { TransactionLog } from "@/components/panels/transaction-log"
 import { ChartsPanel } from "@/components/panels/charts"
 import { KaichiPanel } from "@/components/panels/kaichi"
 import { AlarmPanel } from "@/components/panels/alarm"
-import { QRPanel } from "@/components/panels/qr"
 import { GameSetupPanel } from "@/components/panels/game-setup"
 
 const tabs: DashboardTab[] = [
@@ -23,18 +22,16 @@ const tabs: DashboardTab[] = [
   { value:"log",      label:"Log",           Icon:IconList },
   { value:"charts",   label:"Grafy",         Icon:IconChartLine },
   { value:"kaichi",   label:"Kaichi",        Icon:IconStar },
-  { value:"qr",       label:"QR kódy",       Icon:IconQrcode },
   { value:"alarm",    label:"Alarm",         Icon:IconBell },
   { value:"settings", label:"Nastavení",     Icon:IconSettings },
 ]
 
 export function GMDashboard() {
-  const { teams, alarmState, qrCodes, runs, activeRunId } = useGame()
+  const { teams, alarmState, runs, activeRunId } = useGame()
   const [sbMode,    setSbMode]    = useState<ScoreMode>("teams")
 
   const sorted    = useMemo(() => [...teams].sort((a,b) => b.points - a.points), [teams])
   const leader    = sorted[0]
-  const activeQRs = useMemo(() => qrCodes.filter(q => q.status === "active").length, [qrCodes])
   const activeRun = useMemo(() => runs.find(r => r.id === activeRunId), [runs, activeRunId])
 
   const statCard = (icon: React.ElementType, label: string, value: string | number, accent?: string) => {
@@ -99,7 +96,6 @@ export function GMDashboard() {
         <TabsContent value="overview">
           <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))", gap:12, marginBottom:24 }}>
             {statCard(IconTrophy, "Vedoucí tým",  leader?.name ?? "—")}
-            {statCard(IconQrcode, "Aktivní QR",    activeQRs, "#d4a017")}
             {statCard(IconBell,   "Alarm",         alarmState.active ? "AKTIVNÍ" : "Klid", alarmState.active ? "#D96A5C" : "#5BBF87")}
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20 }}>
@@ -118,7 +114,6 @@ export function GMDashboard() {
         <TabsContent value="log"><TransactionLog canExport /></TabsContent>
         <TabsContent value="charts"><ChartsPanel /></TabsContent>
         <TabsContent value="kaichi"><KaichiPanel canEdit /></TabsContent>
-        <TabsContent value="qr"><QRPanel /></TabsContent>
         <TabsContent value="alarm"><AlarmPanel /></TabsContent>
         <TabsContent value="settings"><GameSetupPanel /></TabsContent>
       </Tabs>

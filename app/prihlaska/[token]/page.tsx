@@ -1,12 +1,11 @@
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
-import { canEdit } from "@/lib/prihlaska"
 import { getCatalog, getPrihlaskaByToken, isPrihlaskaToken } from "@/lib/prihlaska-store"
 import { PrihlaskaForm } from "@/components/prihlaska/prihlaska-form"
 import { getPlayerRun } from "@/lib/cast-store"
 import { CANCELLED } from "@/lib/prihlaska"
 
-// Úprava odeslané přihlášky přes tajný odkaz. Po konci přihlašování jen ke čtení.
+// Úprava odeslané přihlášky přes tajný odkaz, jde i po konci přihlašování.
 // Přijatý hráč po zveřejnění obsazení běhu patří na Kartu hráče (stejný token).
 
 export const dynamic = "force-dynamic"
@@ -35,5 +34,5 @@ export default async function PrihlaskaEditPage({ params }: { params: Promise<{ 
   }
   if (await getPlayerRun(token)) redirect(`/karta/${token}`)
   const catalog = await getCatalog()
-  return <PrihlaskaForm catalog={catalog} initial={found.data} token={token} editable={canEdit()} />
+  return <PrihlaskaForm catalog={catalog} initial={found.data} token={token} />
 }

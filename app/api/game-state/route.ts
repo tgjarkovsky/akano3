@@ -4,32 +4,34 @@ import { idleGameState } from "@/lib/run-status"
 import { ensureSetupColumns } from "@/lib/setup-schema"
 import { requireAdmin } from "@/lib/admin-password"
 import { requireGame } from "@/lib/game-auth"
+import { ZKUSEBNA_HEADER } from "@/lib/zkusebna"
 
 export const dynamic = "force-dynamic"
 
 // Stav hry jen pro přihlášenou postavu (relace na povoleném zařízení),
-// nebo pro Přípravu s heslem. QR tokeny vidí jen GM a Příprava.
+// nebo pro Přípravu s heslem. Zkušebna vidí jen svůj zkušební běh.
 export async function GET(req: Request) {
-  let isGM = true
-  if (req.headers.has("x-admin-password") || req.headers.has("x-admin-token")) {
+  let sessionRunId: number | null = null
+  const zkusebna = req.headers.has(ZKUSEBNA_HEADER)
+  if (!zkusebna && (req.headers.has("x-admin-password") || req.headers.has("x-admin-token"))) {
     const denied = await requireAdmin(req)
     if (denied) return denied
   } else {
     const { session, denied } = await requireGame("state")
     if (denied) return denied
-    isGM = session.role === "gm"
+    sessionRunId = session.runId
   }
   try {
-    const runId = await findActiveRunId()
+    const runId = zkusebna ? sessionRunId : await findActiveRunId()
     await ensureSetupColumns()
 
     // Mimo hraní (žádný aktivní běh) jen seznam běhů a výchozí prázdný stav.
     if (runId === null) {
-      const runs = await sql`SELECT id, name, is_active, created_at, to_char(starts_on, 'YYYY-MM-DD') AS starts_on, to_char(ends_on, 'YYYY-MM-DD') AS ends_on FROM runs ORDER BY id ASC`
+      const runs = await sql`SELECT id, name, is_active, created_at, to_char(starts_on, 'YYYY-MM-DD') AS starts_on, to_char(ends_on, 'YYYY-MM-DD') AS ends_on FROM runs WHERE NOT is_test ORDER BY id ASC`
       return Response.json(idleGameState(runs))
     }
 
-    const [alarm, config, characterPoints, charState, circleMembers, teamUnits, pointLog, qrCodes, runs] =
+    const [alarm, config, characterPoints, charState, circleMembers, teamUnits, pointLog, runs] =
       await Promise.all([
         sql`SELECT * FROM alarm_state WHERE run_id = ${runId} LIMIT 1`,
         sql`SELECT * FROM game_config WHERE run_id = ${runId} LIMIT 1`,
@@ -38,8 +40,7 @@ export async function GET(req: Request) {
         sql`SELECT circle_id, character_id FROM circle_members WHERE run_id = ${runId}`,
         sql`SELECT team_id, unit_id, triplet FROM team_units WHERE run_id = ${runId} ORDER BY team_id`,
         sql`SELECT * FROM point_log WHERE run_id = ${runId} ORDER BY timestamp DESC LIMIT 200`,
-        isGM ? sql`SELECT * FROM qr_codes ORDER BY created_at DESC` : Promise.resolve([]),
-        sql`SELECT id, name, is_active, created_at, to_char(starts_on, 'YYYY-MM-DD') AS starts_on, to_char(ends_on, 'YYYY-MM-DD') AS ends_on FROM runs ORDER BY id ASC`,
+        sql`SELECT id, name, is_active, created_at, to_char(starts_on, 'YYYY-MM-DD') AS starts_on, to_char(ends_on, 'YYYY-MM-DD') AS ends_on FROM runs WHERE NOT is_test ORDER BY id ASC`,
       ])
 
     return Response.json({
@@ -52,7 +53,6 @@ export async function GET(req: Request) {
       circleMembers,
       teamUnits,
       pointLog,
-      qrCodes,
     })
   } catch (err) {
     console.error("[api/game-state]", err)

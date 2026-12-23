@@ -14,7 +14,6 @@ export type GameAction =
   | "pointsReverse"  // storno záznamu v logu
   | "kaichi"
   | "alarm"
-  | "qr"
   | "lessonToggle"
   | "lessonClaim"
   | "gift"
@@ -30,7 +29,6 @@ const ALLOWED: Record<GameAction, readonly Role[]> = {
   pointsReverse: ["gm"],
   kaichi:        ["gm"],
   alarm:         ["gm", "teacher"],
-  qr:            ["gm"],
   lessonToggle:  ["gm"],
   lessonClaim:   ["student", "ruze"],
   gift:          ["student", "ruze"],

@@ -43,8 +43,8 @@ export function TopBar({ showBroadcast = true, ruzeHidden = false }: { showBroad
   const hacked = currentUser?.role === "ruze" && !ruzeHidden   // Růže vandalized the brand band (unless she's hiding)
   return (
     <div style={{
-      display:"flex", alignItems:"center", justifyContent:"space-between",
-      padding:"10px 24px",
+      display:"flex", flexWrap:"wrap", gap:"8px 12px", alignItems:"center", justifyContent:"space-between",
+      padding:"10px clamp(14px, 4vw, 24px)",
       backgroundColor:"var(--c-brandband)",    // brand band — oxblood night (hacked over for Růže)
       borderBottom: hacked ? "2px solid var(--pink-hot)" : "2px solid var(--ink-900)", // DS ink keyline
     }}>
@@ -72,14 +72,14 @@ export function TopBar({ showBroadcast = true, ruzeHidden = false }: { showBroad
           )}
         </button>
         {alarmState.active && (
-          <span style={{ backgroundColor:"#A32B2233", color:"#e05252", border:"1px solid #A32B2255",
+          <span className="topbar-alarm" style={{ backgroundColor:"#A32B2233", color:"#e05252", border:"1px solid #A32B2255",
             padding:"2px 10px", borderRadius:20, fontSize:"0.72rem", fontWeight:700, letterSpacing:"0.04em" }}>
             <IconBellRinging size={11} style={{ display:"inline", marginRight:4 }} />
             ALARM
           </span>
         )}
       </div>
-      <div style={{ display:"flex", alignItems:"center", gap:12 }}>
+      <div style={{ display:"flex", flexWrap:"wrap", alignItems:"center", gap:"8px 12px" }}>
         {showBroadcast && <BroadcastButton />}
         {currentUser && (
           <div style={{ display:"flex", alignItems:"center", gap:8 }}>

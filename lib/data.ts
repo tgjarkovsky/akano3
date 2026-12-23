@@ -1,4 +1,4 @@
-import type { Team, Character, Unit, Circle, QRCode, PointEntry, TablerIcon } from "./types"
+import type { Team, Character, Unit, Circle, PointEntry, TablerIcon } from "./types"
 import {
   IconCat, IconCrown, IconSwords, IconFlame, IconMask,
   IconBrush, IconPaw, IconUsersGroup, IconRosette, IconCpu,
@@ -192,7 +192,7 @@ export const INITIAL_POINT_LOG: PointEntry[] = [
   { id:"PE11", timestamp:t(200), sourceRole:"gm",      sourceCharacterId:"GM1",  targetType:"unit",   targetId:"U3",  resolvedTeamIds:["T05","T06"], amount:25, actionType:"mission_success", note:"Mise Omega splněna" },
   { id:"PE12", timestamp:t(230), sourceRole:"ruze",    sourceCharacterId:"RUZ1", targetType:"team",   targetId:"T07", resolvedTeamIds:["T07"], amount:15, actionType:"informant" },
   { id:"PE13", timestamp:t(260), sourceRole:"teacher", sourceCharacterId:"TCH1", targetType:"unit",   targetId:"U1",  resolvedTeamIds:["T01","T02"], amount:15, actionType:"lesson" },
-  { id:"PE14", timestamp:t(300), sourceRole:"gm",      sourceCharacterId:"GM1",  targetType:"team",   targetId:"T09", resolvedTeamIds:["T09"], amount:20, actionType:"qr_quest" },
+  { id:"PE14", timestamp:t(300), sourceRole:"gm",      sourceCharacterId:"GM1",  targetType:"team",   targetId:"T09", resolvedTeamIds:["T09"], amount:20, actionType:"mission_success" },
   { id:"PE15", timestamp:t(340), sourceRole:"teacher", sourceCharacterId:"TCH2", targetType:"circle", targetId:"C1",  resolvedTeamIds:["T01","T02","T04"], amount:10, actionType:"simulation", note:"Sportovní kruh — turnaj" },
   { id:"PE16", timestamp:t(380), sourceRole:"gm",      sourceCharacterId:"GM1",  targetType:"team",   targetId:"T10", resolvedTeamIds:["T10"], amount:30, actionType:"mission_success" },
   { id:"PE17", timestamp:t(420), sourceRole:"teacher", sourceCharacterId:"TCH1", targetType:"team",   targetId:"T03", resolvedTeamIds:["T03"], amount:15, actionType:"lesson" },
@@ -204,19 +204,10 @@ export const INITIAL_POINT_LOG: PointEntry[] = [
   { id:"PE22", timestamp:t(820),  sourceRole:"teacher", sourceCharacterId:"TCH1", targetType:"circle", targetId:"C2",  resolvedTeamIds:["T01","T03","T05"], amount:10, actionType:"simulation" },
   { id:"PE23", timestamp:t(860),  sourceRole:"ruze",    sourceCharacterId:"RUZ1", targetType:"team",   targetId:"T08", resolvedTeamIds:["T08"], amount:20, actionType:"monster" },
   { id:"PE24", timestamp:t(900),  sourceRole:"gm",      sourceCharacterId:"GM1",  targetType:"unit",   targetId:"U3",  resolvedTeamIds:["T05","T06"], amount:15, actionType:"lesson" },
-  { id:"PE25", timestamp:t(940),  sourceRole:"teacher", sourceCharacterId:"TCH2", targetType:"team",   targetId:"T09", resolvedTeamIds:["T09"], amount:20, actionType:"qr_quest", note:"QR kód — sklep" },
+  { id:"PE25", timestamp:t(940),  sourceRole:"teacher", sourceCharacterId:"TCH2", targetType:"team",   targetId:"T09", resolvedTeamIds:["T09"], amount:20, actionType:"mission_success", note:"Průzkum sklepa" },
   { id:"PE26", timestamp:t(980),  sourceRole:"gm",      sourceCharacterId:"GM1",  targetType:"team",   targetId:"T02", resolvedTeamIds:["T02"], amount:30, actionType:"mission_success" },
   { id:"PE27", timestamp:t(1020), sourceRole:"teacher", sourceCharacterId:"TCH1", targetType:"unit",   targetId:"U4",  resolvedTeamIds:["T07","T08"], amount:15, actionType:"mission_success" },
   { id:"PE28", timestamp:t(1060), sourceRole:"ruze",    sourceCharacterId:"RUZ1", targetType:"team",   targetId:"T01", resolvedTeamIds:["T01"], amount:20, actionType:"shidosei" },
   { id:"PE29", timestamp:t(1100), sourceRole:"gm",      sourceCharacterId:"GM1",  targetType:"team",   targetId:"T07", resolvedTeamIds:["T07"], amount:15, actionType:"informant" },
   { id:"PE30", timestamp:t(1140), sourceRole:"teacher", sourceCharacterId:"TCH2", targetType:"circle", targetId:"C6",  resolvedTeamIds:["T01","T03","T04"], amount:15, actionType:"simulation", note:"Bojový kruh — výsledky" },
-]
-
-export const INITIAL_QR_CODES: QRCode[] = [
-  { id:"QR01", token:"akn-abc123", label:"Sklep — průzkum", targetType:"team", targetId:"T09",
-    points:20, validity:"once", timesScanned:1, status:"used", createdAt:t(880) },
-  { id:"QR02", token:"akn-def456", label:"Věžní místnost", targetType:"unit", targetId:"U2",
-    points:15, validity:"timed", validUntil:new Date("2026-04-23T20:00:00"), timesScanned:0, status:"active", createdAt:t(950) },
-  { id:"QR03", token:"akn-ghi789", label:"Chodba — tajná zpráva", targetType:"circle", targetId:"C3",
-    points:10, validity:"repeat", timesScanned:3, status:"active", createdAt:t(800) },
 ]

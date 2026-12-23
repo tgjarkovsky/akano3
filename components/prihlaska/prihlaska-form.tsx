@@ -21,6 +21,7 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
   initial?: Prihlaska
   /** odkaz na úpravy; bez něj jde o novou přihlášku */
   token?: string
+  /** false = formulář jen ke čtení (teď se nepoužívá, úpravy jsou otevřené) */
   editable?: boolean
 }) {
   const [draft, setDraft] = useState<Draft>(() => (initial ? draftOf(initial) : emptyDraft()))
@@ -189,7 +190,7 @@ export function PrihlaskaForm({ catalog, initial, token, editable = true }: {
           <div className="pr-top-in">
             <div className="pr-top-row">
               <span className="pr-brand"><img src="/akano3-kruh.png" alt="" width={40} height={42} /><span><b>Akano3</b> · {token ? "Úprava přihlášky" : "Přihláška na hru 2027"}</span></span>
-              <span className="pr-saved" aria-live="polite">{readOnly ? "Přihlašování skončilo, jen pro čtení" : saved}</span>
+              <span className="pr-saved" aria-live="polite">{readOnly ? "Jen pro čtení" : saved}</span>
             </div>
             <nav className="pr-steps" aria-label="Kroky přihlášky">
               {steps.map((s, i) => {

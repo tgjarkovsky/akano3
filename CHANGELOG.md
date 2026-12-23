@@ -1,3 +1,13 @@
+## [2026-12-23] - Herní obrazovky: Velín umí měnit Kaichi i Čiu, výběry ukazují popisky místo interních kódů (typ akce, filtry, cíl u Růže), hlavička se na telefonu při alarmu neuřízne, projekce nehlásí chybu kvůli hodinám.
+
+## [2026-12-23] - Příprava → Zkušebna: rozhraní všech rolí nad odděleným zkušebním během (runs.is_test), víc rolí vedle sebe v jednom prohlížeči, přednastavené situace (začátek, rozehraná hra, hodina, alarm). Zkušební běh není nikdy aktivní, v seznamech běhů se neukazuje a ostré přihlášení do hry neovlivní.
+
+## [2026-12-23] - Studenti mají zpátky záložku Akce: darování bodů spolužákům, body za hodinu a log bodů týmu. Růže v něm vystupuje pod jménem učitele (lib/ruze-mask.ts) a Čiu jde obdarovat jako kdokoli jiný.
+
+## [2026-12-23] - Přihláška: nové přihlášky do 14. 1. 2027 (o dva týdny déle), pak /prihlaska ukáže, že přihlašování skončilo. Odeslané jdou přes odkaz upravovat i potom; přijatému hráči se úpravy zavřou zveřejněním obsazení. Potvrzovací mail už neuvádí datum.
+
+## [2026-12-23] - Bez QR kódů: zrušená záložka a karta ve Velínu, /api/qr i typ akce „QR quest“. Tabulka qr_codes v databázi zůstává, nic ji nečte.
+
 ## [2026-12-10] - Přihlášky: skript scripts/zaloha-doplnit.mjs doplní do zálohy v Sheetu přihlášky, které se tam neposlaly (z databáze nebo z JSON exportu Přípravy; nanečisto, přes webhook nebo jako TSV k vložení). Záloha stála od 8. 12., protože se Sheet přesunul do sdíleného disku a Apps Script přestal přijímat požadavky.
 
 ## [2026-12-07] - Statistiky přihlášek: oblíbenost týmů jako součet ★ a ✗ jejich postav plus výběry v kroku Tým.

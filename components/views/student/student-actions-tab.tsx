@@ -13,13 +13,16 @@ import {
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { useGame } from "@/lib/game-context"
 import { getTeamName, formatDateTime, getCharName, getTargetName } from "@/lib/utils"
-import { ACTION_LABELS } from "@/lib/constants"
+import { ACTION_LABELS, OTHER_ACTION } from "@/lib/constants"
+import { shownSourceId } from "@/lib/ruze-mask"
 import type { Character, Team } from "@/lib/types"
 
 const tileStyle = { all:"unset", boxSizing:"border-box", display:"flex", alignItems:"center", gap:20, width:"100%", minHeight:108, borderRadius:20, padding:"24px", transition:"all 0.2s" } as const
 const titleStyle = { fontSize:"1.25rem", fontWeight:800, lineHeight:1.2, margin:0 } as const
 const subStyle = { fontSize:"0.88rem", margin:"5px 0 0" } as const
 const inputStyle = { backgroundColor:"var(--c-input)", border:"1px solid var(--c-input-border)", height:48, fontSize:"0.95rem" }
+
+const bodu = (n: number) => `${n} ${n === 1 ? "bod" : n >= 2 && n <= 4 ? "body" : "bodů"}`
 
 export function StudentActionsTab({ student, team }: { student: Character; team?: Team }) {
   const { characters, pointLog, lessonWindowActive, lessonWindowEnd, claimLesson, giftPoints } = useGame()
@@ -31,7 +34,8 @@ export function StudentActionsTab({ student, team }: { student: Character; team?
   const [lessonCountdown, setLessonCountdown] = useState("")
 
   const pool           = student.peerPointPool ?? 0
-  const teammates      = useMemo(() => characters.filter(c => c.role === "student" && c.id !== student.id), [characters, student.id])
+  // Čiu (role ruze) musí být v seznamu taky, jinak by ji prozradilo, že tam chybí.
+  const teammates      = useMemo(() => characters.filter(c => (c.role === "student" || c.role === "ruze") && c.id !== student.id), [characters, student.id])
   const giftTargetChar = characters.find(c => c.id === giftTarget)
 
   useEffect(() => {
@@ -73,19 +77,22 @@ export function StudentActionsTab({ student, team }: { student: Character; team?
           <IconStar size={44} color={pool > 0 ? "#d4a017" : "var(--c-text-muted)"} strokeWidth={1.4} />
           <div>
             <p style={{ ...titleStyle, color: pool > 0 ? "#F4ECDF" : "var(--c-text-muted)" }}>Darovat body</p>
-            <p style={{ ...subStyle, color: pool > 0 ? "rgba(255,255,255,0.65)" : "var(--c-text-muted)" }}>{pool > 0 ? `Zbývá ti ${student.peerPointPool} bodů` : "Nemáš body k darování"}</p>
+            <p style={{ ...subStyle, color: pool > 0 ? "rgba(255,255,255,0.65)" : "var(--c-text-muted)" }}>{pool > 0 ? `Zbývá ti ${bodu(pool)}` : "Nemáš body k darování"}</p>
           </div></button>
         <Sheet open={giftSheetOpen} onOpenChange={setGiftSheetOpen}>
-          <SheetContent side="bottom" style={{ backgroundColor:"var(--c-bg-section)", border:"1px solid var(--c-border)", borderRadius:"20px 20px 0 0", padding:"24px 20px 40px", }}>
+          <SheetContent side="bottom" style={{ backgroundColor:"var(--c-bg)", border:"1px solid var(--c-border)", borderRadius:"20px 20px 0 0", padding:"24px 20px 40px", }}>
             <SheetHeader style={{ marginBottom:20 }}>
               <SheetTitle style={{ color:"var(--c-text)", fontSize:"1.3rem" }}>Darovat body</SheetTitle>
             </SheetHeader>
             <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:4 }}>
-                <span style={{ fontSize:"0.8rem", color:"var(--c-text-muted)" }}>Zbývá ti</span><span style={{ fontFamily:"monospace", fontWeight:900, fontSize:"1.5rem", color: pool > 0 ? "var(--c-teal)" : "var(--destructive)" }}>{pool} bodů</span>              </div>
+                <span style={{ fontSize:"0.8rem", color:"var(--c-text-muted)" }}>Zbývá ti</span><span style={{ fontFamily:"monospace", fontWeight:900, fontSize:"1.5rem", color: pool > 0 ? "var(--c-teal)" : "var(--destructive)" }}>{bodu(pool)}</span>              </div>
               <Progress value={(pool / 20) * 100} style={{ height:6, marginBottom:4, backgroundColor:"var(--c-border)" }} />
               <Select value={giftTarget} onValueChange={(v) => setGiftTarget(v ?? "")}>
-                <SelectTrigger style={inputStyle}><SelectValue placeholder="Vyber spolužáka…" /></SelectTrigger>
+                <SelectTrigger style={{ ...inputStyle, width:"100%" }}>
+                  {/* bez funkce by se po výběru ukázalo id postavy (S004) místo jména */}
+                  <SelectValue>{(id: string) => id ? `${getCharName(id)} — ${getTeamName(giftTargetChar?.teamId ?? "")}` : "Vyber spolužáka…"}</SelectValue>
+                </SelectTrigger>
                 <SelectContent>
                   {teammates.map(c => (
                     <SelectItem key={c.id} value={c.id}>{c.name} — {getTeamName(c.teamId ?? "")}</SelectItem>
@@ -96,11 +103,11 @@ export function StudentActionsTab({ student, team }: { student: Character; team?
                 <span style={{ color:"var(--c-text-muted)", fontSize:"0.85rem" }}>max {pool}</span>
               </div>
               <Button
-                disabled={!giftTarget || giftAmount <= 0 || pool <= 0}
+                disabled={!giftTarget || giftAmount <= 0 || giftAmount > pool}
                 onClick={() => { setGiftSheetOpen(false); setGiftConfirm(true) }}
                 style={{ backgroundColor:"var(--c-accent)", color:"#F4ECDF", height:56, fontSize:"1.05rem", fontWeight:700, borderRadius:14 }}
               >
-                Darovat {giftAmount} {giftAmount === 1 ? "bod" : giftAmount < 5 ? "body" : "bodů"}
+                Darovat {bodu(giftAmount)}
               </Button>
             </div>
           </SheetContent></Sheet>
@@ -115,9 +122,9 @@ export function StudentActionsTab({ student, team }: { student: Character; team?
                   {e.amount > 0 ? "+" : ""}{e.amount}
                 </span>
                 <div style={{ flex:1, minWidth:0 }}>
-                  <p style={{ margin:0, fontSize:"0.85rem", fontWeight:600, color:"var(--c-text)" }}>{ACTION_LABELS[e.actionType]}</p>
+                  <p style={{ margin:0, fontSize:"0.85rem", fontWeight:600, color:"var(--c-text)" }}>{ACTION_LABELS[e.actionType] ?? OTHER_ACTION}</p>
                   <p style={{ margin:"2px 0 0", fontSize:"0.72rem", color:"var(--c-text-muted)" }}>
-                    {getCharName(e.sourceCharacterId)} → {getTargetName(e.targetType, e.targetId)}
+                    {getCharName(shownSourceId(e))} → {getTargetName(e.targetType, e.targetId)}
                     {e.note && <span> · {e.note}</span>}
                   </p></div>
                 <span style={{ fontSize:"0.68rem", color:"var(--c-text-muted)", fontFamily:"monospace", flexShrink:0 }}>{formatDateTime(e.timestamp)}</span>
@@ -140,9 +147,9 @@ export function StudentActionsTab({ student, team }: { student: Character; team?
         <AlertDialogContent style={{ backgroundColor:"var(--c-bg-card)", border:"1px solid var(--c-border-mid)" }}>
           <AlertDialogHeader><AlertDialogTitle style={{ color:"var(--c-text)" }}>Darovat body</AlertDialogTitle>
             <AlertDialogDescription style={{ color:"var(--c-accent)" }}>
-              Darovat <strong style={{color:"var(--c-teal)"}}>{giftAmount} bodů</strong> hráči{" "}
+              Darovat <strong style={{color:"var(--c-teal)"}}>{bodu(giftAmount)}</strong> hráči{" "}
               <strong>{giftTargetChar?.name}</strong> ({getTeamName(giftTargetChar?.teamId ?? "")})?
-              <br />Ze svého poolu zbyde <strong>{pool - giftAmount} bodů</strong>. </AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel style={{ borderColor:"var(--c-border-mid)", color:"var(--c-accent)" }}>Zpět</AlertDialogCancel>
+              <br />Ze svého poolu zbyde <strong>{bodu(pool - giftAmount)}</strong>. </AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel style={{ borderColor:"var(--c-border-mid)", color:"var(--c-accent)" }}>Zpět</AlertDialogCancel>
             <AlertDialogAction onClick={() => {
               giftPoints(student.id, giftTarget, giftAmount)
               setGiftTarget(""); setGiftConfirm(false)

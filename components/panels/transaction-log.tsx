@@ -6,8 +6,8 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { useGame } from "@/lib/game-context"
-import { TEAMS, CHARACTERS } from "@/lib/data"
-import { ACTION_LABELS } from "@/lib/constants"
+import { TEAMS } from "@/lib/data"
+import { ACTION_LABELS, OTHER_ACTION } from "@/lib/constants"
 import { formatDateTime, getCharName, getTargetName, getTeamName } from "@/lib/utils"
 import { ActionBadge, RoleBadge } from "@/components/shared/badges"
 import { TeamDot } from "@/components/shared/team-icon"
@@ -16,20 +16,18 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { downloadText } from "@/lib/download"
+import { fakeTeacher, hashId } from "@/lib/ruze-mask"
 import { buildReversal,isReversal, isReversed } from "@/lib/point-resolution"
-import type { PointEntry } from "@/lib/types"
+import type { ActionType, PointEntry } from "@/lib/types"
 
-// Růže masquerade: her entries display a fake teacher (deterministic per entry
-// id, stable across renders/devices) and occasionally glitch pink to reveal her.
-const TEACHERS = CHARACTERS.filter(c => c.role === "teacher")
-const hashId = (s: string) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h) }
-
+// Růže masquerade: her entries display a fake teacher (lib/ruze-mask.ts)
+// and occasionally glitch pink to reveal her.
 function SourceCell({ id, sourceCharacterId, sourceRole }: { id: string; sourceCharacterId: string; sourceRole: import("@/lib/types").Role }) {
   if (sourceRole !== "ruze") {
     return <>{getCharName(sourceCharacterId)}<RoleBadge role={sourceRole} /></>
   }
   const h = hashId(id)
-  const fake = TEACHERS[h % TEACHERS.length]
+  const fake = fakeTeacher(id)
   // randomized cycle per entry: 7–13s period, phase-shifted — rows blip out of sync
   const timing = { animationDuration: `${7 + (h % 7)}s`, animationDelay: `${(h >> 3) % 13}s` }
   return (
@@ -71,7 +69,7 @@ export function TransactionLog({
     const header = "Čas,Kdo,Role,Typ,Cíl,Týmy,Body,Poznámka"
     const rows = filtered.map(e =>
       [formatDateTime(e.timestamp), getCharName(e.sourceCharacterId), e.sourceRole,
-       ACTION_LABELS[e.actionType], getTargetName(e.targetType, e.targetId),
+       ACTION_LABELS[e.actionType] ?? OTHER_ACTION, getTargetName(e.targetType, e.targetId),
        e.resolvedTeamIds.map(getTeamName).join("|"), e.amount, e.note ?? ""].join(",")
     )
     downloadText("akano3-log.csv", [header, ...rows].join("\n"))
@@ -102,14 +100,14 @@ export function TransactionLog({
             </SelectContent>
           </Select>
           <Select value={filterAction} onValueChange={(v) => setFilterAction(v ?? "")}>
-            <SelectTrigger style={{ ...filterStyle, minWidth:160 }}><SelectValue placeholder="Typ akce" /></SelectTrigger>
+            <SelectTrigger style={{ ...filterStyle, minWidth:160 }}><SelectValue>{(v: string) => v ? ACTION_LABELS[v as ActionType] ?? v : "Typ akce"}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="">Všechny typy</SelectItem>
               {Object.entries(ACTION_LABELS).map(([k,v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={filterTeam} onValueChange={(v) => setFilterTeam(v ?? "")}>
-            <SelectTrigger style={{ ...filterStyle, minWidth:120 }}><SelectValue placeholder="Tým" /></SelectTrigger>
+            <SelectTrigger style={{ ...filterStyle, minWidth:120 }}><SelectValue>{(v: string) => v ? getTeamName(v) : "Tým"}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="">Všechny týmy</SelectItem>
               {TEAMS.map(t => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}

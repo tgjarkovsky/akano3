@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useMemo } from "react"
-import { IconUsers, IconTrophy, IconList, IconChartLine, IconBooks } from "@tabler/icons-react"
+import { IconUsers, IconTrophy, IconList, IconChartLine, IconBooks, IconStar } from "@tabler/icons-react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useGame } from "@/lib/game-context"
 import { standingOf } from "@/lib/standing"
@@ -16,6 +16,7 @@ import { StudentActionsTab } from "./student/student-actions-tab"
 const TABS: [string, string, React.ElementType][] = [
   ["scoreboard","Žebříček", IconTrophy],
   ["people",    "Lidé",     IconUsers],
+  ["actions",   "Akce",     IconStar],
   ["history",   "Moje body", IconList],
   ["wiki",      "Informace", IconBooks],
 ]
@@ -43,7 +44,7 @@ export function StudentDashboard() {
 
       <Tabs defaultValue="scoreboard" style={{ flex:1, display:"flex", flexDirection:"column" }}>
         <TabsList style={{
-          display:"grid", gridTemplateColumns:"repeat(4,1fr)",
+          display:"grid", gridTemplateColumns:`repeat(${TABS.length},minmax(0,1fr))`,
           backgroundColor:"var(--c-topbar)",
           borderBottom:"2px solid var(--c-border)",
           borderRadius:0, padding:0, height:"auto",
@@ -53,10 +54,12 @@ export function StudentDashboard() {
             <TabsTrigger
               key={v}
               value={v}
+              // na telefonu ikona nad popiskem, ať se vejde všech pět záložek
+              className="flex-col gap-1 px-0.5 text-[0.75rem] sm:flex-row sm:gap-2 sm:px-4 sm:text-[0.82rem]"
               style={{
-                display:"flex", flexDirection:"row", alignItems:"center", justifyContent:"center",
-                gap:8, padding:"10px 16px", minHeight:48,
-                fontSize:"0.82rem", fontWeight:700, borderRadius:0,
+                display:"flex", alignItems:"center", justifyContent:"center",
+                paddingTop:10, paddingBottom:10, minHeight:48,
+                fontWeight:700, borderRadius:0,
                 color:"var(--c-text-muted)",
                 letterSpacing:"0.02em",
               }}
@@ -106,7 +109,6 @@ export function StudentDashboard() {
             <WikiPanel characterId={student.id} kaichiLevel={student.kaichiLevel ?? 0} />
           </TabsContent>
 
-          {/* AKCE — kept in code, tab trigger removed from UI */}
           <TabsContent value="actions"><StudentActionsTab student={student} team={team} /></TabsContent>
 
         </div>

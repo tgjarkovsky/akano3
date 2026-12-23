@@ -3,7 +3,7 @@
 import React from "react"
 import { SpisText } from "@/components/spis/spis-text"
 import {
-  RUN_CHOICES, SUBSTITUTE_CHOICES, NEWSLETTER_CHOICES, GENDER_CHOICES, KIND_LABELS, EDIT_UNTIL,
+  RUN_CHOICES, SUBSTITUTE_CHOICES, NEWSLETTER_CHOICES, GENDER_CHOICES, KIND_LABELS, SIGNUP_UNTIL,
   findConflicts, fitsGender, openCount, prefOf, type Pref, type PrefKind,
 } from "@/lib/prihlaska"
 import { activeSteps, entriesOf, genderMark, genderWord, showsCharacters, visibleEntries, type Draft, type StepId } from "./draft"
@@ -21,7 +21,7 @@ export function Head({ title, lead, required }: { title: string; lead?: React.Re
   </>
 }
 
-const until = new Date(EDIT_UNTIL).toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric", year: "numeric" })
+const until = new Date(SIGNUP_UNTIL).toLocaleDateString("cs-CZ", { timeZone: "Europe/Prague", day: "numeric", month: "numeric", year: "numeric" })
 
 export function Intro() {
   return <>
@@ -34,7 +34,7 @@ export function Intro() {
     <details className="pr-note"><summary>Kdo uvidí odpovědi</summary>
       Odpovědi čtou za tým Kla a Guth, za admin Pikachu. Osobní údaje zpracovává Rolling, spolek pro rozvoj zážitkových vzdělávacích her (IČ 02296802), podrobnosti jsou v dokumentu Informace o zpracování osobních údajů na webu spolku. Když nám chceš něco říct mimo přihlášku, napiš na akano3@rolling.cz nebo Guthovi či Kle přes FB stránku Akano3.
     </details>
-    <p className="pr-hint">Účast je možná jen pro plnoleté. Vyplnění zabere zhruba 20 minut, rozpracovaná přihláška se ukládá v tomhle prohlížeči. Po odeslání ji můžeš upravovat do {until}.</p>
+    <p className="pr-hint">Účast je možná jen pro plnoleté. Vyplnění zabere zhruba 20 minut, rozpracovaná přihláška se ukládá v tomhle prohlížeči. Nové přihlášky přijímáme do {until}, odeslanou můžeš přes svůj odkaz upravovat i potom.</p>
     <p className="pr-hint">Všechny přihlášky odeslané do {until} mají stejnou váhu, nezáleží na tom, kdo přijde dřív. Postavy rozdělíme do konce února, platí se do 30. 4.</p>
   </>
 }

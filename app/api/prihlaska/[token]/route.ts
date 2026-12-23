@@ -1,4 +1,5 @@
-import { parsePrihlaska, canEdit } from "@/lib/prihlaska"
+import { parsePrihlaska } from "@/lib/prihlaska"
+import { getPlayerRun } from "@/lib/cast-store"
 import { backupPrihlaska } from "@/lib/prihlaska-backup"
 import { updatePrihlaska, isPrihlaskaToken, PRIHLASKA_IDS } from "@/lib/prihlaska-store"
 
@@ -6,12 +7,13 @@ export const dynamic = "force-dynamic"
 
 const MAX_BODY = 64_000
 
-// PUT /api/prihlaska/[token] — úprava odeslané přihlášky přes tajný odkaz, do konce přihlašování
+// PUT /api/prihlaska/[token] — úprava odeslané přihlášky přes tajný odkaz, i po konci přihlašování.
+// Přijatý hráč po zveřejnění obsazení už ne: odkaz ho vede na Kartu hráče.
 export async function PUT(req: Request, { params }: { params: Promise<{ token: string }> }) {
   try {
     const { token } = await params
     if (!isPrihlaskaToken(token)) return new Response("Odkaz neplatí.", { status: 404 })
-    if (!canEdit()) return new Response("Přihlašování skončilo, přihlášku už nejde upravit. Napiš organizátorům.", { status: 403 })
+    if (await getPlayerRun(token)) return new Response("Obsazení je zveřejněné, přihlášku už nejde upravit. Napiš organizátorům.", { status: 403 })
     const raw = await req.text()
     if (raw.length > MAX_BODY) return new Response("Přihláška je příliš velká.", { status: 413 })
     const parsed = parsePrihlaska(JSON.parse(raw || "null"), PRIHLASKA_IDS)

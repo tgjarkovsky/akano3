@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic"
 export async function GET() {
   try {
     await ensureSetupColumns()
-    const runs = await sql`SELECT id, name, is_active, created_at, to_char(starts_on, 'YYYY-MM-DD') AS starts_on, to_char(ends_on, 'YYYY-MM-DD') AS ends_on FROM runs ORDER BY id ASC`
+    const runs = await sql`SELECT id, name, is_active, created_at, to_char(starts_on, 'YYYY-MM-DD') AS starts_on, to_char(ends_on, 'YYYY-MM-DD') AS ends_on FROM runs WHERE NOT is_test ORDER BY id ASC`
     return Response.json(runs)
   } catch (err) {
     console.error("[api/runs GET]", err)
@@ -113,13 +113,14 @@ export async function PATCH(req: Request) {
     }
     if (body.action !== "setActive" && body.action !== "setDates") return new Response("Bad request", { status: 400 })
 
-    const [existing] = await sql`SELECT id FROM runs WHERE id = ${body.runId}`
+    // Zkušební běh se nikdy nespouští ani nemá termín.
+    await ensureSetupColumns()
+    const [existing] = await sql`SELECT id FROM runs WHERE id = ${body.runId} AND NOT is_test`
     if (!existing) return new Response("Run not found", { status: 404 })
 
     if (body.action === "setDates") {
       const dates = checkDates(body.startsOn, body.endsOn)
       if (typeof dates === "string") return new Response(dates, { status: 400 })
-      await ensureSetupColumns()
       await sql`UPDATE runs SET starts_on = ${dates.startsOn}, ends_on = ${dates.endsOn} WHERE id = ${body.runId}`
       return new Response(null, { status: 204 })
     }

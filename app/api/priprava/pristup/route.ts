@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/admin-password"
 import { CHARACTERS } from "@/lib/data"
 import { sql } from "@/lib/db"
+import { ensureSetupColumns } from "@/lib/setup-schema"
 import { endAllSessions, ensureCodes, listCodes, listTerminals, revokeTerminal, setCode } from "@/lib/game-auth"
 import { parseCustomCode } from "@/lib/game-access"
 
@@ -9,7 +10,8 @@ export const dynamic = "force-dynamic"
 /** Id existujícího běhu, nebo null. */
 async function existingRun(runId: unknown): Promise<number | null> {
   if (typeof runId !== "number" || !Number.isInteger(runId)) return null
-  const [r] = await sql`SELECT id FROM runs WHERE id = ${runId}`
+  await ensureSetupColumns()
+  const [r] = await sql`SELECT id FROM runs WHERE id = ${runId} AND NOT is_test`
   return r ? runId : null
 }
 

@@ -12,7 +12,7 @@ export function ensureSetupColumns(): Promise<void> {
       SELECT table_name, column_name FROM information_schema.columns
       WHERE (table_name = 'character_state' AND column_name = 'origin')
          OR (table_name = 'team_units' AND column_name = 'triplet')
-         OR (table_name = 'runs' AND column_name IN ('starts_on', 'ends_on'))
+         OR (table_name = 'runs' AND column_name IN ('starts_on', 'ends_on', 'is_test'))
     `
     const has = (t: string, c: string) => rows.some(r => r.table_name === t && r.column_name === c)
     if (!has("character_state", "origin")) await sql`ALTER TABLE character_state ADD COLUMN IF NOT EXISTS origin TEXT`
@@ -20,6 +20,13 @@ export function ensureSetupColumns(): Promise<void> {
     // Termín běhu (vždy vícedenní). Starší běhy ho mohou mít prázdný, než ho někdo doplní.
     if (!has("runs", "starts_on"))         await sql`ALTER TABLE runs ADD COLUMN IF NOT EXISTS starts_on DATE`
     if (!has("runs", "ends_on"))           await sql`ALTER TABLE runs ADD COLUMN IF NOT EXISTS ends_on DATE`
+    // Zkušební běh (lib/zkusebna-store.ts): nejvýš jeden, nikdy aktivní, v seznamech běhů není.
+    if (!has("runs", "is_test")) {
+      await sql.transaction([
+        sql`ALTER TABLE runs ADD COLUMN IF NOT EXISTS is_test BOOLEAN NOT NULL DEFAULT FALSE`,
+        sql`CREATE UNIQUE INDEX IF NOT EXISTS runs_one_test ON runs (is_test) WHERE is_test`,
+      ])
+    }
     await ensureRunKeys()
     // Pravidla obsazení (lib/assignment-rules.ts) platí ve všech bězích, proto bez run_id.
     await sql`

@@ -1724,3 +1724,15 @@ textarea.pr-input { min-height: 110px; resize: vertical; line-height: 1.5; }
   .lot-row { grid-template-columns: 28px minmax(0, 1fr); }
   .lot-row-out { grid-column: 2; text-align: left; }
 }
+
+/* Zkušebna: panely ze stran začínají až pod proužkem (components/panels/zkusebna/zkusebna-bar.tsx). */
+[data-slot="sheet-content"]:is([data-side="left"], [data-side="right"]) {
+  top: var(--zkusebna-h, 0px);
+  height: calc(100% - var(--zkusebna-h, 0px));
+}
+@media (max-width: 599px) {
+  .zk-label { display: none; }
+  .zk-bar > select { flex: 1 1 110px; min-width: 0; }
+  /* Alarm na telefonu hlásí pruh nad hlavičkou, štítek by vytlačil „Odejít“. */
+  .topbar-alarm { display: none; }
+}

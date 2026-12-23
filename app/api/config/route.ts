@@ -1,6 +1,4 @@
 import { sql } from "@/lib/db"
-import { findActiveRunId } from "@/lib/runs"
-import { noActiveRun } from "@/lib/run-status"
 import { requestedRunId, unknownRun } from "@/lib/run-param"
 import { CHARACTERS, CIRCLES, TEAMS, UNITS } from "@/lib/data"
 import { validateConfigBody } from "@/lib/request-validation"
@@ -20,19 +18,21 @@ import { getTeamName, getCharName } from "@/lib/utils"
 
 // Obsazení běhu (jednotky, kruhy, specializace, původ) jen z Přípravy s heslem.
 // Tým je vždy v jedné jednotce (placeTeam), postava vždy v jednom kruhu (setCharacterCircle).
-// Doplnění poolu darů volá Velín během hry (vždy aktivní běh); akce obsazení berou
+// Doplnění poolu darů volá Velín během hry (běh, ve kterém je přihlášený); akce obsazení berou
 // runId z těla (Příprava upravuje kterýkoli běh), bez něj aktivní běh.
 
 export async function POST(req: Request) {
   try {
     const raw: unknown = await req.json().catch(() => null)
+    let sessionRunId: number | null = null
     if (configActionNeedsAdmin((raw as { action?: unknown } | null)?.action)) {
       const denied = await requireAdmin(req)
       if (denied) return denied
     } else {
       // Doplnění poolu darů jen z Velína (GM).
-      const { denied } = await requireGame("refillPool")
+      const { session, denied } = await requireGame("refillPool")
       if (denied) return denied
+      sessionRunId = session.runId
     }
     const error = validateConfigBody(raw, {
       teamIds: TEAMS.map(t => t.id),
@@ -48,8 +48,8 @@ export async function POST(req: Request) {
       | { action: "setCharacterCircle"; characterId: string; circleId: string }
       | { action: "refillPeerPool"; amount: number; mode: string }
 
-    const runId = body.action === "refillPeerPool" ? await findActiveRunId() : await requestedRunId((raw as { runId?: unknown }).runId)
-    if (runId === null) return body.action === "refillPeerPool" ? noActiveRun() : unknownRun()
+    const runId = body.action === "refillPeerPool" ? sessionRunId : await requestedRunId((raw as { runId?: unknown }).runId)
+    if (runId === null) return unknownRun()
     await ensureSetupColumns()
 
     // Pravidla obsazení (Příprava → Pravidla): hodnotu mimo povolené odmítni s vysvětlením.

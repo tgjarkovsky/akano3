@@ -8,14 +8,16 @@ export const ACTION_LABELS: Record<ActionType, string> = {
   informant:       "Bonzování",
   monster:         "Monstrum",
   simulation:      "Simulace / soutěž",
-  qr_quest:        "QR quest",
   peer_gift:       "Dar spolužákovi",
   correction:      "Korekce",
 }
 
+/** Štítek starých záznamů, jejichž typ akce už neexistuje (třeba zrušený QR quest). */
+export const OTHER_ACTION = "Jiné"
+
 export const ACTION_DEFAULT_PTS: Record<ActionType, number> = {
   mission_success: 20, mission_fail: -5, lesson: 5, shidosei: 15,
-  informant: 10, monster: 20, simulation: 10, qr_quest: 15, peer_gift: 5, correction: 0,
+  informant: 10, monster: 20, simulation: 10, peer_gift: 5, correction: 0,
 }
 
 export const ALARM_COLORS: Record<AlarmState["type"], string> = {

@@ -24,7 +24,6 @@ export const MAIL_TEMPLATES: MailTemplate[] = [
     vars: [
       { key: "jmeno", label: "Přezdívka, jinak křestní jméno", sample: "Terka" },
       { key: "odkaz", label: "Tajný odkaz na úpravu přihlášky", sample: "https://akano3.cz/prihlaska/ukazkovy-odkaz-123456" },
-      { key: "do", label: "Do kdy jde přihláška upravit", sample: "31. 1. 2027" },
       { key: "kontakt", label: "Kontaktní e-mail", sample: MAIL_CONTACT },
     ],
     subject: "Akano3: přihláška přijata",
@@ -32,7 +31,7 @@ export const MAIL_TEMPLATES: MailTemplate[] = [
 
 tvoji přihlášku na Akano3 jsme dostali.
 
-Upravit ji můžeš tady, do {{do}}:
+Upravit ji můžeš tady:
 
 {{odkaz}}
 

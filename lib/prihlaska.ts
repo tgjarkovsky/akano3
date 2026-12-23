@@ -334,9 +334,15 @@ export const KIND_LABELS: Record<PrefKind, string> = {
 
 // ── Katalog pro formulář ───────────────────────────────────────────────
 
-/** Do kdy jde odeslanou přihlášku upravit přes odkaz (konec přihlašování). */
-export const EDIT_UNTIL = "2026-12-31T23:59:59+01:00"
-export const canEdit = (now: Date = new Date()) => now.getTime() <= Date.parse(EDIT_UNTIL)
+/** Do kdy jde poslat nová přihláška. Odeslané jdou přes odkaz upravovat i potom. */
+export const SIGNUP_UNTIL = "2027-01-14T23:59:59+01:00"
+export const signupOpen = (now: Date = new Date()) => now.getTime() < Date.parse(SIGNUP_UNTIL) + 1000
+
+/** Co uvidí ten, kdo přijde s novou přihláškou po termínu. */
+export const SIGNUP_CLOSED = {
+  title: "Přihlašování skončilo",
+  text: "Nové přihlášky už nepřijímáme. Odeslanou přihlášku můžeš dál upravovat přes odkaz, který ti přišel e-mailem. Když ho nemůžeš najít, napiš na akano3@rolling.cz.",
+}
 
 export type CatalogEntry = {
   id: string

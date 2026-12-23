@@ -1,5 +1,6 @@
 import { randomInt } from "node:crypto"
 import { sql } from "@/lib/db"
+import { ensureSetupColumns } from "@/lib/setup-schema"
 import { ensureCastTables } from "@/lib/cast-store"
 import { runLottery, acceptsTerms, NAKAMURA_ID, TERMS, type LotteryResult, type LotteryEntry, type Term } from "@/lib/lottery"
 import { playerName, type CastCharacter } from "@/lib/cast"
@@ -101,7 +102,8 @@ export async function drawLottery(runs: LotteryRuns, characters: { adults: Lotte
   if (terms.length === 0) return "Vyber aspoň jeden běh"
   if (runs.first != null && runs.first === runs.second) return "Každý termín musí mít jiný běh"
   const ids = terms.map(t => runs[t]!)
-  const [{ n }] = await sql`SELECT count(*)::int AS n FROM runs WHERE id = ANY(${ids})`
+  await ensureSetupColumns()
+  const [{ n }] = await sql`SELECT count(*)::int AS n FROM runs WHERE id = ANY(${ids}) AND NOT is_test`
   if (n !== ids.length) return "Běh neexistuje"
   const pool = await loadPool(terms)
   const seed = randomInt(1, 2 ** 31)

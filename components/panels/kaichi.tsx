@@ -22,7 +22,7 @@ export function KaichiPanel({ canEdit = false }: { canEdit?: boolean }) {
 
   const students = useMemo(() =>
     characters
-      .filter(c => c.role === "student")
+      .filter(c => c.role === "student" || c.role === "ruze")
       .filter(c => !filterTeam || c.teamId === filterTeam)
       .sort((a,b) => b.kaichiLevel - a.kaichiLevel)
   , [characters, filterTeam])
@@ -47,7 +47,7 @@ export function KaichiPanel({ canEdit = false }: { canEdit?: boolean }) {
       <div style={{ display:"flex", gap:8, marginBottom:16, alignItems:"center" }}>
         <Select value={filterTeam} onValueChange={(v) => setFilterTeam(v ?? "")}>
           <SelectTrigger style={{ backgroundColor:"var(--c-input)", border:"1px solid var(--c-input-border)", maxWidth:180, height:32 }}>
-            <SelectValue placeholder="Filtr — Tým" />
+            <SelectValue>{(v: string) => v ? getTeamName(v) : "Filtr — Tým"}</SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="">Všechny týmy</SelectItem>

@@ -1,8 +1,10 @@
 import { createHash, randomBytes, randomInt } from "node:crypto"
-import { cookies } from "next/headers"
+import { cookies, headers } from "next/headers"
 import { sql } from "@/lib/db"
 import { CHARACTERS } from "@/lib/data"
 import type { Role } from "@/lib/types"
+import { ensureSetupColumns } from "@/lib/setup-schema"
+import { ZKUSEBNA_HEADER } from "@/lib/zkusebna"
 import {
   canDo, generateCodes, isLocked, isTerminalKind, sessionIdleExpired,
   type GameAction, type TerminalKind,
@@ -16,10 +18,13 @@ import {
 // - game_sessions: přihlášení postavy na terminálu (cookie akano_hra). Platí jen
 //   pro aktivní běh, na terminálu, který nebyl zrušený, a pro studenty jen do nečinnosti.
 // - game_codes: kód každé postavy pro každý běh. V prohlížeči nikde nejsou.
+// - Zkušebna (lib/zkusebna.ts) má vlastní cookie akano_zkusebna. Její relace platí jen
+//   pro zkušební běh a za kteroukoli postavu; s ostrou hrou se nepotká.
 // - auth_failures: špatné pokusy (kódy, heslo Přípravy) kvůli omezení hádání.
 
 export const TERMINAL_COOKIE = "akano_terminal"
 export const SESSION_COOKIE = "akano_hra"
+export const ZKUSEBNA_COOKIE = "akano_zkusebna"
 
 const TOKEN = /^[A-Za-z0-9_-]{43}$/
 const newToken = () => randomBytes(32).toString("base64url")
@@ -218,6 +223,38 @@ export async function endSession(): Promise<void> {
   store.delete(SESSION_COOKIE)
 }
 
+// ── Zkušebna ───────────────────────────────────────────────────────────
+
+/** Pustí tenhle prohlížeč do Zkušebny (volat jen po ověření hesla Přípravy). */
+export async function grantZkusebna(testRunId: number): Promise<void> {
+  if (await zkusebnaRunId() === testRunId) return
+  const token = newToken()
+  await sql`INSERT INTO game_sessions (token_hash, terminal_id, character_id, run_id) VALUES (${digest(token)}, NULL, 'GM1', ${testRunId})`
+  ;(await cookies()).set(ZKUSEBNA_COOKIE, token, cookieBase())
+}
+
+/** Zkušební běh, do kterého má tenhle prohlížeč přístup, nebo null. */
+async function zkusebnaRunId(): Promise<number | null> {
+  const token = (await cookies()).get(ZKUSEBNA_COOKIE)?.value
+  if (!token || !TOKEN.test(token)) return null
+  await Promise.all([ensureGameAuthTables(), ensureSetupColumns()])
+  const [r] = await sql`
+    SELECT s.run_id FROM game_sessions s JOIN runs r ON r.id = s.run_id AND r.is_test
+    WHERE s.token_hash = ${digest(token)}
+  `
+  return (r?.run_id as number | undefined) ?? null
+}
+
+export const hasZkusebna = async () => (await zkusebnaRunId()) !== null
+
+/** Relace Zkušebny za danou postavu. Nečinnost ji neukončí. */
+export async function getZkusebnaSession(characterId: string): Promise<GameSession | null> {
+  const role = roleOf(characterId)
+  if (!role) return null
+  const runId = await zkusebnaRunId()
+  return runId === null ? null : { characterId, role, runId, terminalId: null }
+}
+
 /** Odhlásí všechny ze hry (všechna zařízení). */
 export async function endAllSessions(): Promise<number> {
   await ensureGameAuthTables()
@@ -230,7 +267,9 @@ export async function requireGame(action: GameAction): Promise<
   { session: GameSession; denied: null } | { session: null; denied: Response }
 > {
   try {
-    const session = await getGameSession()
+    // Hlavička Zkušebny vede vždy jen do zkušebního běhu, bez ní vždy jen do ostrého.
+    const testAs = (await headers()).get(ZKUSEBNA_HEADER)
+    const session = testAs !== null ? await getZkusebnaSession(testAs) : await getGameSession()
     if (!session) return { session: null, denied: new Response("Nejsi přihlášený do hry.", { status: 401 }) }
     if (!canDo(session.role, action)) return { session: null, denied: new Response("Na tohle tvoje postava nemá oprávnění.", { status: 403 }) }
     return { session, denied: null }

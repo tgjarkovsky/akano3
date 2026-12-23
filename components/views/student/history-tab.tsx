@@ -3,7 +3,7 @@
 import { useMemo } from "react"
 import { useGame } from "@/lib/game-context"
 import { formatDateTime } from "@/lib/utils"
-import { ACTION_LABELS } from "@/lib/constants"
+import { ACTION_LABELS, OTHER_ACTION } from "@/lib/constants"
 import { characterHistory } from "@/lib/character-history"
 
 export function HistoryTab({ studentId }: { studentId: string }) {
@@ -23,7 +23,7 @@ export function HistoryTab({ studentId }: { studentId: string }) {
             </span>
             <div style={{ flex:1, minWidth:0 }}>
               <p style={{ margin:0, fontSize:"0.85rem", fontWeight:600, color:"var(--c-text)" }}>
-                {ACTION_LABELS[e.actionType]}
+                {ACTION_LABELS[e.actionType] ?? OTHER_ACTION}
                 {reversed && <span style={{ color:"var(--destructive)", fontWeight:700 }}> · stornováno</span>}
                 {isReversal && <span style={{ color:"var(--c-text-muted)", fontWeight:700 }}> · protizáznam</span>}
               </p>

@@ -16,6 +16,7 @@ import { TopBar } from "@/components/shared/top-bar"
 import { ThemeProvider } from "@/lib/theme-context"
 import { ErrorBoundary } from "@/components/shared/error-boundary"
 import { CLIENT_IDLE_LOGOUT_MS, logsOutWhenIdle } from "@/lib/game-access"
+import { inZkusebna } from "@/lib/zkusebna"
 
 function CharacterRouter() {
   const { currentUser, noActiveRun, logout } = useGame()
@@ -26,7 +27,8 @@ function CharacterRouter() {
 
   // Sdílené terminály: student nebo Růže, na které nikdo nesáhne, se sami odhlásí,
   // aby další hráč u terminálu nehrál za předchozího.
-  const idleRole = currentUser ? logsOutWhenIdle(currentUser.role) : false
+  // Ve Zkušebně ne, tam se rozhraní prohlíží v klidu.
+  const idleRole = currentUser && !inZkusebna() ? logsOutWhenIdle(currentUser.role) : false
   useEffect(() => {
     if (!idleRole) return
     let timer = setTimeout(logout, CLIENT_IDLE_LOGOUT_MS)
@@ -42,7 +44,7 @@ function CharacterRouter() {
   useEffect(() => {
     if (currentUser === null) {
       sessionStorage.removeItem("ruze-hidden")
-      router.replace("/")
+      router.replace(inZkusebna() ? "/priprava" : "/")
     }
   }, [currentUser, router])
 

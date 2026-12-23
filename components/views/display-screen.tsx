@@ -35,7 +35,8 @@ function ClockDisplay() {
     const iv = setInterval(() => setTime(new Date().toLocaleTimeString("cs-CZ")), 1000)
     return () => clearInterval(iv)
   }, [])
-  return <span style={{ color:"rgba(255,255,255,0.55)", fontSize:"0.8rem", fontFamily:"var(--font-mono)" }}>{time}</span>
+  // Server má jiný čas (i pásmo) než obrazovka, první tiknutí to srovná.
+  return <span suppressHydrationWarning style={{ color:"rgba(255,255,255,0.55)", fontSize:"0.8rem", fontFamily:"var(--font-mono)" }}>{time}</span>
 }
 
 const VIEWS = ["studentScores", "teamChart"] as const
@@ -83,7 +84,7 @@ export function DisplayScreen() {
   if (alarmState.active) {
     return (
       <div className="alarm-overlay" style={{
-        position:"fixed", inset:0, zIndex:9999,
+        position:"fixed", inset:"var(--zkusebna-h, 0px) 0 0", zIndex:9999,
         display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center",
         backgroundColor: alarmState.color,
       }}>
@@ -105,7 +106,7 @@ export function DisplayScreen() {
 
   return (
     <div style={{
-      position:"fixed", inset:0,
+      position:"fixed", inset:"var(--zkusebna-h, 0px) 0 0",
       backgroundColor:"#3A0808",   // DS flat oxblood ground — no gradient mush
       display:"flex", flexDirection:"column", overflow:"hidden",
     }}>

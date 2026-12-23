@@ -73,7 +73,7 @@ function RuzeHackSheet() {
             <p style={{ ...mono, fontSize:"0.72rem", marginBottom:6 }}>TARGET:</p>
             <Select value={targetId} onValueChange={v => setTargetId(v as string)}>
               <SelectTrigger style={{ width:"100%", backgroundColor:"transparent", border:"1.5px solid var(--pink-hot)", color:"#F4ECDF", ...mono }}>
-                <SelectValue placeholder="— vyber studenta —" />
+                <SelectValue>{(id: string) => { const c = TARGETS.find(t => t.id === id); return c ? `${c.name} — ${getTeamName(c.teamId ?? "")}` : "— vyber studenta —" }}</SelectValue>
               </SelectTrigger>
               <SelectContent style={{ backgroundColor:"var(--hack-bg)", border:"1.5px solid var(--pink-hot)", color:"var(--hack-text)" }}>
                 {TARGETS.map(c => (

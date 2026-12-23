@@ -204,7 +204,7 @@ export function PrihlaskyPanel() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 1100 }}>
       <p style={{ margin: 0, color: "var(--c-text-muted)", fontSize: "0.92rem", lineHeight: 1.55, maxWidth: 760 }}>
-        Přihlášky z veřejného formuláře. Hráč po odeslání dostane tajný odkaz a může přihlášku upravovat do konce přihlašování.
+        Přihlášky z veřejného formuláře. Hráč po odeslání dostane tajný odkaz a může přihlášku upravovat, i když už přihlašování skončilo. Přijatému hráči se úpravy zavřou se zveřejněním obsazení.
         Medailonky ve formuláři se berou z Textů (pole Medailonek a Citlivá témata).
       </p>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>

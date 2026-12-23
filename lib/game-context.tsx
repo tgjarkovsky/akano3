@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useCallback, useEffect, createContext, useContext, useRef, useMemo } from "react"
-import type { Team, Character, PointEntry, AlarmState, QRCode, Toast, RunSummary } from "./types"
+import type { Team, Character, PointEntry, AlarmState, Toast, RunSummary } from "./types"
 import { TEAMS, CHARACTERS, UNITS, CIRCLES } from "./data"
 import { ALARM_COLORS } from "./constants"
 import { getTeamName, romanNumeral, charTeam } from "./utils"
@@ -10,12 +10,15 @@ import type { PoolRefillMode } from "./peer-pool"
 import { adminHeaders } from "./admin-client"
 import { buildCharacters, buildTeams, type CharStateRow, type CircleMemberRow, type TeamUnitRow } from "./run-state"
 import { NO_ACTIVE_RUN } from "./run-status"
+import { inZkusebna, zkusebnaHeaders } from "./zkusebna"
 
 
 // V Přípravě s sebou nese heslo, aby prošly akce obsazení a běhů.
-// Ve Velínu a u hráčů je adminHeaders() prázdné.
+// Ve Velínu a u hráčů je adminHeaders() prázdné. Ve Zkušebně jde místo hesla postava z adresy.
+const gameHeaders = () => zkusebnaHeaders() ?? adminHeaders()
+
 function sendJson(url: string, body: unknown, method = "POST"): Promise<Response> {
-  return fetch(url, { method, headers: { "Content-Type": "application/json", ...adminHeaders() }, body: JSON.stringify(body) })
+  return fetch(url, { method, headers: { "Content-Type": "application/json", ...gameHeaders() }, body: JSON.stringify(body) })
 }
 
 export interface GameCtx {
@@ -26,7 +29,6 @@ export interface GameCtx {
   broadcastActive:    boolean
   lessonWindowActive: boolean
   lessonWindowEnd:    Date | null
-  qrCodes:            QRCode[]
   toasts:             Toast[]
   currentUser:        Character | null
   setCurrentUser: (char: Character | null) => void
@@ -37,7 +39,6 @@ export interface GameCtx {
   triggerAlarm:  (type: AlarmState["type"], message: string) => void
   dismissAlarm:  () => void
   setBroadcast:  (active: boolean) => void
-  generateQR:    (cfg: Omit<QRCode, "id" | "token" | "timesScanned" | "status" | "createdAt">) => void
   toggleLesson:  (active: boolean, durationMin?: number) => void
   giftPoints:    (fromId: string, toId: string, amount: number) => void
   claimLesson:   (studentId: string) => void
@@ -87,22 +88,6 @@ function parsePointLog(rows: Record<string, unknown>[]): PointEntry[] {
   }))
 }
 
-function parseQRCodes(rows: Record<string, unknown>[]): QRCode[] {
-  return rows.map(r => ({
-    id: r.id as string,
-    token: r.token as string,
-    label: r.label as string,
-    targetType: r.target_type as QRCode["targetType"],
-    targetId: r.target_id as string,
-    points: r.points as number,
-    validity: r.validity as QRCode["validity"],
-    validUntil: r.valid_until ? new Date(r.valid_until as string) : undefined,
-    timesScanned: r.times_scanned as number,
-    status: r.status as QRCode["status"],
-    createdAt: new Date(r.created_at as string),
-  }))
-}
-
 export function GameProvider({ children, initialUserId }: { children: React.ReactNode; initialUserId?: string }) {
   const [teams,           setTeams]           = useState<Team[]>(TEAMS)
   const [characters,      setCharacters]      = useState<Character[]>(CHARACTERS)
@@ -111,7 +96,6 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
   const [broadcastActive, setBroadcastActive] = useState(false)
   const [lessonWindowActive, setLessonWindowActive] = useState(false)
   const [lessonWindowEnd, setLessonWindowEnd] = useState<Date | null>(null)
-  const [qrCodes,         setQrCodes]         = useState<QRCode[]>([])
   const [toasts,          setToasts]          = useState<Toast[]>([])
   // Kdo je přihlášený, ověřil server (app/character/[id]/page.tsx podle cookie).
   const [currentUser,     setCurrentUser]     = useState<Character | null>(() =>
@@ -132,7 +116,6 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
     const cm      = data.circleMembers as CircleMemberRow[]
     const tu      = data.teamUnits as TeamUnitRow[]
     const pl      = data.pointLog as Record<string, unknown>[]
-    const qr      = data.qrCodes as Record<string, unknown>[]
     const runsRaw = data.runs as { id: number; name: string; is_active: boolean; created_at: string; starts_on: string | null; ends_on: string | null }[]
 
     setActiveRunId((data.activeRunId as number | null) ?? null)
@@ -147,7 +130,6 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
     setCharacters(chars)
     setCurrentUser(prev => prev ? (chars.find(c => c.id === prev.id) ?? prev) : null)
     setPointLog(parsePointLog(pl))
-    setQrCodes(parseQRCodes(qr))
   }, [])
 
   const addToast = useCallback((message: string, type: Toast["type"] = "success") => {
@@ -177,7 +159,7 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
 
   const fetchGameState = useCallback(async () => {
     try {
-      const res = await fetch("/api/game-state", { headers: adminHeaders() })
+      const res = await fetch("/api/game-state", { headers: gameHeaders() })
       // Přihlášení vypršelo, terminál byl zrušený nebo skončil běh: zpět na úvod.
       if (res.status === 401) { setCurrentUser(null); return }
       if (!res.ok) {
@@ -201,7 +183,8 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
       return
     }
     fetchGameState()
-    pollingRef.current = setInterval(fetchGameState, 2000)
+    // Zapomenutá záložka Zkušebny nemá držet databázi vzhůru, na pozadí se neptá.
+    pollingRef.current = setInterval(() => { if (!(document.hidden && inZkusebna())) fetchGameState() }, 2000)
     return () => {
       if (pollingRef.current) { clearInterval(pollingRef.current); pollingRef.current = null }
     }
@@ -209,7 +192,8 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
 
   const logout = useCallback(() => {
     sessionStorage.removeItem("akano_user_id")
-    fetch("/api/hra/logout", { method: "POST" }).catch(() => { /* relace na serveru stejně vyprší */ })
+    // Ve Zkušebně jen odejít: tohle by odhlásilo ostrou hru ve stejném prohlížeči.
+    if (!inZkusebna()) fetch("/api/hra/logout", { method: "POST" }).catch(() => { /* relace na serveru stejně vyprší */ })
     setCurrentUser(null)
   }, [])
 
@@ -269,12 +253,6 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
   const setBroadcast = useCallback((active: boolean) => {
     setBroadcastActive(active)
   }, [])
-
-  const generateQR = useCallback(async (cfg: Omit<QRCode, "id" | "token" | "timesScanned" | "status" | "createdAt">) => {
-    if (!await callApi("/api/qr", cfg, "Chyba při generování QR")) return
-    addToast("QR kód vygenerován")
-    fetchGameState()
-  }, [callApi, addToast, fetchGameState])
 
   const toggleLesson = useCallback(async (active: boolean, durationMin = 30) => {
     if (!await callApi("/api/lesson", { action:"toggle", active, durationMin }, "Chyba")) return
@@ -346,16 +324,16 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
 
   const value = useMemo<GameCtx>(() => ({
     teams, characters, pointLog, alarmState, broadcastActive,
-    lessonWindowActive, lessonWindowEnd, qrCodes, toasts, currentUser, setCurrentUser, logout,
+    lessonWindowActive, lessonWindowEnd, toasts, currentUser, setCurrentUser, logout,
     assignPoints, updateKaichi,
-    triggerAlarm, dismissAlarm, setBroadcast, generateQR,
+    triggerAlarm, dismissAlarm, setBroadcast,
     toggleLesson, giftPoints, claimLesson, refillPeerPools, addToast,
     refreshGameState: fetchGameState,
     activeRunId, noActiveRun: stateLoaded && activeRunId === null, runs, setActiveRun, deactivateRun, createRun, setRunDates,
   }), [teams, characters, pointLog, alarmState, broadcastActive,
-    lessonWindowActive, lessonWindowEnd, qrCodes, toasts, currentUser,
+    lessonWindowActive, lessonWindowEnd, toasts, currentUser,
     logout, assignPoints, updateKaichi,
-    triggerAlarm, dismissAlarm, setBroadcast, generateQR,
+    triggerAlarm, dismissAlarm, setBroadcast,
     toggleLesson, giftPoints, claimLesson, refillPeerPools, addToast, fetchGameState,
     activeRunId, stateLoaded, runs, setActiveRun, deactivateRun, createRun, setRunDates])
 

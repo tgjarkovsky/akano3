@@ -2,7 +2,7 @@
 
 import React from "react"
 import type { Role, ActionType, Specialization } from "@/lib/types"
-import { ACTION_LABELS } from "@/lib/constants"
+import { ACTION_LABELS, OTHER_ACTION } from "@/lib/constants"
 import { romanNumeral } from "@/lib/utils"
 
 export function KaichiBadge({ level }: { level: number }) {
@@ -43,17 +43,17 @@ export function ActionBadge({ type }: { type: ActionType }) {
   const colors: Record<ActionType, string> = {
     mission_success:"#2F7D4F", mission_fail:"#A32B22", lesson:"#5252e0",
     shidosei:"#d4a017",        informant:"#e07832",    monster:"#a052e0",
-    simulation:"#52b0e0",      qr_quest:"#108080",     peer_gift:"#e052b4",
+    simulation:"#52b0e0",      peer_gift:"#e052b4",
     correction:"#888",
   }
-  const c = colors[type]
+  const c = colors[type] ?? "#888"
   return (
     <span className="ds-label" style={{
       backgroundColor: c + "22", color: c, border:`1px solid ${c}44`,
       padding:"2px 7px", borderRadius:"4px", fontSize:"0.68rem",
       whiteSpace:"nowrap",
     }}>
-      {ACTION_LABELS[type]}
+      {ACTION_LABELS[type] ?? OTHER_ACTION}
     </span>
   )
 }
