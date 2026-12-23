@@ -980,7 +980,7 @@ Jakmile se sešli tři čekatelé, posoudila se jejich kompatibilita a stal se z
 **Šidósei** existuje dodnes, i když má menší váhu. Lovcům slouží i k doplnění rozbité trojice: chybějícího člena nahradí učedník jednoho ze zbylých.
 
 :::k5
-K historii loveckého řádu patří příběh lovce jménem *Taka*. Kvůli svým citům a vztahům podlehl iluzi a zabil svého blízkého přítele a mentora.
+K historii loveckého řádu patří příběh nejmenovaného lovce. Kvůli svým citům a vztahům podlehl iluzi a zabil svého blízkého přítele a mentora.
 
 Po jeho činu bylo rozhodnuto, že vztahy a rodina dělají lovce zranitelnými. Od té doby je mají lovci zakázané. Mnoho lovců tehdy řád opustilo.
 :::`,
