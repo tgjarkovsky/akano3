@@ -142,7 +142,7 @@ export function RunBar({ runId, onRunChange }: { runId: number | null; onRunChan
             </button>
           </form>
           <p style={{ fontSize: "0.75rem", color: "var(--c-text-faint)", margin: "8px 0 0", lineHeight: 1.45 }}>
-            Termín od–do je povinný (běh je vždy vícedenní), píše se hráčům do spisu. Nový běh převezme celé obsazení aktivního běhu, mimo hraní posledního založeného (jednotky, specializace, původy, kruhy), ne hráče na postavách. Body, kaichi a alarm začínají od nuly.
+            Termín od–do je povinný (běh je vždy vícedenní), píše se hráčům do spisu. Nový běh převezme celé obsazení aktivního běhu, mimo hraní posledního založeného (jednotky, specializace, původy, kruhy), ne hráče na postavách. Body, čišiki a alarm začínají od nuly.
           </p>
         </div>
       )}

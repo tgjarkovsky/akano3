@@ -131,7 +131,7 @@ function RevisionBlock({ lines, requiredLevel }: { lines: string[]; requiredLeve
           {romanNumeral(requiredLevel)}
         </span>
         <span style={{ fontSize:"0.65rem", color:"#c0392b", letterSpacing:"0.1em" }}>
-          REVIZE · KAICHI {romanNumeral(requiredLevel)}
+          REVIZE · čišiki {romanNumeral(requiredLevel)}
         </span>
       </div>
       <MdBlock lines={lines} />
@@ -158,7 +158,7 @@ function RedactedBlock({ lines, requiredLevel, unlocked, struck }: {
           }}>
             {romanNumeral(requiredLevel)}
           </span>
-          <span style={{ fontSize:"0.65rem", color:"#d4a017", letterSpacing:"0.1em" }}>UTAJENO · KAICHI {romanNumeral(requiredLevel)}</span>
+          <span style={{ fontSize:"0.65rem", color:"#d4a017", letterSpacing:"0.1em" }}>UTAJENO · čišiki {romanNumeral(requiredLevel)}</span>
         </div>
         <MdBlock lines={lines} struck={struck} />
       </div>
@@ -179,7 +179,7 @@ function RedactedBlock({ lines, requiredLevel, unlocked, struck }: {
     }}>
       <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
         <span style={{ fontSize:"0.65rem", color:"var(--c-text-muted)", letterSpacing:"0.1em" }}>
-          ███ VYŽADUJE KAICHI {romanNumeral(requiredLevel)} ███
+          ███ VYŽADUJE čišiki {romanNumeral(requiredLevel)} ███
         </span>
       </div>
       <div style={{ display:"flex", flexDirection:"column", gap:8 }}>

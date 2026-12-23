@@ -109,7 +109,7 @@ export function WikiAdminPanel() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               <div>
-                <label style={labelStyle}>VYŽADUJE KAICHI</label>
+                <label style={labelStyle}>VYŽADUJE čišiki</label>
                 <select
                   value={form.kaichiRequired}
                   onChange={e => setForm(f => ({ ...f, kaichiRequired: Number(e.target.value) }))}
@@ -139,7 +139,7 @@ export function WikiAdminPanel() {
             }}>
               <span style={{ color: "#d4a017", fontWeight: 700 }}>Syntax utajení:</span>
               {"  "}:::k2{"\n"}
-              {"  "}Tento blok vidí jen Kaichi II+{"\n"}
+              {"  "}Tento blok vidí jen čišiki II+{"\n"}
               {"  "}:::
             </div>
             <textarea

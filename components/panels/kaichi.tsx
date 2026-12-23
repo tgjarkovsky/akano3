@@ -60,7 +60,7 @@ export function KaichiPanel({ canEdit = false }: { canEdit?: boolean }) {
         <Table>
           <TableHeader>
             <TableRow style={{ borderColor:"var(--c-border-mid)" }}>
-              {["Jméno","Tým","Úroveň Kaichi", ...(canEdit ? ["Změnit"] : [])].map(h => (
+              {["Jméno","Tým","Úroveň čišiki", ...(canEdit ? ["Změnit"] : [])].map(h => (
                 <TableHead key={h} style={{ color:"var(--c-text-muted)", fontSize:"0.75rem", letterSpacing:"0.05em" }}>{h}</TableHead>
               ))}
             </TableRow>
@@ -110,11 +110,11 @@ export function KaichiPanel({ canEdit = false }: { canEdit?: boolean }) {
         <AlertDialogContent style={{ backgroundColor:"var(--c-bg-card)", border:"1px solid var(--c-border-mid)" }}>
           <AlertDialogHeader>
             <AlertDialogTitle style={{ color:"var(--c-text)" }}>
-              {isPromotion ? "Povýšit Kaichi" : "Snížit Kaichi"}
+              {isPromotion ? "Povýšit čišiki" : "Snížit čišiki"}
             </AlertDialogTitle>
             <AlertDialogDescription style={{ color:"var(--c-accent)", fontSize:"0.9rem", lineHeight:1.6 }}>
               Změnit <strong>{pendingChar?.name}</strong>:{" "}
-              Kaichi <strong style={{ color:"#d4a017" }}>
+              čišiki <strong style={{ color:"#d4a017" }}>
                 {pendingChar?.kaichiLevel === 0 ? "0" : romanNumeral(pendingChar?.kaichiLevel ?? 0)}
               </strong>
               {" → "}
@@ -123,7 +123,7 @@ export function KaichiPanel({ canEdit = false }: { canEdit?: boolean }) {
               </strong>
               {!isPromotion && (
                 <><br /><span style={{ fontSize:"0.8rem", color:"var(--c-text-muted)" }}>
-                  Snížení kaichi odebere přístup k utajeným informacím.
+                  Snížení čišiki odebere přístup k utajeným informacím.
                 </span></>
               )}
             </AlertDialogDescription>

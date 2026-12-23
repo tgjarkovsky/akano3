@@ -21,7 +21,7 @@ const tabs: DashboardTab[] = [
   { value:"points",   label:"Zadávání bodů", Icon:IconPlus },
   { value:"log",      label:"Log",           Icon:IconList },
   { value:"charts",   label:"Grafy",         Icon:IconChartLine },
-  { value:"kaichi",   label:"Kaichi",        Icon:IconStar },
+  { value:"kaichi",   label:"čišiki",        Icon:IconStar },
   { value:"alarm",    label:"Alarm",         Icon:IconBell },
   { value:"settings", label:"Nastavení",     Icon:IconSettings },
 ]

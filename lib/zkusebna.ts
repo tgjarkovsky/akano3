@@ -25,7 +25,7 @@ export const inZkusebna = () => zkusebnaHeaders() !== null
 
 export const SITUATIONS = [
   { value: "zacatek",   label: "Začátek hry",     hint: "Všechno vynulované" },
-  { value: "rozehrana", label: "Rozehraná hra",   hint: "Body, log, dary a různé Kaichi" },
+  { value: "rozehrana", label: "Rozehraná hra",   hint: "Body, log, dary a různé čišiki" },
   { value: "hodina",    label: "Otevřít hodinu",  hint: "Okno pro body za hodinu na 30 minut" },
   { value: "alarm",     label: "Spustit alarm",   hint: "Zazní na všech otevřených rolích" },
   { value: "klid",      label: "Vypnout alarm a hodinu", hint: "Body a log zůstanou" },

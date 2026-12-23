@@ -228,8 +228,8 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
         const char = updated.find(c => c.id === characterId)
         const newLevel = char?.kaichiLevel ?? 0
         addToast(newLevel === 0
-          ? `${char?.name ?? "Postava"} resetována na Kaichi 0`
-          : `${char?.name ?? "Postava"} — Kaichi ${romanNumeral(newLevel)}`)
+          ? `${char?.name ?? "Postava"} resetována na čišiki 0`
+          : `${char?.name ?? "Postava"} — čišiki ${romanNumeral(newLevel)}`)
         return updated
       })
     }

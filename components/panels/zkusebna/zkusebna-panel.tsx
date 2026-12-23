@@ -64,8 +64,8 @@ export function ZkusebnaPanel() {
             </select>
           </RoleCard>
           <RoleCard Icon={IconFlower} title="Růže" id={RUZE_ID} text="Student s tajným přístupem k bodům." />
-          <RoleCard Icon={IconBroadcast} title="Velín" id="GM1" text="Řízení hry: body, alarmy, Kaichi, hodiny." />
-          <RoleCard Icon={IconBook} title="Knihovna" id="LIB1" text="Terminál s články podle stupně Kaichi." />
+          <RoleCard Icon={IconBroadcast} title="Velín" id="GM1" text="Řízení hry: body, alarmy, čišiki, hodiny." />
+          <RoleCard Icon={IconBook} title="Knihovna" id="LIB1" text="Terminál s články podle stupně čišiki." />
           <RoleCard Icon={IconDeviceTv} title="Projekce" id="DSP1" text="Velká obrazovka se žebříčkem a alarmem." />
         </div>
       </section>

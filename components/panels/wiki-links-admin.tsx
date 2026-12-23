@@ -100,7 +100,7 @@ export function WikiLinksAdmin({ articles }: { articles: WikiArticle[] }) {
                 placeholder="vede k" style={inputStyle} />
             </div>
             <div>
-              <label style={labelStyle}>VYŽADUJE KAICHI</label>
+              <label style={labelStyle}>VYŽADUJE čišiki</label>
               <select
                 value={form.kaichiRequired}
                 onChange={e => setForm(f => ({ ...f, kaichiRequired: Number(e.target.value) }))}

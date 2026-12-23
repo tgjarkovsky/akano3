@@ -1,3 +1,5 @@
+## [2026-12-23] - Kaichi se všude jmenuje čišiki (malé č, na začátku věty velké) a píše se znaky 知識: herní obrazovky, Velín, Příprava i články knihovny, které se v databázi přepíšou samy po nasazení. Vnitřní názvy v kódu a databázi zůstávají.
+
 ## [2026-12-23] - Herní obrazovky: Velín umí měnit Kaichi i Čiu, výběry ukazují popisky místo interních kódů (typ akce, filtry, cíl u Růže), hlavička se na telefonu při alarmu neuřízne, projekce nehlásí chybu kvůli hodinám.
 
 ## [2026-12-23] - Příprava → Zkušebna: rozhraní všech rolí nad odděleným zkušebním během (runs.is_test), víc rolí vedle sebe v jednom prohlížeči, přednastavené situace (začátek, rozehraná hra, hodina, alarm). Zkušební běh není nikdy aktivní, v seznamech běhů se neukazuje a ostré přihlášení do hry neovlivní.

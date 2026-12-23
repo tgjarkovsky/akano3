@@ -4,7 +4,7 @@ Stav k 2026-10-18. Horizont 1–3 měsíce. Nejbližší běh hry je zhruba za 8
 
 ## Vize
 
-Akano 3 je doprovodná webová aplikace k LARPu Akano. Během hry drží sdílený stav (body, kaichi, lekce, alarmy, QR, knihovnu) na telefonech hráčů, na notebooku organizátora a na projekční obrazovce. Nově má pokrýt i dobu před hrou: sběr preferencí hráčů, ze kterých organizátor sestaví casting.
+Akano 3 je doprovodná webová aplikace k LARPu Akano. Během hry drží sdílený stav (body, čišiki, lekce, alarmy, QR, knihovnu) na telefonech hráčů, na notebooku organizátora a na projekční obrazovce. Nově má pokrýt i dobu před hrou: sběr preferencí hráčů, ze kterých organizátor sestaví casting.
 
 ## Uživatelé
 
@@ -32,7 +32,7 @@ Student dashboard je hlavní obrazovka hry a hráči ho drží v ruce celou dobu
 
 Další kroky:
 1. Projít `student-dashboard.tsx` a záložky v `components/views/student/` na šířce 360–390 px: velikost písma, kontrast podle palety z `docs/superpowers/specs/2026-07-29-role-themes-design.md`, dotykové cíle aspoň 44 px.
-2. Čitelnější `student-header.tsx`: body týmu, kaichi level, zbývající pool na dary a otevřené okno lekce bez scrollování. Záložka „Moje body“ (`history-tab.tsx`) už existuje, jde jen o vzhled.
+2. Čitelnější `student-header.tsx`: body týmu, čišiki level, zbývající pool na dary a otevřené okno lekce bez scrollování. Záložka „Moje body“ (`history-tab.tsx`) už existuje, jde jen o vzhled.
 3. Dar bodů a nárok na lekci jako jasné akce s potvrzením a viditelnou zpětnou vazbou (toast, změna čísla).
 4. Stejný průchod pro učitele a Růži, ať drží svoje témata.
 
@@ -52,7 +52,7 @@ Mapa je podle `docs/superpowers/specs/2026-08-18-knihovna-mapa-design.md` deskto
 Další kroky:
 1. Čtení článku v Rejstříku na telefonu: typografie, šířka řádku, navigace mezi propojenými články.
 2. Rozhodnout, jestli mapa na mobilu dostane zjednodušenou verzi (např. jen okolí otevřeného článku), nebo zůstane skrytá.
-3. Vizuální odlišení obsahu odemčeného vyšším kaichi.
+3. Vizuální odlišení obsahu odemčeného vyšším čišiki.
 
 ### 5. Příprava na běh (menší priorita)
 

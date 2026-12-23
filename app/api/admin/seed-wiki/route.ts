@@ -8,27 +8,27 @@ const ARTICLES = [
   // ─── ŘÁD A SPOLEČNOST ──────────────────────────────────────────────────────
   {
     slug: "system-kaichi",
-    title: "Systém Kaichi",
+    title: "Systém čišiki",
     category: "Řád a společnost",
     kaichi_required: 0,
     sort_order: 1,
-    content: `# Systém Kaichi
+    content: `# Systém čišiki
 
-**Kaichi** (階知, *úroveň poznání*) je formálně uznaná struktura pravdy. Určuje, jak hluboko jednotlivec rozumí skutečnému fungování světa a společnosti. Stát její existenci nepopírá ani neskrývá: poznání je zdroj a se zdroji se hospodaří.
+**Čišiki** (知識, *úroveň poznání*) je formálně uznaná struktura pravdy. Určuje, jak hluboko jednotlivec rozumí skutečnému fungování světa a společnosti. Stát její existenci nepopírá ani neskrývá: poznání je zdroj a se zdroji se hospodaří.
 
 ---
 
 ## Stupně
 
-- **Kaichi I** — 第一階知 *Dai Ichi Kaichi* — nárok dosažením 10 let
-- **Kaichi II** — 第二階知 *Dai Ni Kaichi* — nárok dosažením 15 let
-- **Kaichi III** — 第三階知 *Dai San Kaichi* — nárok dosažením 18 let
-- **Kaichi IV** — 第四階知 *Dai Shi Kaichi* — mimořádná služba režimu
-- **Kaichi V** — 第五階知 *Dai Go Kaichi* — dokončení Akademie
-- **Kaichi VI** — 第六階知 *Dai Roku Kaichi* — vstup do důvěrných struktur: výzkum, velení, Lovci
-- **Kaichi VII** — 第七階知 *Dai Nana Kaichi* — přijetí mezi strategické plánovače
+- **Čišiki I** — 第一知識 *Dai Ichi čišiki* — nárok dosažením 10 let
+- **Čišiki II** — 第二知識 *Dai Ni čišiki* — nárok dosažením 15 let
+- **Čišiki III** — 第三知識 *Dai San čišiki* — nárok dosažením 18 let
+- **Čišiki IV** — 第四知識 *Dai Shi čišiki* — mimořádná služba režimu
+- **Čišiki V** — 第五知識 *Dai Go čišiki* — dokončení Akademie
+- **Čišiki VI** — 第六知識 *Dai Roku čišiki* — vstup do důvěrných struktur: výzkum, velení, Lovci
+- **Čišiki VII** — 第七知識 *Dai Nana čišiki* — přijetí mezi strategické plánovače
 
-První tři stupně jsou nárokové. Nikdo o ně nežádá a nikdo je neuděluje, přicházejí s věkem. Od čtvrtého stupně výše se Kaichi zasluhuje.
+První tři stupně jsou nárokové. Nikdo o ně nežádá a nikdo je neuděluje, přicházejí s věkem. Od čtvrtého stupně výše se čišiki zasluhuje.
 
 Přístup na stupeň zahrnuje všechny předchozí. Stupně lze přeskakovat.
 
@@ -36,14 +36,14 @@ Přístup na stupeň zahrnuje všechny předchozí. Stupně lze přeskakovat.
 
 ## Závazky
 
-Držitel Kaichi nesdílí obsah svého stupně s nikým, kdo ho nedosáhl. Slouží to k ochraně toho, kdo na danou pravdu není připraven.
+Držitel čišiki nesdílí obsah svého stupně s nikým, kdo ho nedosáhl. Slouží to k ochraně toho, kdo na danou pravdu není připraven.
 
 Znalost se ověřuje. Zkoušky loajality probíhají pravidelně a jejich součástí je detektor lži.
 
 > *Kdo unese pravdu, unese i její váhu.*
 
 :::k7
-Kaichi je nástroj stability, ne vzdělávání.
+Čišiki je nástroj stability, ne vzdělávání.
 
 Člověk, který ztratí řád a smysl, se mění v monstrum. Pravda podaná dřív, než na ni má člověk strukturu, řád ničí a ničí tím i jeho. Stupňování poznání je jediná známá prevence.
 
@@ -70,7 +70,7 @@ Sedmý stupeň je poslední, který tato databáze vede.
 
 - Stojí nad běžným zákonem. Řídí se vlastními pravidly a soudí je jen jiní lovci.
 - Mají doživotní rentu, menší i pro své blízké. Při smrti ve službě se zvyšuje.
-- Mají nárok na vyšší stupně Kaichi, ne výlučně, ale službou.
+- Mají nárok na vyšší stupně čišiki, ne výlučně, ale službou.
 
 Rudý plášť je symbol přísahy. Po smrti se vrací rodině jako relikvie.
 
@@ -434,7 +434,7 @@ Studium končí pro celou generaci naráz. Nikdo neodchází dřív a nikdo nez�
 1. **Poslední zkouška** pro ty, jejichž hodnocení nestačí. Poslední příležitost splnit.
 2. **Poslední nástup**, formální shromáždění celé školy.
 3. **Zakončení studia**, slavnostní ceremoniál.
-4. **Udělení Kaichi V** všem, kdo studium dokončili.
+4. **Udělení čišiki V** všem, kdo studium dokončili.
 5. **Jmenování lovci** těm, kdo splnili podmínky Ústředního loveckého řádu.
 
 ---
@@ -1277,7 +1277,7 @@ Původ je zapsaný v evidenci, nosí se viditelně a promítá se do toho, kam a
 
 Pocházejí ze Shin Junkinu a žijí v něm. Cokoli dělají pro stát, dělají pro sebe. Jejich rodiny tu byly před válkou a budou tu po ní.
 
-Místní častěji používají japonské názvy pro věci: většina prvků světa má vedle běžného označení i vznešenější japonské. Kaichi. Shidōsei. Ryōdan. Je to zvyk, ne předpis, a je poznat.
+Místní častěji používají japonské názvy pro věci: většina prvků světa má vedle běžného označení i vznešenější japonské. Čišiki. Shidōsei. Ryōdan. Je to zvyk, ne předpis, a je poznat.
 
 Častěji se také odkazují na dobu před válkou, na Zlatou generaci a na Japonsko.
 
@@ -1351,7 +1351,7 @@ Stát na něj přesto nespoléhá: najde si ho málokdo, drží nespolehlivě a 
     sort_order: 3,
     content: `# Detektor lži a zkoušky loajality
 
-Systém Kaichi stojí na tom, že se poznání nešíří mimo svůj stupeň. Dodržování se ověřuje pravidelně u všech, kdo drží Kaichi IV a výše.
+Systém čišiki stojí na tom, že se poznání nešíří mimo svůj stupeň. Dodržování se ověřuje pravidelně u všech, kdo drží čišiki IV a výše.
 
 ---
 

@@ -1,4 +1,5 @@
 import { sql } from "@/lib/db"
+import { renameKaichi } from "@/lib/cisiki"
 
 // Sloupce pro obsazení běhu, které přibyly po první migraci. Doplní se samy
 // při prvním dotazu (a taky v /api/admin/migrate), aby nová verze fungovala
@@ -12,6 +13,7 @@ export function ensureSetupColumns(): Promise<void> {
       SELECT table_name, column_name FROM information_schema.columns
       WHERE (table_name = 'character_state' AND column_name = 'origin')
          OR (table_name = 'team_units' AND column_name = 'triplet')
+         OR (table_name = 'wiki_articles' AND column_name = 'title')
          OR (table_name = 'runs' AND column_name IN ('starts_on', 'ends_on', 'is_test'))
     `
     const has = (t: string, c: string) => rows.some(r => r.table_name === t && r.column_name === c)
@@ -26,6 +28,13 @@ export function ensureSetupColumns(): Promise<void> {
         sql`ALTER TABLE runs ADD COLUMN IF NOT EXISTS is_test BOOLEAN NOT NULL DEFAULT FALSE`,
         sql`CREATE UNIQUE INDEX IF NOT EXISTS runs_one_test ON runs (is_test) WHERE is_test`,
       ])
+    }
+    // Články knihovny jsou v databázi, na nový název (lib/cisiki.ts) se přepíšou tady.
+    if (has("wiki_articles", "title")) {
+      const old = await sql`SELECT id, title, content FROM wiki_articles WHERE title ~ 'Kaichi|KAICHI' OR content ~ 'Kaichi|KAICHI|階知'`
+      for (const a of old) {
+        await sql`UPDATE wiki_articles SET title = ${renameKaichi(a.title)}, content = ${renameKaichi(a.content)} WHERE id = ${a.id} AND content = ${a.content}`
+      }
     }
     await ensureRunKeys()
     // Pravidla obsazení (lib/assignment-rules.ts) platí ve všech bězích, proto bez run_id.

@@ -55,7 +55,7 @@ export function PeoplePanel() {
         <Table>
           <TableHeader>
             <TableRow style={{ borderColor:"var(--c-border-mid)" }}>
-              {["Jméno","Role","Tým","Jednotka","Kruhy","Specializace","Kaichi"].map(h => (
+              {["Jméno","Role","Tým","Jednotka","Kruhy","Specializace","čišiki"].map(h => (
                 <TableHead key={h} style={{ color:"var(--c-text-muted)", fontSize:"0.75rem", letterSpacing:"0.05em", whiteSpace:"nowrap" }}>{h}</TableHead>
               ))}
             </TableRow>

@@ -14,7 +14,7 @@ export function KaichiBadge({ level }: { level: number }) {
       padding:"2px 10px", borderRadius:"4px", fontSize:"0.8rem",
       border:"1px solid rgba(224,176,128,0.45)", letterSpacing:"0.05em",
     }}>
-      Kaichi {romanNumeral(level)}
+      čišiki {romanNumeral(level)}
     </span>
   )
 }

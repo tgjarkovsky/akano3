@@ -1,6 +1,7 @@
 import { sql } from "@/lib/db"
 import { requireAdmin } from "@/lib/admin-password"
 import { requireGame } from "@/lib/game-auth"
+import { ensureSetupColumns } from "@/lib/setup-schema"
 import { canDo } from "@/lib/game-access"
 import { gateLinks, type RawLink } from "@/lib/wiki-links"
 import { validateWikiArticleInput } from "@/lib/wiki-validation"
@@ -29,6 +30,7 @@ export async function GET(req: Request) {
     if (admin) {
       const denied = await requireAdmin(req)
       if (denied) return denied
+      await ensureSetupColumns()
       const rows = await sql`
         SELECT * FROM wiki_articles ORDER BY category, sort_order, id
       `
@@ -37,6 +39,7 @@ export async function GET(req: Request) {
 
     const { session, denied } = await requireGame("wiki")
     if (denied) return denied
+    await ensureSetupColumns()
 
     let kaichiLevel: number
     if (kaichiParam !== null) {

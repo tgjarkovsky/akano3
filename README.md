@@ -10,7 +10,7 @@ A companion web app for the LARP *Akano* — runs on players' phones and the org
 
 - **Character login** with a code; each player sees their team, points and level.
 - **Points economy** — organizers assign points to characters, teams or whole groups; players can gift points to each other from a limited peer pool.
-- **Kaichi levels** and timed **lesson windows** players can claim during the game.
+- **Čišiki levels** and timed **lesson windows** players can claim during the game.
 - **Alarms and broadcasts** shown on every device; all clients sync the game state every 2 seconds.
 - **In-game library** — a wiki of lore articles with internal links, search and a force-directed link map (d3-force).
 - **Scoreboard, charts and transaction log** for the organizers.
@@ -32,4 +32,4 @@ npm run dev
 
 ---
 
-🇨🇿 **Česky:** Webová aplikace pro LARP Akano — přihlášení postav kódem, body a dary mezi hráči, kaichi levely, alarmy a hlášení na všech zařízeních, herní knihovna (wiki s mapou odkazů) a přehledy pro organizátory. Next.js + Neon Postgres.
+🇨🇿 **Česky:** Webová aplikace pro LARP Akano — přihlášení postav kódem, body a dary mezi hráči, úrovně čišiki, alarmy a hlášení na všech zařízeních, herní knihovna (wiki s mapou odkazů) a přehledy pro organizátory. Next.js + Neon Postgres.
