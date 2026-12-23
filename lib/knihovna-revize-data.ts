@@ -102,3 +102,36 @@ export const EDITS: [string, string, string][] = [
   ["system-kaichi", "- **Čišiki VI** — 第六知識 *Dai Roku čišiki* — ", "- **Čišiki VI** — "],
   ["system-kaichi", "- **Čišiki VII** — 第七知識 *Dai Nana čišiki* — ", "- **Čišiki VII** — "],
 ]
+
+/** Obsahové změny z 24. 12. 2026: detektor pravdy, Taka, doplnění trojice učedníkem. */
+export const NAMES_2: [string, string][] = [
+  ["Detektor lži", "Detektor pravdy"],
+  ["detektor lži", "detektor pravdy"],
+  ["detektoru lži", "detektoru pravdy"],
+]
+
+export const EDITS_2: [string, string, string][] = [
+  ["detektor-lzi", "u všech, kdo drží čišiki IV a výše.", "u všech, kdo drží čišiki IV a výše, a každý den na Akademii."],
+  ["detektor-lzi", "## Proč se nepoužívá častěji\n\nJedna dávka odpovídá jedné otázce a dávek je málo. Zkoušky", "## Omezení\n\nJedna dávka odpovídá jedné otázce. Zkoušky"],
+  ["detektor-lzi", "Studenti Akademie zkouškám běžně nepodléhají. Setkají se s nimi až jako lovci nebo při vstupu do struktur, kde se to vyžaduje. V odůvodněných", "Zkoušky se týkají i studentů Akademie. Testuje se pravidelně, každý den. V odůvodněných"],
+  ["miasma", "Detektor se proto nepoužívá plošně a nelze se jím denně ptát každého. Omezuje ho spotřeba.", "Počet otázek proto omezuje spotřeba miasmy a každá se vybírá předem."],
+  ["putujici-svetla", "Důležitá část historie loveckého řádu se týká lovce jménem *Taka* z první generace. Zamiloval se do své učednice, venkovské dívky, a ta se proměnila v monstrum. \n\nTaka odmítl následovat lovecký kovenant a zabít ji. Když tu povinnost splnili jiní, postavil se jim a v krutém souboji se v lidožravé monstrum proměnil i on. Než ho porazili, zmasakroval desítky lovců a vysoké desítky civilistů.\n\nZ toho dne pochází zákaz partnerského života a rodiny pro lovce i zákaz partnerství v **Šidósei**. Na památku obětí masakru nosí lovci sytě rudé pláště.", "K historii loveckého řádu patří příběh lovce jménem *Taka*. Kvůli svým citům a vztahům podlehl iluzi a zabil svého blízkého přítele a mentora.\n\nPo jeho činu bylo rozhodnuto, že vztahy a rodina dělají lovce zranitelnými. Od té doby je mají lovci zakázané. Mnoho lovců tehdy řád opustilo."],
+  ["putujici-svetla", "i když má menší váhu. V trojicích lovci pracují dál.", "i když má menší váhu. Lovcům slouží i k doplnění rozbité trojice: chybějícího člena nahradí učedník jednoho ze zbylých."],
+  ["shidosei", "Mentor tím svým jménem ručí, že učedník bude dobrý lovec i dobrý člověk.", "Mentor tím svým jménem ručí, že učedník bude dobrý lovec i dobrý člověk.\n\n---\n\n## Doplnění trojice\n\nKdyž trojice lovců přijde o člena a jeden ze zbylých má učedníka, může učedník trojici doplnit."],
+  ["lovci", "Když se trojice rozpadne smrtí, zraněním nebo vyloučením, lovecká kariéra zbylých dvou zpravidla končí.", "Když se trojice rozpadne smrtí, zraněním nebo vyloučením, může ji doplnit učedník jednoho ze zbylých dvou. Pokud žádný z nich učedníka nemá, jejich lovecká kariéra zpravidla končí."],
+  ["ukonceni-studia", "Náhrada se hledá výjimečně a spojení", "Chybějícího člena může nahradit učedník někoho z trojice. Jiná náhrada se hledá výjimečně a spojení"],
+]
+
+/** Učedník lovce může jít i mimo systém Akademie. */
+export const EDITS_3: [string, string, string][] = [
+  ["akano3-projekt", "Existují i jiné akreditované cesty, výrazně vzácnější.", "Existují i jiné akreditované cesty, výrazně vzácnější. Lovec si například může vzít učedníka mimo Akademii."],
+  ["shidosei", "Škola vztah registruje a dohlíží na jeho dodržování, ale nenařizuje ho ani neorganizuje.", "Vztahy na Akademii škola registruje a dohlíží na jejich dodržování, ale nenařizuje je ani neorganizuje."],
+  ["shidosei", "- Trvá do rozvázání svazku nebo do ukončení studia učedníka.", "- Trvá do rozvázání svazku, u studentů nejdéle do ukončení studia učedníka."],
+  ["shidosei", "může učedník trojici doplnit.", "může učedník trojici doplnit. Lovec si učedníka může vzít i mimo systém Akademie."],
+  ["lovci", "může ji doplnit učedník jednoho ze zbylých dvou.", "může ji doplnit učedník jednoho ze zbylých dvou, i když neprošel Akademií."],
+]
+
+/** Řád, význam a role: celý článek nově, po stupních čišiki. */
+export const EDITS_4: [string, string, string][] = [
+  ["rad-vyznam-role", "# Řád, význam a role\n\nZákladní společenská doktrína Šin Džunkinu. Vyučuje se od základní školy.\n\n> *Každý má své místo. Místo je povinnost. Povinnost je ochrana.*\n\nŘád se nechápe jako omezení svobody, ale jako to, co drží člověka pohromadě. Kdo ví, kam patří a co se od něj čeká, je v bezpečí. Kdo to neví, ohrožuje sebe i ostatní.\n\n---\n\n## Role\n\nKaždý má přidělenou nebo zvolenou roli: v rodině, v týmu, v jednotce, v odboru, v zaměstnání. Role je soubor konkrétních povinností, s jejichž splněním někdo jiný počítá.\n\nZměnit roli lze, ale je to formální úkon. Nikdo v Šin Džunkinu nezůstává mezi rolemi dlouho a stát to nedovolí.\n\n---\n\n## Proč se dbá na to, aby nikdo nezůstal bez místa\n\nČlověk bez práce a postavení je nebezpečný pro okolí, a stát ho proto nenechá bez pomoci.\n\nSlouží k tomu systém podpory, přeřazení a nucené práce. Cizincům připadá tvrdý.\n\n---\n\n## Ikigai\n\nDoktrína uznává vedle vnějšího řádu i **ikigai** (生き甲斐), vlastní vnitřní důvod k existenci.\n\nIkigai se považuje za hodnotnější než přidělená role. Kdo ho má, nepotřebuje, aby ho držel někdo zvenčí.\n\nStát na něj přesto nespoléhá: najde si ho málokdo, drží nespolehlivě a ztrácí se snadno.", "# Řád, význam a role\n\nZákladní společenská doktrína Šin Džunkinu. Vyučuje se od základní školy.\n\n> *Každý má své místo. Místo je povinnost. Povinnost je ochrana.*\n\nKdo ví, kam patří a co se od něj čeká, je v bezpečí. Kdo to neví, ohrožuje sebe i ostatní.\n\n---\n\n## Role\n\nKaždý má přidělenou nebo zvolenou roli: v rodině, v týmu, v jednotce, v odboru, v zaměstnání. Role je soubor konkrétních povinností, s jejichž splněním někdo jiný počítá.\n\nZměnit roli lze, ale je to formální úkon. Nikdo v Šin Džunkinu nezůstává mezi rolemi dlouho a stát to nedovolí.\n\n---\n\n## Když člověk o roli přijde\n\nStát mu najde novou. Slouží k tomu systém podpory, přeřazení a nucené práce. Cizincům připadá tvrdý, Šin Džunkin ho považuje za péči.\n\n:::k3\nČlověk, který ztratí místo, roli a důvod vstávat, se může změnit v monstrum. Přeřazení a nucená práce proto chrání hlavně jeho okolí.\n\nKdo ví o někom, kdo zůstal bez místa, má povinnost to ohlásit.\n:::\n\n---\n\n## Ikigai\n\n**Ikigai** (生き甲斐) je vlastní vnitřní důvod k životu. Podle doktríny ho člověk najde, když svou roli plní dlouho a dobře.\n\n:::k5\nIkigai vzniká i mimo přidělenou roli, například ze vztahu k blízkému člověku. Drží pevněji než role, ale snadno se ztrácí.\n\nKdo o něj přijde, je v ohrožení proměnou. I proto mají lovci zakázané vztahy a rodinu.\n:::\n\n:::k7\nRole drží člověka slaběji než ikigai. Stát ji přesto vynucuje, protože roli lze přidělit každému a ikigai nikomu.\n\nKdo má ikigai mimo svou roli, nepotřebuje, aby ho držel stát. Doktrína proto veřejně učí, že ikigai vzniká jen z role.\n:::"],
+]

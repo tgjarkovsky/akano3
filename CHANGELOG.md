@@ -1,3 +1,5 @@
+## [2026-12-24] - Knihovna: detektor lži je detektor pravdy a na Akademii se jím testuje každý den, nový příběh lovce Taky, rozbitou trojici může doplnit učedník, i mimo systém Akademie. Článek Řád, význam a role je nově rozdělený podle stupňů čišiki.
+
 ## [2026-12-24] - Knihovna: české přepisy japonských názvů (Šin Džunkin, Šidósei, Rjódan…), méně cizích názvů, učesaný styl a překlepy; body dostávají jednotlivci a sčítají se týmu. Články v databázi se upraví jednou po nasazení, přehled je v docs/knihovna-revize.md. Nápisy verzálkami mají zase ČIŠIKI.
 
 ## [2026-12-23] - Kaichi se všude jmenuje čišiki (malé č, na začátku věty velké) a píše se znaky 知識: herní obrazovky, Velín, Příprava i články knihovny, které se v databázi přepíšou samy po nasazení. Vnitřní názvy v kódu a databázi zůstávají.

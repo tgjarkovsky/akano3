@@ -1,18 +1,24 @@
 import { renameKaichi } from "./cisiki.ts"
-import { EDITS, NAMES } from "./knihovna-revize-data.ts"
+import { EDITS, EDITS_2, EDITS_3, EDITS_4, NAMES, NAMES_2 } from "./knihovna-revize-data.ts"
 
-// Revize článků knihovny z prosince 2026: české přepisy japonských názvů a úpravy stylu
-// (přehled „teď / nově“ v docs/knihovna-revize.md). V databázi proběhne jednou
-// (lib/setup-schema.ts); věta, kterou mezitím někdo upravil, zůstane, jak je.
-
-export const REVISION = "knihovna-2026-12"
+// Revize článků knihovny. Každá proběhne v databázi jednou (lib/setup-schema.ts), v tomto
+// pořadí; věta, kterou mezitím někdo upravil, zůstane, jak je. Nasazenou revizi už neměnit,
+// další změny přidat jako novou.
 
 export type ArticleText = { slug: string; title: string; content: string; category: string }
+type Revision = { name: string; edits: [string, string, string][]; names: [string, string][] }
 
-export const czechNames = (text: string) => NAMES.reduce((t, [from, to]) => t.replaceAll(from, to), text)
+export const REVISIONS: Revision[] = [
+  // České přepisy japonských názvů a úpravy stylu (přehled v docs/knihovna-revize.md).
+  { name: "knihovna-2026-12", edits: EDITS, names: NAMES },
+  { name: "knihovna-2026-12-24", edits: EDITS_2, names: NAMES_2 },
+  { name: "knihovna-2026-12-24-ucednik", edits: EDITS_3, names: [] },
+  { name: "knihovna-2026-12-24-rad", edits: EDITS_4, names: [] },
+]
 
-export function reviseArticle(a: ArticleText): ArticleText {
+export function reviseArticle(a: ArticleText, { edits, names }: Revision): ArticleText {
+  const rename = (text: string) => names.reduce((t, [from, to]) => t.replaceAll(from, to), renameKaichi(text))
   let content = renameKaichi(a.content)
-  for (const [slug, from, to] of EDITS) if (slug === a.slug) content = content.replace(from, () => to)
-  return { slug: a.slug, title: czechNames(renameKaichi(a.title)), content: czechNames(content), category: czechNames(a.category) }
+  for (const [slug, from, to] of edits) if (slug === a.slug) content = content.replace(from, () => to)
+  return { slug: a.slug, title: rename(a.title), content: rename(content), category: rename(a.category) }
 }

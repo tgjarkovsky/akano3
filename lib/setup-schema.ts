@@ -1,5 +1,5 @@
 import { sql } from "@/lib/db"
-import { REVISION, reviseArticle, type ArticleText } from "@/lib/knihovna-revize"
+import { REVISIONS, reviseArticle, type ArticleText } from "@/lib/knihovna-revize"
 
 // Sloupce pro obsazení běhu, které přibyly po první migraci. Doplní se samy
 // při prvním dotazu (a taky v /api/admin/migrate), aby nová verze fungovala
@@ -102,14 +102,15 @@ async function ensureRunKeys(): Promise<void> {
 // Jednorázové úpravy obsahu, které už v databázi proběhly.
 async function reviseLibrary(): Promise<void> {
   await sql`CREATE TABLE IF NOT EXISTS content_revisions (name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`
-  const [done] = await sql`SELECT 1 FROM content_revisions WHERE name = ${REVISION}`
-  if (done) return
+  const done = new Set((await sql`SELECT name FROM content_revisions`).map(r => r.name))
+  const todo = REVISIONS.filter(r => !done.has(r.name))
+  if (!todo.length) return
   const rows = await sql`SELECT id, slug, title, content, category FROM wiki_articles`
   await sql.transaction([
     ...rows.map(r => {
-      const a = reviseArticle(r as unknown as ArticleText)
+      const a = todo.reduce(reviseArticle, r as unknown as ArticleText)
       return sql`UPDATE wiki_articles SET title = ${a.title}, content = ${a.content}, category = ${a.category} WHERE id = ${r.id} AND content = ${r.content}`
     }),
-    sql`INSERT INTO content_revisions (name) VALUES (${REVISION}) ON CONFLICT DO NOTHING`,
+    ...todo.map(t => sql`INSERT INTO content_revisions (name) VALUES (${t.name}) ON CONFLICT DO NOTHING`),
   ])
 }

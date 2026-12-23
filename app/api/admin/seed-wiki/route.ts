@@ -38,7 +38,7 @@ Přístup na stupeň zahrnuje všechny předchozí. Stupně lze přeskakovat.
 
 Držitel čišiki nesdílí obsah svého stupně s nikým, kdo ho nedosáhl. Slouží to k ochraně toho, kdo na danou pravdu není připraven.
 
-Znalost se ověřuje. Zkoušky loajality probíhají pravidelně a jejich součástí je detektor lži.
+Znalost se ověřuje. Zkoušky loajality probíhají pravidelně a jejich součástí je detektor pravdy.
 
 > *Kdo unese pravdu, unese i její váhu.*
 
@@ -89,7 +89,7 @@ Lovci pracují výhradně po trojicích. Vycvičit jednoho lovce k plné samosta
 :::k5
 Bez kompletní trojice se akreditace neuděluje.
 
-Když se trojice rozpadne smrtí, zraněním nebo vyloučením, lovecká kariéra zbylých dvou zpravidla končí. Nabízí se přechod do armády, štábní role v Řádu, vzácně přidělení ke Stínům. Spojení dvou neúplných trojic je výjimka.
+Když se trojice rozpadne smrtí, zraněním nebo vyloučením, může ji doplnit učedník jednoho ze zbylých dvou, i když neprošel Akademií. Pokud žádný z nich učedníka nemá, jejich lovecká kariéra zpravidla končí. Nabízí se přechod do armády, štábní role v Řádu, vzácně přidělení ke Stínům. Spojení dvou neúplných trojic je výjimka.
 :::
 
 ---
@@ -173,9 +173,9 @@ Nižší stupně odeznívají samy, pomalu a s odpočinkem. Vyšší ne.
 Sbírat a skladovat miasmu smějí výhradně státní instituce a Ústřední lovecký řád. Jakákoli jiná manipulace se stíhá jako příprava biologické zbraně.
 
 :::k3
-Miasma je surovinou detektoru lži. Neurotoxický účinek krátkodobě otupí mysl, subjekt se stane vnímavějším a méně schopným klamu. Jedna dávka odpovídá jedné otázce.
+Miasma je surovinou detektoru pravdy. Neurotoxický účinek krátkodobě otupí mysl, subjekt se stane vnímavějším a méně schopným klamu. Jedna dávka odpovídá jedné otázce.
 
-Detektor se proto nepoužívá plošně a nelze se jím denně ptát každého. Omezuje ho spotřeba.
+Počet otázek proto omezuje spotřeba miasmy a každá se vybírá předem.
 :::
 
 :::k6
@@ -208,7 +208,7 @@ Akano3 cvičí celou generaci naráz a potom skončí. Všichni studenti jsou pr
 
 ## Rozsah
 
-V Šin Džunkinu funguje několik desítek škol projektu Akano3. Akano3 je hlavní cesta, jak se stát lovcem. Existují i jiné akreditované cesty, výrazně vzácnější.
+V Šin Džunkinu funguje několik desítek škol projektu Akano3. Akano3 je hlavní cesta, jak se stát lovcem. Existují i jiné akreditované cesty, výrazně vzácnější. Lovec si například může vzít učedníka mimo Akademii.
 
 ---
 
@@ -326,7 +326,7 @@ V týmu si tedy student vybírá lidi, se kterými bude lovit celou kariéru.
 
 **Šidósei** (指導誓, *Přísaha vedení*) je závazný vztah mezi dvěma osobami. Umožňuje individuální rozvoj, prověřuje disciplínu a připravuje studenta na fungování v hierarchické společnosti.
 
-Stojí mimo běžný výukový rámec. Škola vztah registruje a dohlíží na jeho dodržování, ale nenařizuje ho ani neorganizuje.
+Stojí mimo běžný výukový rámec. Vztahy na Akademii škola registruje a dohlíží na jejich dodržování, ale nenařizuje je ani neorganizuje.
 
 ---
 
@@ -343,7 +343,7 @@ Mentorem může být téměř kdokoli ve struktuře Akademie: student, instrukto
 
 - Vzniká dobrovolně a formálně: veřejným slibem a vyvěšením na nástěnce.
 - Je výhradní. Jeden mentor, jeden učedník. Nikdo nemůže být obojí zároveň.
-- Trvá do rozvázání svazku nebo do ukončení studia učedníka.
+- Trvá do rozvázání svazku, u studentů nejdéle do ukončení studia učedníka.
 - Nesmí vzniknout mezi příbuznými.
 - Nesmí vzniknout mezi partnery. Partnerství mezi mentorem a učedníkem je zakázáno a jeho zjištění ruší Šidósei automaticky.
 
@@ -368,7 +368,13 @@ Rozvázání ze strany učedníka je těžká hanba a promítá se do hodnocení
 
 Po dokončení studia podává mentor závěrečné hodnocení svého učedníka. Má vysokou váhu při posuzování, zda je student připraven stát se lovcem.
 
-Mentor tím svým jménem ručí, že učedník bude dobrý lovec i dobrý člověk.`,
+Mentor tím svým jménem ručí, že učedník bude dobrý lovec i dobrý člověk.
+
+---
+
+## Doplnění trojice
+
+Když trojice lovců přijde o člena a jeden ze zbylých má učedníka, může učedník trojici doplnit. Lovec si učedníka může vzít i mimo systém Akademie.`,
   },
   {
     slug: "hodnoceni",
@@ -444,7 +450,7 @@ Studium končí pro celou generaci naráz. Nikdo neodchází dřív a nikdo nez�
 :::k5
 Bez kompletní trojice se akreditace neuděluje. Kdo přijde o člena a nedostane náhradu, lovcem se nestane, i kdyby byl nejlepší ve své generaci.
 
-Náhrada se hledá výjimečně a spojení dvou neúplných trojic je vzácnost.
+Chybějícího člena může nahradit učedník někoho z trojice. Jiná náhrada se hledá výjimečně a spojení dvou neúplných trojic je vzácnost.
 :::`,
   },
 
@@ -971,14 +977,12 @@ Tehdy se zavedlo i **pravidlo trojic**. Vycvičit jednoho člověka k plné samo
 
 Jakmile se sešli tři čekatelé, posoudila se jejich kompatibilita a stal se z nich tým. Mentor s nimi ještě nějakou dobu putoval, než jim udělil akreditaci.
 
-**Šidósei** existuje dodnes, i když má menší váhu. V trojicích lovci pracují dál.
+**Šidósei** existuje dodnes, i když má menší váhu. Lovcům slouží i k doplnění rozbité trojice: chybějícího člena nahradí učedník jednoho ze zbylých.
 
 :::k5
-Důležitá část historie loveckého řádu se týká lovce jménem *Taka* z první generace. Zamiloval se do své učednice, venkovské dívky, a ta se proměnila v monstrum. 
+K historii loveckého řádu patří příběh lovce jménem *Taka*. Kvůli svým citům a vztahům podlehl iluzi a zabil svého blízkého přítele a mentora.
 
-Taka odmítl následovat lovecký kovenant a zabít ji. Když tu povinnost splnili jiní, postavil se jim a v krutém souboji se v lidožravé monstrum proměnil i on. Než ho porazili, zmasakroval desítky lovců a vysoké desítky civilistů.
-
-Z toho dne pochází zákaz partnerského života a rodiny pro lovce i zákaz partnerství v **Šidósei**. Na památku obětí masakru nosí lovci sytě rudé pláště.
+Po jeho činu bylo rozhodnuto, že vztahy a rodina dělají lovce zranitelnými. Od té doby je mají lovci zakázané. Mnoho lovců tehdy řád opustilo.
 :::`,
   },
   {
@@ -1265,7 +1269,7 @@ Základní společenská doktrína Šin Džunkinu. Vyučuje se od základní šk
 
 > *Každý má své místo. Místo je povinnost. Povinnost je ochrana.*
 
-Řád se nechápe jako omezení svobody, ale jako to, co drží člověka pohromadě. Kdo ví, kam patří a co se od něj čeká, je v bezpečí. Kdo to neví, ohrožuje sebe i ostatní.
+Kdo ví, kam patří a co se od něj čeká, je v bezpečí. Kdo to neví, ohrožuje sebe i ostatní.
 
 ---
 
@@ -1277,31 +1281,43 @@ Změnit roli lze, ale je to formální úkon. Nikdo v Šin Džunkinu nezůstáv�
 
 ---
 
-## Proč se dbá na to, aby nikdo nezůstal bez místa
+## Když člověk o roli přijde
 
-Člověk bez práce a postavení je nebezpečný pro okolí, a stát ho proto nenechá bez pomoci.
+Stát mu najde novou. Slouží k tomu systém podpory, přeřazení a nucené práce. Cizincům připadá tvrdý, Šin Džunkin ho považuje za péči.
 
-Slouží k tomu systém podpory, přeřazení a nucené práce. Cizincům připadá tvrdý.
+:::k3
+Člověk, který ztratí místo, roli a důvod vstávat, se může změnit v monstrum. Přeřazení a nucená práce proto chrání hlavně jeho okolí.
+
+Kdo ví o někom, kdo zůstal bez místa, má povinnost to ohlásit.
+:::
 
 ---
 
 ## Ikigai
 
-Doktrína uznává vedle vnějšího řádu i **ikigai** (生き甲斐), vlastní vnitřní důvod k existenci.
+**Ikigai** (生き甲斐) je vlastní vnitřní důvod k životu. Podle doktríny ho člověk najde, když svou roli plní dlouho a dobře.
 
-Ikigai se považuje za hodnotnější než přidělená role. Kdo ho má, nepotřebuje, aby ho držel někdo zvenčí.
+:::k5
+Ikigai vzniká i mimo přidělenou roli, například ze vztahu k blízkému člověku. Drží pevněji než role, ale snadno se ztrácí.
 
-Stát na něj přesto nespoléhá: najde si ho málokdo, drží nespolehlivě a ztrácí se snadno.`,
+Kdo o něj přijde, je v ohrožení proměnou. I proto mají lovci zakázané vztahy a rodinu.
+:::
+
+:::k7
+Role drží člověka slaběji než ikigai. Stát ji přesto vynucuje, protože roli lze přidělit každému a ikigai nikomu.
+
+Kdo má ikigai mimo svou roli, nepotřebuje, aby ho držel stát. Doktrína proto veřejně učí, že ikigai vzniká jen z role.
+:::`,
   },
   {
     slug: "detektor-lzi",
-    title: "Detektor lži a zkoušky loajality",
+    title: "Detektor pravdy a zkoušky loajality",
     category: "Řád a společnost",
     kaichi_required: 0,
     sort_order: 3,
-    content: `# Detektor lži a zkoušky loajality
+    content: `# Detektor pravdy a zkoušky loajality
 
-Systém čišiki stojí na tom, že se poznání nešíří mimo svůj stupeň. Dodržování se ověřuje pravidelně u všech, kdo drží čišiki IV a výše.
+Systém čišiki stojí na tom, že se poznání nešíří mimo svůj stupeň. Dodržování se ověřuje pravidelně u všech, kdo drží čišiki IV a výše, a každý den na Akademii.
 
 ---
 
@@ -1322,9 +1338,9 @@ Zajišťuje, že subjekt nemůže lhát. Neumí číst myšlenky, zjistit nepolo
 
 ---
 
-## Proč se nepoužívá častěji
+## Omezení
 
-Jedna dávka odpovídá jedné otázce a dávek je málo. Zkoušky se plánují, otázky se volí předem a promarněnou otázku nelze opakovat.
+Jedna dávka odpovídá jedné otázce. Zkoušky se plánují, otázky se volí předem a promarněnou otázku nelze opakovat.
 
 :::k3
 Látkou je **miasma**. Neurotoxický účinek krátkodobě otupí mysl a subjekt se stane vnímavějším a méně schopným klamu.
@@ -1342,7 +1358,7 @@ Zkouška loajality proto není důkazem, že zkoušený je člověk.
 
 ## Na Akanu
 
-Studenti Akademie zkouškám běžně nepodléhají. Setkají se s nimi až jako lovci nebo při vstupu do struktur, kde se to vyžaduje. V odůvodněných případech lze zkoušku nařídit komukoli.`,
+Zkoušky se týkají i studentů Akademie. Testuje se pravidelně, každý den. V odůvodněných případech lze zkoušku nařídit komukoli.`,
   },
 
   // ─── LOVCI ─────────────────────────────────────────────────────────────────
