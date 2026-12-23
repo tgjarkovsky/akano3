@@ -20,13 +20,13 @@ const ARTICLES = [
 
 ## Stupně
 
-- **Čišiki I** — 第一知識 *Dai Ichi čišiki* — nárok dosažením 10 let
-- **Čišiki II** — 第二知識 *Dai Ni čišiki* — nárok dosažením 15 let
-- **Čišiki III** — 第三知識 *Dai San čišiki* — nárok dosažením 18 let
-- **Čišiki IV** — 第四知識 *Dai Shi čišiki* — mimořádná služba režimu
-- **Čišiki V** — 第五知識 *Dai Go čišiki* — dokončení Akademie
-- **Čišiki VI** — 第六知識 *Dai Roku čišiki* — vstup do důvěrných struktur: výzkum, velení, Lovci
-- **Čišiki VII** — 第七知識 *Dai Nana čišiki* — přijetí mezi strategické plánovače
+- **Čišiki I** — nárok dosažením 10 let
+- **Čišiki II** — nárok dosažením 15 let
+- **Čišiki III** — nárok dosažením 18 let
+- **Čišiki IV** — mimořádná služba režimu
+- **Čišiki V** — dokončení Akademie
+- **Čišiki VI** — vstup do důvěrných struktur: výzkum, velení, Lovci
+- **Čišiki VII** — přijetí mezi strategické plánovače
 
 První tři stupně jsou nárokové. Nikdo o ně nežádá a nikdo je neuděluje, přicházejí s věkem. Od čtvrtého stupně výše se čišiki zasluhuje.
 
@@ -62,7 +62,7 @@ Sedmý stupeň je poslední, který tato databáze vede.
     sort_order: 1,
     content: `# Lovci
 
-**Lovci** (猟士, *Ryōshi*) jsou elitní kasta občanů Shin Junkinu. Jejich úkolem je vyhledávat a likvidovat monstra.
+**Lovci** (猟士, *Rjóši*) jsou elitní kasta občanů Šin Džunkinu. Jejich úkolem je vyhledávat a likvidovat monstra.
 
 ---
 
@@ -78,7 +78,7 @@ Rudý plášť je symbol přísahy. Po smrti se vrací rodině jako relikvie.
 
 ## Řád
 
-Lovce sdružuje **Ústřední lovecký řád** (中央猟士団, *Chūō Ryōshi-dan*), zkráceně **Ryōdan**. Uděluje licence, přiděluje mise a vede soud.
+Lovce sdružuje **Ústřední lovecký řád** (中央猟士団, *Čúó rjóši-dan*), zkráceně **Rjódan**. Uděluje licence, přiděluje mise a vede soud.
 
 ---
 
@@ -87,7 +87,7 @@ Lovce sdružuje **Ústřední lovecký řád** (中央猟士団, *Chūō Ryōshi
 Lovci pracují výhradně po trojicích. Vycvičit jednoho lovce k plné samostatnosti trvá déle, než si obnovující se civilizace mohla dovolit.
 
 :::k5
-Trojice není doporučení. Bez kompletní trojice není akreditace.
+Bez kompletní trojice se akreditace neuděluje.
 
 Když se trojice rozpadne smrtí, zraněním nebo vyloučením, lovecká kariéra zbylých dvou zpravidla končí. Nabízí se přechod do armády, štábní role v Řádu, vzácně přidělení ke Stínům. Spojení dvou neúplných trojic je výjimka.
 :::
@@ -96,10 +96,12 @@ Když se trojice rozpadne smrtí, zraněním nebo vyloučením, lovecká kariér
 
 ## Závazky
 
-:::k5
-Lovec nesmí mít trvalý partnerský vztah ani rodinu. Pravidlo pochází z doby Putujících světel a od té doby se nezměnilo. Nelze ho porušit.
+Lovec nesmí mít trvalý partnerský vztah ani rodinu. Pravidlo pochází z doby Putujících světel a od té doby se nezměnilo.
 
-Při ukončení Akademie podstupuje každý budoucí lovec zákrok, který mu trvale odebírá schopnost mít děti. Veřejnost i většina lovců to považuje za slib. Rozhodnutí padlo za ně a je nevratné.
+:::k5
+Toto pravidlo nelze porušit.
+
+Při ukončení Akademie podstupuje každý budoucí lovec zákrok, který mu trvale odebírá schopnost mít děti. Veřejnost i většina lovců se domnívá, že jde jen o slib. Budoucích lovců se na zákrok nikdo neptá a je nevratný.
 
 Příběhy o lovcích, kteří se vrátili k milující rodině, jsou vyfabrikované.
 :::`,
@@ -125,7 +127,7 @@ Většina lovců ho nepoužije nikdy. Někteří si ho schovávají pro konkrét
 :::revise6
 Návrat neexistuje a nikdy neexistoval. Nebyl vyvinut, nebyl vyzkoušen a žádný lovec ho neuplatnil.
 
-Informace o Návratu je řízené opatření schválené Nejvyšším koncilem. Slouží k tomu, aby lovec vydržel. Naděje na jediný možný zvrat udrží člověka ve službě tam, kde by jinak selhal, a udržela jich už mnoho.
+Informace o Návratu je řízené opatření schválené Nejvyšším koncilem. Slouží k tomu, aby lovec vydržel. Naděje na Návrat drží ve službě lovce, kteří by jinak selhali.
 
 Dozvídáš se to, protože jsi lovec. Ostatní tomu věří dál.
 :::`,
@@ -140,7 +142,7 @@ Dozvídáš se to, protože jsi lovec. Ostatní tomu věří dál.
     sort_order: 1,
     content: `# Miasma
 
-**Miasma** je látka spojená s monstry. Je neviditelná a nelze ji odvětrat, rozehnat ani zředit. Ničí tělo i mysl.
+**Miasma** je látka spojená s monstry. Chová se jako neviditelná mlha, ale nechová se jako plyn: nelze ji odvětrat, rozehnat ani zředit. Ničí tělo i mysl.
 
 Každá lovecká výprava je povinně vybavena maskou a filtrem.
 
@@ -181,7 +183,7 @@ Konečný stupeň nákazy nikoho nezabíjí. Organismus v něm vydrží týdny.
 
 Zdravotnický personál má pro tento stav stálý rozkaz, který se nezapisuje do dokumentace a nepředává nikomu mimo strukturu. Pacient v konečném stupni se neléčí ani nepřeváží. Ukončuje se.
 
-Rozložená osobnost, která přestala držet svůj význam, patří k nejspolehlivějším zdrojům nových monster. Proměna proběhne uvnitř zařízení, mezi pacienty a personálem.
+Důvodem není milosrdenství. Rozložená osobnost, která přestala držet svůj význam, je jeden z nejspolehlivějších zdrojů nových monster, a stane se to uvnitř zařízení, mezi lidmi.
 :::`,
   },
 
@@ -194,37 +196,35 @@ Rozložená osobnost, která přestala držet svůj význam, patří k nejspoleh
     sort_order: 1,
     content: `# Akano3
 
-**Akano3** je specializovaná škola, která z civilistů cvičí lovce. Je to státní projekt s jedním cílem, jedním termínem a jednou generací.
+**Akano3** je škola, která z civilistů cvičí lovce. Je to státní projekt s cílem posilovat schopnost lidstva bránit se monstrům.
 
 ---
 
 ## Proč nemá ročníky
 
-Akano3 necvičí každý rok novou třídu, ale jednu generaci naráz, a poté skončí. Všichni studenti jsou proto v jednom ročníku a jsou různě staří, mezi nejmladším a nejstarším je až pět let rozdílu.
+Akano3 cvičí celou generaci naráz a potom skončí. Všichni studenti jsou proto v jednom ročníku, i když je mezi nejmladším a nejstarším až pět let rozdílu.
 
 ---
 
 ## Rozsah
 
-V Shin Junkinu funguje několik desítek škol projektu Akano3 se stejnými osnovami, hodnocením i termíny.
-
-Akano3 je hlavní cesta, jak se stát lovcem. Existují i jiné akreditované cesty, výrazně vzácnější.
+V Šin Džunkinu funguje několik desítek škol projektu Akano3. Akano3 je hlavní cesta, jak se stát lovcem. Existují i jiné akreditované cesty, výrazně vzácnější.
 
 ---
 
-## Co škola dělá
+## Co škola učí
 
 Tři věci v tomto pořadí:
 
-1. **Rozpoznat monstrum.** Většina studentů, kteří zemřou, zemře proto, že nepoznali, proti čemu stojí.
-2. **Porazit monstrum.** Každý druh má svůj způsob. Univerzální postup neexistuje a improvizace zabíjí.
-3. **Vrátit se s tělem.** Mrtvé monstrum je surovina.
+1. **Najít monstrum, rozpoznat monstrum.** 
+2. **Porazit monstrum.** 
+3. **Vrátit se živý s informacemi nebo materiálem.** 
 
 ---
 
 ## Předchůdci
 
-Akano3 je třetí projekt toho jména. **Akano1** a **Akano2** skončily obě pod útoky monster. Podrobnosti podléhají revizi a nejsou v této databázi dostupné.`,
+Akano3 je třetí projekt toho jména. **Akano1** a **Akano2** byly předešlé školy, které skončily neúspěchem. Podrobnosti podléhají revizi a nejsou v této databázi dostupné.`,
   },
   {
     slug: "specializace",
@@ -234,9 +234,9 @@ Akano3 je třetí projekt toho jména. **Akano1** a **Akano2** skončily obě po
     sort_order: 2,
     content: `# Specializace
 
-Tým je nejmenší jednotka organizovaného lovu. Má přesně tři členy, každého s jinou specializací. Kombinace všech tří pokrývá vše, co lov monstra vyžaduje.
+Tým je nejmenší jednotka organizovaného lovu na škole Akano3. Má přesně tři členy, každého s jinou specializací. Kombinace všech tří pokrývá vše, co lov monstra vyžaduje.
 
-:::karta 衝科 — Shōka, Odbor střetu
+:::karta 衝科 — Šóka
 *Bojová specializace.*
 
 **Úloha:** přímý střet s cílem, eliminační síla, ochrana týmu
@@ -246,39 +246,39 @@ Tým je nejmenší jednotka organizovaného lovu. Má přesně tři členy, kaž
 **Odpovědnost:** je první v kontaktu s monstrem a drží ho pod tlakem
 :::
 
-:::karta 策科 — Sakuka, Odbor strategie
+:::karta 策科 — Sakuka
 *Taktická specializace.*
 
-**Úloha:** navigace, velení, orientace v zóně
+**Úloha:** navigace, stopování, orientace, vedení, speciální zbraně
 
-**Zaměření:** mapy, senzory, rozhodování, koordinace týmu
+**Zaměření:** mapy, senzory, rozhodování, koordinace týmu, pasti
 
 **Odpovědnost:** řídí misi, analyzuje situaci, stopuje monstrum, mění plán za pochodu
 :::
 
-:::karta 援科 — Enka, Odbor podpory
+:::karta 援科 — Enka
 *Podpůrná specializace.*
 
 **Úloha:** léčení, opravy, zásobování, transport těla monstra
 
-**Zaměření:** medicínská péče, technická podpora, manipulace s monstry
+**Zaměření:** medicínská péče, technická podpora, manipulace s materiálem
 
-**Odpovědnost:** zajišťuje, že se tým vrátí i s nákladem
+**Odpovědnost:** zajišťuje, že se tým vrátí živý, s informacemi, případně i s materiálem
 :::
 
 ---
 
 ## Rozřazení a výuka
 
-Specializace se přiděluje ve druhém roce studia po rozřazovacích zkouškách. Do té doby se od studenta očekává snaha ve všem.
+Specializace se přiděluje ve druhém roce studia po rozřazovacích zkouškách. Do té doby se od studenta očekává snaha ve všem. Při rozřazovacích zkouškách se studentům přidělí specializace a rozdělí se do týmů. Čím je student úspěšnější, tím spíš si může vybrat specializaci i členy týmu. 
 
-Třídy jsou dělené podle specializací, ne podle týmů. Tři členové jednoho týmu spolu nechodí na hodiny a učí se rozdílné věci. V terénu se pak tým musí spolehnout na to, co ostatní dva vědí a on ne.
+Třídy jsou dělené podle specializací, ne podle týmů. Tři členové jednoho týmu tedy spolu nechodí na hodiny a učí se rozdílné věci. V terénu se pak každý musí spolehnout na znalosti ostatních dvou.
 
 ---
 
-## Odbory jako identita
+## Specializace jako identita
 
-Odbory jsou silně kmenové. Mají vlastní znaky, pokřiky, části kostýmu a dlouhou historii vzájemné rivality. Soutěživost je tolerovaná a v rozumné míře podporovaná, za lov se však hodnotí tým, ne odbor.`,
+Specializace jsou silně kmenové. Mají vlastní znaky, pokřiky, části školní uniformy a dlouhou historii vzájemné rivality. Soutěživost je tolerovaná a v rozumné míře podporovaná, za lov se však hodnotí tým, ne třída.`,
   },
   {
     slug: "tymy-a-jednotky",
@@ -292,9 +292,9 @@ Odbory jsou silně kmenové. Mají vlastní znaky, pokřiky, části kostýmu a 
 
 **Tým** je nejužší skupina, do které student patří. Má tři členy, každého s jinou specializací, a označuje se číslem.
 
-Většina výcviku i hodnocení probíhá po týmech. Body získává tým, ne jednotlivec.
+Většina výcviku i hodnocení probíhá po týmech. Body dostávají jednotlivci a sčítají se pro celý tým.
 
-Tým je zároveň to, co ze studenta jednou udělá lovce. Akreditovaní lovci pracují výhradně po trojicích a trojice se skládá na Akademii.
+Akreditovaní lovci pracují výhradně po trojicích a trojice se skládá na Akademii.
 
 ---
 
@@ -308,25 +308,23 @@ Jednotka mívá kapitána, zástupce a další role podle svého zaměření. Ob
 
 ## Proč zrovna tři
 
-Vycvičit jednoho lovce k plné samostatnosti trvá roky a málokdo takový výcvik unese tělesně ani duševně. Obnovující se civilizace si na to nemohla počkat.
-
-Tři lidé, z nichž každý umí něco jiného, zvládnou dohromady to, co jeden člověk sám nezvládne skoro nikdy.
+Vycvičit jednoho lovce k plné samostatnosti trvá roky a málokdo takový výcvik unese tělesně ani duševně. Tři lidé s různou specializací se vycvičí rychleji a dohromady zvládnou celý lov.
 
 :::k5
-Pravidlo trojic není organizační doporučení. Bez kompletní trojice se akreditace neuděluje.
+Bez kompletní trojice se akreditace neuděluje.
 
-Skládáním týmů na Akademii si student vybírá lidi, se kterými stráví celou kariéru a bez kterých žádnou mít nebude.
+V týmu si tedy student vybírá lidi, se kterými bude lovit celou kariéru.
 :::`,
   },
   {
     slug: "shidosei",
-    title: "Shidōsei — Přísaha vedení",
+    title: "Šidósei - učedník a mentor",
     category: "Akano3",
     kaichi_required: 0,
     sort_order: 4,
-    content: `# Shidōsei
+    content: `# Šidósei
 
-**Shidōsei** (指導誓, *Přísaha vedení*) je závazný vztah mezi dvěma osobami v rámci Akademie. Umožňuje individuální rozvoj, prověřuje disciplínu a připravuje studenta na fungování v hierarchické společnosti.
+**Šidósei** (指導誓, *Přísaha vedení*) je závazný vztah mezi dvěma osobami. Umožňuje individuální rozvoj, prověřuje disciplínu a připravuje studenta na fungování v hierarchické společnosti.
 
 Stojí mimo běžný výukový rámec. Škola vztah registruje a dohlíží na jeho dodržování, ale nenařizuje ho ani neorganizuje.
 
@@ -334,10 +332,10 @@ Stojí mimo běžný výukový rámec. Škola vztah registruje a dohlíží na j
 
 ## Role
 
-- **Shidōsha** (指導者), *mentor*. Přebírá odpovědnost za vedení jiného studenta.
-- **Deshi** (弟子), *učedník*. Skládá přísahu následovat mentora a čerpat z jeho zkušenosti.
+- **Mentor** přebírá odpovědnost za vedení jiného studenta.
+- **Učedník** skládá přísahu následovat mentora a čerpat z jeho zkušenosti.
 
-Mentorem může být téměř kdokoli ve struktuře Akademie: student, instruktor, učitel. Vztah nezávisí na věku, třídě ani formální autoritě. Mladší může vést staršího.
+Mentorem může být téměř kdokoli ve struktuře Akademie: student, instruktor, učitel. Vztah nezávisí na věku, třídě ani formální autoritě. Mladší může vést staršího, když je k tomu dostatečný důvod.
 
 ---
 
@@ -345,23 +343,22 @@ Mentorem může být téměř kdokoli ve struktuře Akademie: student, instrukto
 
 - Vzniká dobrovolně a formálně: veřejným slibem a vyvěšením na nástěnce.
 - Je výhradní. Jeden mentor, jeden učedník. Nikdo nemůže být obojí zároveň.
-- Trvá do rozvázání nebo do ukončení studia učedníka.
+- Trvá do rozvázání svazku nebo do ukončení studia učedníka.
 - Nesmí vzniknout mezi příbuznými.
-- Nesmí vzniknout mezi partnery. Partnerství mezi mentorem a učedníkem je zakázáno a jeho zjištění ruší Shidōsei automaticky.
+- Nesmí vzniknout mezi partnery. Partnerství mezi mentorem a učedníkem je zakázáno a jeho zjištění ruší Šidósei automaticky.
 
 ---
 
 ## Závazky
 
 **Mentor** má nad učedníkem výcvikovou i morální autoritu a odpovídá za jeho rozvoj a chování. Selhání učedníka se posuzuje i jako selhání mentora.
-
 **Učedník** odpovídá za loajalitu a disciplínu. Porušení přísahy nebo opakované zpochybňování mentorovy autority je těžké selhání.
 
 ---
 
 ## Rozvázání
 
-Rozvázat svazek bez následku může pouze mentor. Pro učedníka je to hanba ukazující na chybný úsudek, do oficiálního hodnocení se však nezapisuje.
+Rozvázat svazek může bez následků pouze mentor, jakmile posoudí, že učedníkovi předal vše, co chtěl, nebo že ho učedník příliš zklamal. Takové předčasné ukončení je hanba, ale do oficiálního hodnocení se nezapisuje.
 
 Rozvázání ze strany učedníka je těžká hanba a promítá se do hodnocení jako neukázněnost a porušení závazku.
 
@@ -383,7 +380,7 @@ Mentor tím svým jménem ručí, že učedník bude dobrý lovec i dobrý člov
 
 Studium na Akanu je po celou dobu přísně bodově hodnoceno a výsledky jsou veřejné.
 
-Je to informace, na kterou má nárok každý, kdo se jednou postaví vedle druhého proti monstru.
+Každý má právo vědět, s kým jednou půjde proti monstru.
 
 ---
 
@@ -391,7 +388,7 @@ Je to informace, na kterou má nárok každý, kdo se jednou postaví vedle druh
 
 - splněné a nesplněné mise
 - výuka a prokázané znalosti
-- vztah Shidōsei: výsledky učedníka se promítají mentorovi
+- vztah Šidósei: výsledky učedníka se promítají mentorovi
 - služba nad rámec povinností
 - kázeňské přestupky a nápravná opatření
 
@@ -405,9 +402,9 @@ Učitelé a pověření členové personálu. Studenti mají navíc omezenou mo�
 
 ## Kdo body dostává
 
-Zpravidla **tým**, ne jednotlivec. Některá ocenění míří na jednotku nebo na zájmový kruh.
+**Jednotlivci.** Body všech tří členů se sčítají do výsledku týmu. Ocenit lze i celý tým, jednotku nebo zájmový kruh, body pak dostane každý člen.
 
-Vyniknout na úkor ostatních dvou se proto nevyplácí. Výsledek jednoho je výsledkem všech tří.
+Vyniknout na úkor ostatních dvou se nevyplácí, protože se jejich body počítají do stejného výsledku.
 
 ---
 
@@ -431,53 +428,36 @@ Studium končí pro celou generaci naráz. Nikdo neodchází dřív a nikdo nez�
 
 ## Průběh
 
-1. **Poslední zkouška** pro ty, jejichž hodnocení nestačí. Poslední příležitost splnit.
+1. **Poslední zkouška** pro ty, jejichž hodnocení nestačí. Poslední příležitost splnit náležitosti studia.
 2. **Poslední nástup**, formální shromáždění celé školy.
 3. **Zakončení studia**, slavnostní ceremoniál.
-4. **Udělení čišiki V** všem, kdo studium dokončili.
-5. **Jmenování lovci** těm, kdo splnili podmínky Ústředního loveckého řádu.
+4. **Udělení čišiki V** všem, kteří studium dokončili.
+5. **Jmenování lovci** těch, kdo splnili podmínky Ústředního loveckého řádu.
 
----
 
-## Poslední nástup
-
-Součástí posledního nástupu je právo vznést obvinění a kdokoli může označit kohokoli. Obvinění se neprojednává řečmi ani svědectvím, ale ověřuje se přímo.
-
-:::k3
-Ověřuje se **Čichačem**, bytostí drženou ve sklepeních pod školou.
-
-Čichač pozná, zda je někdo monstrum, a je to jediný spolehlivý způsob, jak to potvrdit. Nevidí a nikdy neopouští své prostory.
-
-Existuje proto, že člověk se v monstrum změnit může. Neděje se to často ani náhodou, ale mezi lidmi to nejde poznat pohledem.
-:::
-
----
-
-## Možné osudy
+## Možné osudy na konci studia
 
 - **Nedokončit Akademii.** Naprosté minimum případů.
-- **Dokončit a nestát se lovcem.** Nabízí se armáda. Oproti samostatnosti a úctě se z člověka stává šroub.
+- **Dokončit a nestát se lovcem.** Nabízí se armáda, případně administrativní role v loveckém řádu. Místo samostatnosti a úcty čeká člověka práce pod dohledem. Může také učit.
 - **Dokončit, stát se lovcem, získat akreditaci.** Cíl, kvůli kterému škola existuje.
 
-Stát se lovcem nezáleží jen na výkonu, ale i na tom, jestli má student kompletní trojici.
-
 :::k5
-Bez kompletní trojice se akreditace neuděluje. Kdo přijde o člena a nenajde náhradu, lovcem se nestane, i kdyby byl nejlepší ve své generaci.
+Bez kompletní trojice se akreditace neuděluje. Kdo přijde o člena a nedostane náhradu, lovcem se nestane, i kdyby byl nejlepší ve své generaci.
 
-Náhrada se hledá výjimečně a spojení dvou neúplných trojic je vzácnost, ne postup.
+Náhrada se hledá výjimečně a spojení dvou neúplných trojic je vzácnost.
 :::`,
   },
 
   // ─── MONSTRA ───────────────────────────────────────────────────────────────
   {
     slug: "co-jsou-monstra",
-    title: "Monstra",
+    title: "Co jsou monstra",
     category: "Monstra",
     kaichi_required: 0,
     sort_order: 2,
-    content: `# Monstra
+    content: `# Co jsou monstra
 
-**Monstra** se objevila všude, kde se lidstvo po Ozvěně zkázy pokusilo znovu něco postavit. Nejsou to zvířata ani nemoc. Jejich jediný trvalý rys je, že ničí to, co má smysl, tedy především lidi a lidskou práci.
+**Monstra** (鬼, *Oni*) se objevila všude, kde se lidstvo po Ozvěně zkázy pokusilo znovu něco postavit. Nejsou to zvířata ani nemoc. Jejich jediný trvalý rys je, že ničí to, co má smysl, tedy především lidi a lidskou práci.
 
 ---
 
@@ -489,34 +469,34 @@ Společné mají tři věci:
 
 - Objevují se tam, kde se buduje, ne v pustině.
 - Míří na význam, ne na kořist. Zabíjejí i tam, kde nemají co získat.
-- Po zabití zůstane v jejich těle **junkin**.
+- Po zabití zůstane v jejich těle **džunkin**.
 
 ---
 
 ## Odkud se berou
 
+Vznikají jako protiváha. Kdykoli je něčemu rychle a násilně přiřazen nový význam, objeví se vedle toho síla, která ten význam rozbíjí.
+
+Přehradíš potok a uděláš rybník. Rybník dává vodu a ryby. Brzy se v něm objeví něco, co topí lidi.
+
+Odtud regulace manipulace s džunkinem. Každý zásah do světa má cenu a platí ji někdo jiný než ten, kdo zasáhl.
+
 :::k3
 Monstra vznikají i z lidí.
 
-Člověk, který ztratí svůj význam, tedy místo, roli a důvod vstávat, se může změnit v monstrum.
+Člověk, který ztratí svůj význam, tedy místo, roli a důvod vstávat, se může změnit v monstrum. Nestává se to každému a nestane se to hned.
 
 Proti proměně neexistuje očkování ani test. Pohledem to nejde poznat a proměněný o sobě zpravidla neví, dokud proměna neskončí.
 :::
 
-:::k4
-Výzkum pracuje s monstrem jako s protiváhou. Kde se něčemu rychle přiřadí nový význam, vzniká vedle toho síla, která ten význam rozbíjí. Rybník postavený za jedno léto plodí monstrum spolehlivěji než vesnice rostoucí sto let.
-
-Odtud regulace manipulace s junkinem: povolení, kvóty a evidence každého zásahu.
-:::
-
 :::k7
-Junkin potřebuje význam, aby držel tvar. Člověk má dva zdroje významu.
+Džunkin potřebuje význam, aby držel tvar. Člověk má dva zdroje významu.
 
 **Ikigai** je vlastní, vnitřní, nalezený smysl bytí. Je spolehlivější, ale najde si ho málokdo a ztrácí se snadno.
 
 **Řád** je role přidělená společností. Drží slabším způsobem, zato ho lze zajistit každému bez ohledu na to, jestli si ho zaslouží.
 
-Shin Junkin proto vynucuje řád jako prevenci. Člověk bez místa v systému se může proměnit, a proměna neproběhne o samotě v poli, ale mezi ostatními.
+Šin Džunkin proto vynucuje řád jako prevenci. Člověk bez místa v systému se může proměnit, a proměna neproběhne o samotě v poli, ale mezi ostatními.
 :::`,
   },
   {
@@ -551,14 +531,14 @@ Schopnost dedukce, řeči, učení a používání nástrojů. Člověk se pova�
 
 ## Speciální vlastnost
 
-Písmeno pro vlastnost, která mění postup zásahu.
+Písmeno, kterým se předává to nejdůležitější.
 
-- **T** — toxické, šíří nebo využívá miasmu. Maska a filtr povinné.
+- **T** — toxické, šíří nebo využívá miasmu. Maska je povinná.
 - **X** — mnoho o něm nevíme
 
 ## Nebezpečnost — N1 až N10
 
-Souhrnné hodnocení zahrnující všechny předchozí údaje. Odhaduje pravděpodobnost usmrcení člověka.
+Souhrnné hodnocení zahrnující všechny předchozí údaje. Odhaduje pravděpodobnost, že střet skončí smrtí.
 
 ## Identifikační znak
 
@@ -579,41 +559,40 @@ Písmeno abecedy. Rozlišuje monstra se shodným kódem.
 
 V řeči se celý kód nepoužívá. Stačí poslední tři až čtyři znaky, tedy speciální vlastnost, nebezpečnost a identifikační znak: *N4O* jsou lidožrouti, *TN3C* je čichač, *N7K* jsou lišky.
 
-Síla a inteligence slouží k plánování zásahu, zbytek k jednání na místě.`,
+Síla a inteligence slouží k plánování. Zbytek je potřeba znát přímo v akci.`,
   },
   // ─── JUNKIN ────────────────────────────────────────────────────────────────
   {
     slug: "junkin",
-    title: "Junkin",
-    category: "Junkin",
+    title: "Džunkin",
+    category: "Džunkin",
     kaichi_required: 0,
     sort_order: 1,
-    content: `# Junkin
+    content: `# Džunkin
 
-**Junkin** (純金, *čisté zlato*) je látka, na které stála Zlatá generace a na které dodnes stojí veškerá technologie Shin Junkinu: energie, výroba potravin, medicína, zbraně, filtry.
+**Džunkin** (純金, *čisté zlato*) je látka, na které stála Zlatá generace a její technologický pokrok: energie, výroba potravin, medicína i zbraně.
 
 Veřejně známé je o něm trojí:
 
 - **Těžil se na Měsíci.** Přístup k té těžbě lidstvo ztratilo.
 - **Mění hmotu.** Promění věc v jinou věc bez práce a bez času. Postup se nazývá **transmutace**.
-- **Je ho málo.** Junkin se nekupuje, přiděluje se. Manipulace vyžaduje povolení, neoprávněné nakládání se trestá.
+- **Je ho málo.** Velké zásoby jsou na Měsíci, odkud se ale lidstvo stáhlo. Na Zemi je ho jen stopové množství, a je proto extrémně drahý.
 
-Ostatní údaje o junkinu podléhají stupňům poznání.
-
-:::k3
-Měsíc už není zdroj. Zdrojem jsou **monstra**.
-
-V těle každého zabitého monstra zůstane stopové množství junkinu. Je to jediný způsob, jak dnes lidstvo surovinu získává, a důvod, proč je lov organizovaný, financovaný a povinný.
-:::
+Ostatní údaje o džunkinu podléhají stupňům poznání.
 
 :::k4
-Junkin má dva stavy.
+Měsíc už není jediný zdroj. Sekundárním zdrojem jsou **monstra**.
 
-**Surový** je hmota podobná hornině. Je nestabilní a bez zásahu člověka tvoří v okolí monstra. Neuhlídaný nález se hlásí jako mimořádná událost a řeší se stejným postupem jako výskyt monstra.
+V těle každého zabitého monstra zůstane stopové množství džunkinu. Je to jediný způsob, jak dnes lidstvo surovinu získává, a důvod, proč je lov organizovaný, financovaný a povinný.
+:::
+
+:::k5
+Džunkin má dva stavy.
+
+**Surový** je hmota podobná hornině. Je nestabilní a zvyšuje šanci na výskyt monster. Neuhlídaný nález se hlásí jako mimořádná událost a řeší se stejným postupem jako výskyt monstra.
 
 **Rafinovaný** hmota není. Rituálním pečetěním se stabilizuje a teprve pak s ním lze pracovat.
 
-Mezi nálezem a zapečetěním je vždy okno, ve kterém se surovina chová jako hrozba. Zkrátit ho na nulu se dosud nepodařilo.
 :::`,
   },
 
@@ -628,54 +607,47 @@ Mezi nálezem a zapečetěním je vždy okno, ve kterém se surovina chová jako
 
 **Kruh** je zájmová skupina pěti studentů. Není omezená příslušností k jednotce, týmu ani specializaci: v jednom kruhu se běžně potkají lidé, kteří spolu jinak nemají nic společného.
 
-Kruh vede dospělý mentor. Účast je dobrovolná, ale očekává se.
+Některé kruhy mají mentora, některé se samoorganizují. 
 
 ---
 
-## Kuchi-Kuchi (くちくち)
+## Kuči-Kuči (くちくち)
 
 *J-popová kapela. Pouze dívčí obsazení.*
 
-Pět dívek ve třpytivých kostýmech. Jejich obrázek má doma každé malé dítě a za obdiv k nim se nestydí ani dospělí.
-
-J-pop je v Shin Junkinu řízen na státní úrovni jako nástroj na zvedání morálky a šíření správných postojů. Kuchi-Kuchi to neskrývají.
+Pět dívek ve třpytivých kostýmech. Jejich obrázek má doma spousta malých dětí a chtějí být jako ony. Za obdiv k nim se nestydí ani dospělí.
 
 ## Kaligrafie
 
 > **PÍSMO JE ŘÁD.**
 
-Kruh se učí kaligrafii jako disciplínu, ne jako umění. Správně provedený znak drží řád a chrání před monstry, špatně provedený je přitahuje.
-
-Odtud pravidlo opakované od první hodiny: psát cizí jména je studentům zakázáno. Jména mají moc a začátečník ji neuhlídá.
+Kruh se učí kaligrafii jako disciplínu. Správně provedený znak umí odrazovat monstra a chránit jedince i instituci, špatně provedený je přitahuje.
+Být v Kaligrafickém kruhu je proto velká čest a nejlepší student z kruhu smí psát ochranné pečetě. 
 
 ## Vědecký kruh
 
-*Mentor: Ibuki.*
+Založen s cílem obnovit nebo napodobit ztracenou technologii Zlaté generace. Svět je plný strojů, které nikdo neumí vyrobit nebo používat, protože všechny fungují na transmutaci hmoty pomocí džunkinu.
 
-Založen s cílem obnovit nebo napodobit ztracenou technologii Zlaté generace. Svět je plný strojů, které nikdo neumí vyrobit, používat ani nakrmit, protože všechny stály na junkinu.
-
-Kruh je nejdisciplinovanější ze všech. Nastupuje se, hlásí se reporty a Ibuki vyžaduje víc, než je nutné.
+Kruh je nejdisciplinovanější ze všech. Vede ho bývalý voják Ibuki. Nastupuje se, podávají se hlášení a Ibuki vyžaduje víc, než je nutné.
 
 ## Literární kruh
 
 *Mentor: Nakamura, školní Pečující.*
 
-Čte a píše. Hodně se mluví, píší se haiku, probírají se stará vyprávění, zejména příběh princezny Kaguji o Měsíci, smutku, opuštění a oběti.
+Čte a píše. Hodně se mluví, píší se haiku, probírají se stará vyprávění a historie tohoto světa. Literární kruh vede sewanin Nakamura, který je jedním ze strážců hlavních státních tajemství. 
 
 ## Sportovní kruh
 
-**赤野笑狐団**, *Akano Shōko-dan*, Smějící se lišky z Akana.
+**赤野笑狐団**, *Akano šóko-dan*, Smějící se lišky z Akana.
 
-Duely. Bokken, pásky přes čelo, přesná pravidla a hodně obřadnosti. Nejde o výkon, ale o souboj, o svědky a o to, kdo z něj vyjde jak.
+Duely. Bokken, pásky přes čelo, přesná pravidla a hodně obřadnosti. Sportovní kruh se věnuje řadě sportů, poslední dobou ale nejvíc rituálním soubojům mezi členy. 
 
 ## Rituální kruh
 
-Provádí rituály sloužící společnosti při svátcích, zahájeních a rozloučeních. Má vlastní obřadní úbory a vlastní hierarchii v čele s **hlavním rituálníkem**, kterého si volí.
+Provádí rituály sloužící společnosti při svátcích, zahájeních a rozloučeních. Má vlastní obřadní úbory a vlastní hierarchii v čele s **hlavním rituálníkem**, kterého si volí. Z tradičních důvodů se jedná čistě o mužský kruh.
 
 :::k6
-Obřady pro společnost platí, ale nejsou to celé.
-
-Rituální kruh se učí **transmutovat junkin**. Transmutace je rituál a tenhle kruh je jediné místo na Akademii, kde se ta dovednost předává.
+Kromě obřadů pro společnost se Rituální kruh učí **transmutovat džunkin**. Transmutace je rituál a na Akademii se jinde neučí. V celé zemi je takových míst jen několik.
 
 Absolvent má otevřenou kariérní cestu, která nevede přes lovectví a o které se studentům neříká.
 :::
@@ -684,17 +656,17 @@ Absolvent má otevřenou kariérní cestu, která nevede přes lovectví a o kte
 
 ## Oslava života
 
-Kruhy vystupují v pořadí: Rituální, Vědecký, Kaligrafický, Kuchi-Kuchi. Po vystoupeních následuje volná zábava. Nevystupují všechny kruhy, ale všechny mají večerní program.`,
+Kruhy vystupují v pořadí: Rituální, Vědecký, Kaligrafický, Kuči-Kuči. Po vystoupeních následuje volná zábava. Nevystupují všechny kruhy, ale všechny mají svůj večerní program.`,
   },
   {
     slug: "transmutace",
     title: "Transmutace",
-    category: "Junkin",
+    category: "Džunkin",
     kaichi_required: 0,
     sort_order: 2,
     content: `# Transmutace
 
-**Transmutace** promění věc v jinou věc bez práce, bez nástrojů a bez času. Ze dřeva ptačí budku. Je to jediná schopnost, kvůli které byla Zlatá generace možná, a jediný důvod, proč se junkin kdy těžil.
+**Transmutace** promění věc v jinou věc bez práce, bez nástrojů a bez času. Ze dřeva ptačí budku. Je to jediná schopnost, kvůli které byla Zlatá generace možná, a jediný důvod, proč se džunkin kdy těžil.
 
 ---
 
@@ -709,13 +681,13 @@ Transmutace není technický úkon, ale **rituál**: přesné pohyby, přesné p
 
 Proto ji nelze zautomatizovat a proto je transmutérů málo. Omezuje je výcvik, ne dostupnost suroviny.
 
-Na Akademii tu dovednost předává **Rituální kruh**. Navenek provádí obřady pro společnost. To platí a je to jen část pravdy.
+Na Akademii tu dovednost předává **Rituální kruh**. Navenek provádí jen obřady pro společnost.
 
-**Význam** je to, co drží junkin ve tvaru. Vzniká normálně a pomalu: čajovým obřadem, otevřením obchodu, domem, do kterého se někdo nastěhuje. Takovému ději se říká rituál a probíhá po celou historii sám. Transmutace je totéž provedené naráz.
+**Význam** je to, co drží džunkin ve tvaru. Vzniká normálně a pomalu: čajovým obřadem, otevřením obchodu, domem, do kterého se někdo nastěhuje. Takovému ději se říká rituál a probíhá po celou historii sám. Transmutace je totéž provedené naráz.
 
-**Pečeť** drží surový junkin stabilizovaný a použitelný. Je slabá a nezkušenému uživateli povolí. Junkin se pak vrátí do surového stavu uvnitř toho, kdo ho nesl, a udělá z něj monstrum.
+**Pečeť** drží surový džunkin stabilizovaný a použitelný. Je slabá a nezkušenému uživateli povolí. Džunkin se pak vrátí do surového stavu uvnitř toho, kdo ho nesl, a udělá z něj monstrum.
 
-Odtud přísnost předpisů. Amatér s junkinem není nebezpečný sobě.
+Předpisy jsou proto přísné: amatér s džunkinem ohrožuje všechny kolem.
 :::
 
 :::k7
@@ -725,39 +697,39 @@ Přirozený rituál je pomalý, takže protiváha zůstává malá a rozptýlen�
 
 **Monstra nejsou nepřítel zvenčí. Jsou to odpad naší vlastní výroby.**
 
-Svět nebyl nejdřív plný zázraků a potom plný monster proto, že by se změnil svět. Změnilo se, jak rychle do něj lidé sahali. Každý zázrak měl svůj stín a ten se někde zhmotnil.
+Monster přibylo, protože lidé začali svět měnit mnohem rychleji.
 
-Shin Junkin to ví a pokračuje v tom. Alternativou je zastavit se, což znamená zemřít pomaleji.
+Šin Džunkin to ví a pokračuje v tom. Zastavení transmutace by podle něj vedlo k pomalému zániku.
 :::`,
   },
   {
     slug: "tezba-a-rafinace",
     title: "Těžba a rafinace",
-    category: "Junkin",
+    category: "Džunkin",
     kaichi_required: 0,
     sort_order: 3,
     content: `# Těžba a rafinace
 
 ## Měsíční těžba
 
-Za Zlaté generace se junkin těžil na odvrácené straně Měsíce v objemech, které dnes nejdou popsat. Nikdo nehladověl, nikdo nestonal, jedenáct miliard lidí žilo lépe než dnes žije kdokoli.
+Za Zlaté generace se džunkin těžil na odvrácené straně Měsíce v objemech, které dnes nejdou popsat. Jedenácti miliardám lidí zajistila jídlo i zdraví.
 
-Ta těžba je pryč a její obnova je hlavním deklarovaným cílem státu.
+Těžba skončila a její obnova je hlavním deklarovaným cílem státu.
 
-Junkinu je v současnosti extrémně málo. Využívá se proto výhradně na projekty a cíle, které stát označí za zásadní.
+Džunkinu je v současnosti extrémně málo. Využívá se proto výhradně na projekty a cíle, které stát označí za zásadní.
 
 ---
 
 ## Nové zdroje
 
 :::k3
-Jedním ze současných zdrojů junkinu jsou **monstra**. V těle zabitého monstra zůstane stopové množství suroviny, a proto se monstra loví.
+Jedním ze současných zdrojů džunkinu jsou **monstra**. V těle zabitého monstra zůstane stopové množství suroviny, a proto se monstra loví.
 
 Součástí školních misí někdy bývá i dotáhnout tělo zpět, nejen zabít.
 
-Kvóta Ústředního loveckého řádu se odvozuje od toho, kolik suroviny lovci přinesou. Systém je uzavřený: lovci si na vybavení vydělávají tím, co ulovili. Čím horší rok, tím horší vybavení a tím horší další rok.
+Kvóta Ústředního loveckého řádu se odvozuje od toho, kolik suroviny lovci přinesou. Systém je uzavřený: lovci si na vybavení vydělávají tím, co ulovili. Po špatném roce mají horší vybavení a další rok uloví ještě méně.
 
-Rozebírat monstrum v terénu je zakázáno, protože surový junkin si bez pečeti najde v okolí tvar.
+Rozebírat monstrum v terénu je zakázáno, protože surový džunkin si bez pečeti najde v okolí tvar.
 :::
 
 ---
@@ -769,7 +741,7 @@ Rafinace probíhá rituálním pečetěním: soustavou pečetí a bariér zvaný
 
 Veřejnost si pod nosičem představuje stroj. Stroje se používají také.
 
-Většina rafinovaného junkinu v Shin Junkinu je ale zapečetěna do lidí. Nosič je člověk, který junkin drží ve svém těle a transmutuje jím tak dlouho, dokud pečeť vydrží.
+Většina rafinovaného džunkinu v Šin Džunkinu je ale zapečetěna do lidí. Nosič je člověk, který džunkin drží ve svém těle a transmutuje jím tak dlouho, dokud pečeť vydrží.
 
 Je to placená a dobrovolná práce. Nosiči nemají odznak ani titul a v evidenci jsou vedeni pod povoláním, které dělali předtím. Kolik jich je, databáze neuvádí.
 :::`,
@@ -784,7 +756,7 @@ Je to placená a dobrovolná práce. Nosiči nemají odznak ani titul a v eviden
     sort_order: 1,
     content: `# Svět před Zlatou generací
 
-Před rokem 2031 vypadal svět jinak, než si dnes kdokoli mladší padesáti let dokáže představit.
+Svět před rokem 2031 si nikdo z dnes žijících nepamatuje.
 
 ---
 
@@ -792,7 +764,7 @@ Před rokem 2031 vypadal svět jinak, než si dnes kdokoli mladší padesáti le
 
 Osm miliard lidí a stovky států. Zemědělská půda, na které rostlo jídlo ze země. Města bez hradeb, cesty bez doprovodu, moře splavná bez ozbrojené eskorty.
 
-Lidé se dožívali osmdesáti let a považovali to za málo.
+Lidé se dožívali kolem osmdesáti let.
 
 ---
 
@@ -808,7 +780,7 @@ Ke konci období se začaly objevovat obavy, že jich přibývá. Braly se jako 
 
 ## Co si z toho vzít
 
-Je to jediné období lidských dějin, kdy lidstvo nežilo v ohrožení a nevědělo o tom. Nedokázalo si toho vážit a nedokázalo to udržet, protože mu nikdo neřekl, jakou cenu má řád, dokud ho mělo.`,
+Lidé brali bezpečí jako samozřejmost. Cenu řádu poznali, až když o něj přišli.`,
   },
   {
     slug: "zlata-generace",
@@ -818,15 +790,15 @@ Je to jediné období lidských dějin, kdy lidstvo nežilo v ohrožení a nevě
     sort_order: 2,
     content: `# Zlatá generace
 
-**黄金世代**, *Kogane Sedai*. Roky 2031 až 2095. Nejlepší doba, jakou lidstvo zažilo.
+**黄金世代**, *Kogane sedai*. Roky 2031 až 2095. Nejlepší doba, jakou lidstvo zažilo.
 
 ---
 
 ## 2031
 
-Japonská národní společnost **豪華世界 (Gōkasekai), Luxusní svět** se dostává na odvrácenou stranu Měsíce a začíná tam těžit **純金 (Junkin), čisté zlato**.
+Japonská národní společnost **豪華世界 (Gókasekai), Luxusní svět** se dostává na odvrácenou stranu Měsíce a začíná tam těžit **純金 (Džunkin), čisté zlato**.
 
-Považuje to za znamení a sebe znovu za vyvolený národ. Zbytek světa to bere jako nesmysl, který je nutné tolerovat, protože junkin funguje.
+Považuje to za znamení a sebe znovu za vyvolený národ. Zbytek světa to bere jako nesmysl, který je nutné tolerovat, protože džunkin funguje.
 
 Funguje na všechno: levná energie, zvrácené ekologické škody, zpracování jídla a vody v jakémkoli množství. Těžbu a zpracování provázejí masivní rituály.
 
@@ -834,7 +806,7 @@ Funguje na všechno: levná energie, zvrácené ekologické škody, zpracování
 
 ## Co to udělalo
 
-Lidstvo odstranilo hlad, nemoci i chudobu. Jedenáct miliard lidí mělo kde bydlet, co jíst a co dělat. Nemocný člověk se uzdravil, starý člověk žil dál. Děti se rodily do světa, kde se nikdo nebál zítřka.
+Lidstvo odstranilo hlad, nemoci i chudobu. Jedenáct miliard lidí mělo kde bydlet, co jíst a co dělat. Nemocní se uzdravovali a staří žili o desítky let déle.
 
 Do roku 2095 žije na Zemi **dvacet pět miliard** lidí, nejen díky porodnosti, ale hlavně díky extrémnímu prodloužení života.
 
@@ -847,14 +819,14 @@ Do roku 2095 žije na Zemi **dvacet pět miliard** lidí, nejen díky porodnosti
 
 ## Proč na ní záleží dnes
 
-Obnovení Zlaté generace je deklarovaný cíl Shin Junkinu. Všechno ostatní se od něj odvozuje: lidstvo se na Měsíc vrátí, těžba začne znovu a to, co jsme měli, budeme mít zase. Tomuhle slouží každý příděl, každý program a každá mise.
+Obnovení Zlaté generace je deklarovaný cíl Šin Džunkinu. Všechno ostatní se od něj odvozuje: lidstvo se vrátí na Měsíc a obnoví těžbu. Tomu slouží příděly, státní programy i lovecké mise.
 
 Zpochybňování tohoto cíle se posuzuje jako podrývání státní politiky.
 
 :::k4
 Ne všichni tehdy věřili, že to vydrží.
 
-Existovaly skupiny, které kolaps očekávaly a připravovaly se na něj. Stavěly plavidla schopná dlouhodobé soběstačnosti **bez junkinu**: vlastní energie, vlastní voda, vlastní jídlo, žádná závislost na dodávkách odnikud.
+Existovaly skupiny, které kolaps očekávaly a připravovaly se na něj. Stavěly plavidla schopná dlouhodobé soběstačnosti **bez džunkinu**: s vlastní energií, vodou i jídlem.
 
 Za Zlaté generace se na ně hledělo jako na výstřelek. Po válce a Ozvěně zkázy zůstala jejich plavidla funkční a vznikl z nich dnešní **Meridián**.
 :::`,
@@ -869,7 +841,7 @@ Za Zlaté generace se na ně hledělo jako na výstřelek. Po válce a Ozvěně 
 
 ## Rozpad (2095–2100)
 
-Těžba junkinu začíná váznout a je zřejmé, že ho ubývá.
+Těžba džunkinu začíná váznout a je zřejmé, že ho ubývá.
 
 Ostatní mocnosti a korporace začínají bojovat o přístup ke zbývajícím měsíčním zásobám. První střety probíhají přímo na Měsíci a odtud se přesouvají na Zem.
 
@@ -879,7 +851,7 @@ Těžební zařízení tam podle dostupných záznamů stojí dál. Návrat na M
 
 Roztříštěnost zájmů oslabí systém ochrany před monstry i na Zemi a objevují se první vážné útoky a masakry.
 
-Společenské rozdíly, které byly v blahobytu neviditelné, se vyostří. Vyšší vrstvy hromadí junkin, na nižší se nedostává, přitom všechny technologie jsou na junkin stavěné.
+Společenské rozdíly, které byly v blahobytu neviditelné, se vyostří. Vyšší vrstvy hromadí džunkin, na nižší se nedostává, přitom všechny technologie jsou na džunkin stavěné.
 
 Propuká hladomor a s ním nepokoje. Svět se během pěti let rozdělí na „my" a „oni". Frakce bojují proti sobě a umírají miliony.
 
@@ -887,9 +859,7 @@ Propuká hladomor a s ním nepokoje. Svět se během pěti let rozdělí na „m
 
 ## Válka (2100–2101)
 
-**終焉世界大戦**, *Shūen Sekai Taisen*, Světová válka konce.
-
-Trvala něco přes rok. Bojovalo se výhradně mezi lidmi. Proti monstrům v té době nebojoval nikdo, protože nikdo neměl kapacitu.
+**Světová válka konce** trvala něco přes rok. Bojovalo se výhradně mezi lidmi. Na boj proti monstrům nikomu nezbývala kapacita.
 
 V roce 2101 sáhla jedna ze stran po konečném řešení a použila celý svůj atomový arzenál.
 
@@ -897,14 +867,14 @@ V roce 2101 sáhla jedna ze stran po konečném řešení a použila celý svůj
 
 ## Proč se tím rozbil svět
 
-Exploze zasáhly rozsáhlá úložiště junkinového odpadu v hlubokých vrtech. To spustilo řetězovou reakci v zemské kůře a tektonické desky se daly do pohybu.
+Exploze zasáhly rozsáhlá úložiště džunkinového odpadu v hlubokých vrtech. To spustilo řetězovou reakci v zemské kůře a tektonické desky se daly do pohybu.
 
-Válka tím fakticky skončila. Ne proto, že by někdo zvítězil, ale proto, že přestalo být kde a s kým bojovat.
+Válka tím fakticky skončila a nikdo v ní nezvítězil.
 
 :::k2
 Ta strana jsme byli my.
 
-Údery vypustili předchůdci Shin Junkinu. Pustina za mořem, kterou dnes nazýváme Okrajem a která je neobyvatelná dodnes, je taková proto, že jsme ji takovou udělali.
+Údery vypustili předchůdci Šin Džunkinu. Pustina za mořem, kterou dnes nazýváme Okrajem a která je neobyvatelná dodnes, je taková proto, že jsme ji takovou udělali.
 
 Odhady mrtvých se pohybují v miliardách a rozlišit oběti úderu od obětí toho, co následovalo, není možné.
 
@@ -921,13 +891,13 @@ Nemluví se o tom nahlas ani rádo, ale nezakrývá se to. Kdo dosáhl druhého 
     sort_order: 4,
     content: `# Ozvěna zkázy
 
-**亡響**, *Bōkyō*. Roky 2101 až 2111, během kterých se planeta přestavěla.
+Roky 2101 až 2111, během kterých se planeta přestavěla.
 
 ---
 
 ## Co se dělo
 
-Tektonické desky se pohybovaly rychlostí, pro kterou geologie neměla slovo.
+Tektonické desky se pohybovaly rychlostí, jakou geologie do té doby neznala.
 
 - Pohoří mizela a nová vznikala během týdnů.
 - Pouště se měnily v moře a oceány vysychaly.
@@ -955,9 +925,7 @@ Odhaduje se, že přežila zhruba jedna miliarda lidí, podobný počet jako v p
 
 ## Co přišlo s tím
 
-Svět se mohl začít stabilizovat. Místo toho se ukázalo, že všude, kde se lidé pokusili znovu něco postavit, se objevují **monstra**. Ne ojediněle, ale všude.
-
-Tím okamžikem přestala být otázka, jestli lidstvo přežilo katastrofu, a začala otázka, jestli přežije to, co po ní zbylo.`,
+Svět se mohl začít stabilizovat. Místo toho se ukázalo, že všude, kde se lidé pokusili znovu něco postavit, se objevují **monstra**.`,
   },
   {
     slug: "putujici-svetla",
@@ -967,7 +935,7 @@ Tím okamžikem přestala být otázka, jestli lidstvo přežilo katastrofu, a z
     sort_order: 5,
     content: `# Putující světla
 
-**巡灯**, *Juntō*. Devět let mezi zastavením desek a ustavením Shin Junkinu, ve kterých vzniklo lovectví.
+Devět let mezi zastavením pohybu tektonických desek a ustavením Šin Džunkinu, ve kterých vzniklo lovectví.
 
 ---
 
@@ -983,57 +951,51 @@ Po zkáze se stali klíčovými pro přežití populačních center. Bylo jich m
 
 Ti, kdo po zkáze chodili světem a chránili lidi.
 
-Nezůstávali v jednom centru. Přesouvali se mezi nimi, prorážali dopravní stezky a čistili nová místa, když bylo potřeba centrum přestěhovat. V kolektivní paměti zůstali jako postavy v šedivých cestovních pláštích, které přicházely ze tmy a zase do ní odcházely. Odtud jméno té doby.
+Přesouvali se mezi populačními centry, prorážali dopravní stezky a čistili nová místa, když bylo potřeba centrum přestěhovat. V kolektivní paměti zůstali jako postavy v cestovních pláštích, které přicházely ze tmy a zase do ní odcházely. Odtud jméno té doby.
 
-Protože každé centrum mělo jiné zákony, vznikl **lovecký kovenant**, tři věty, na které město přistoupilo, když chtělo ochranu:
+Protože každé centrum mělo jiné zákony, vznikl **lovecký kovenant**, tři pravidla, na které populační centrum přistoupilo, když chtělo ochranu lovců, kteří se začali organizovat:
 
 1. Lovec má povinnost zabíjet monstra a chránit lidi.
 2. Lovec má dveře otevřené.
 3. Lovce soudí jenom jiní lovci.
 
-Kovenant formálně zanikl se vznikem státu. Lovci se na něj odkazují dodnes a berou ho vážněji než zákoník, který ho nahradil.
+Kovenant formálně zanikl se vznikem státu, ale lovci se na něj odkazují dodnes a berou ho vážněji než zákoník, který ho nahradil.
 
 ---
 
-## Shidōsei a pravidlo trojic
+## Šidósei a pravidlo trojic
 
-Mladí lidé v populačních centrech skládali **Shidōsei**, přísahy vedení, vždy jeden učedník jednomu mentorovi. Když mentor rozhodl, stal se učedník čekatelem. Tak vznikla **druhá generace**.
+Mladí lidé v populačních centrech často chtěli následovat hrdiny, kteří je zachránili od monster, a skládali **Šidósei**, přísahy vedení, vždy jeden učedník jednomu mentorovi. Když mentor rozhodl, stal se učedník čekatelem. Tak vznikla **druhá generace**.
 
-Tehdy se zavedlo i **pravidlo trojic**. Vycvičit jednoho člověka k plné samostatnosti trvalo příliš dlouho a málokdo to unesl. Civilizace v troskách si nemohla dovolit čekat na nadlidi.
+Tehdy se zavedlo i **pravidlo trojic**. Vycvičit jednoho člověka k plné samostatnosti ve světě monster trvalo příliš dlouho a málokdo to unesl. Trojici šlo vycvičit rychleji.
 
-Jakmile se sešli tři čekatelé, posoudila se jejich vzájemná snesitelnost a stal se z nich tým. Mentor s nimi ještě nějakou dobu putoval, než jim udělil akreditaci.
+Jakmile se sešli tři čekatelé, posoudila se jejich kompatibilita a stal se z nich tým. Mentor s nimi ještě nějakou dobu putoval, než jim udělil akreditaci.
 
----
-
-## Precedens
-
-Na konci tohoto období došlo k události, ze které se dodnes odvozuje zákaz partnerského života a rodiny u lovců. Jméno ani průběh databáze neuvádí, podrobnosti podléhají pátému stupni poznání.
+**Šidósei** existuje dodnes, i když má menší váhu. V trojicích lovci pracují dál.
 
 :::k5
-**鷹**, *Taka*, lovec nulté generace.
+Důležitá část historie loveckého řádu se týká lovce jménem *Taka* z první generace. Zamiloval se do své učednice, venkovské dívky, a ta se proměnila v monstrum. 
 
-Ve vesnické dívce nenašel jen učednici, ale i lásku. Jeho milovanou postihl příšerný osud a proměnila se v monstrum.
+Taka odmítl následovat lovecký kovenant a zabít ji. Když tu povinnost splnili jiní, postavil se jim a v krutém souboji se v lidožravé monstrum proměnil i on. Než ho porazili, zmasakroval desítky lovců a vysoké desítky civilistů.
 
-Taka odmítl naplnit kovenant a zabít ji. Když tu povinnost splnili jiní, postavil se svým bratrům a ve vzdoru se proměnil v monstrum i on. Než ho porazili, zmasakroval několik lovců a desítky civilistů.
-
-Z toho dne pochází zákaz partnerského života a rodiny. Z počtu obětí pochází barva pláště: od té doby jsou rudé.
+Z toho dne pochází zákaz partnerského života a rodiny pro lovce i zákaz partnerství v **Šidósei**. Na památku obětí masakru nosí lovci sytě rudé pláště.
 :::`,
   },
   {
     slug: "ustaveni-shin-junkinu",
-    title: "Ustavení Shin Junkinu (2120–2143)",
+    title: "Ustavení Šin Džunkinu (2120–2143)",
     category: "Historie",
     kaichi_required: 0,
     sort_order: 6,
-    content: `# Ustavení Shin Junkinu
+    content: `# Ustavení Šin Džunkinu
 
 ## 2120
 
-**新純金 (Shin Junkin), Nový Junkin** vzniká jako federace populačních center, která sdílejí filozofii Zlaté generace: pokrok lidstva hnaný junkinem. Později se prohlásí velkostátem.
+**新純金 (Šin Džunkin), Nový Džunkin** vzniká jako federace populačních center, která sdílejí filozofii Zlaté generace: pokrok lidstva hnaný džunkinem. Později se prohlásí velkostátem.
 
-Shin Junkin odmítá tvrzení, že využívání junkinu byla chyba. Vinu klade na přílišnou individualizaci a sobectví, ne na látku samotnou. Cílem je obnovit přístup do vesmíru a k těžbě.
+Šin Džunkin odmítá tvrzení, že využívání džunkinu byla chyba. Vinu klade na přílišnou individualizaci a sobectví, ne na látku samotnou. Cílem je obnovit přístup do vesmíru a k těžbě.
 
-Základní princip: nikdo nemá hladovět, ale každý musí pracovat a dar junkinu nezneužívat.
+Základní princip: nikdo nemá hladovět, ale každý musí pracovat a dar džunkinu nezneužívat.
 
 ---
 
@@ -1041,17 +1003,17 @@ Základní princip: nikdo nemá hladovět, ale každý musí pracovat a dar junk
 
 Lidstvo se nedokázalo sjednotit. Zbyly tři velmoci:
 
-- **Shin Junkin**, bývalé Japonsko a okolní souostroví
+- **Šin Džunkin**, bývalé Japonsko a okolní souostroví
 - **Konfederace**, pobřežní státy bývalé Ameriky spojené obrněnými vlaky přes zamořený kontinent. Hlavní protivník.
-- **Pakt Europa**, izolacionisté, kteří tvrdě omezili užívání junkinu. Mají proto málo monster a zaostávají v technologii.
+- **Pakt Europa**, izolacionisté, kteří tvrdě omezili užívání džunkinu. Mají proto málo monster a zaostávají v technologii.
 
-Vedle nich dvě menší mocnosti bez velmocenského postavení: **Meridián**, putovní národ plovoucích ostrovů a spojených lodí, a **Země obrody**, mikrostáty na jihu Afriky a Ameriky, které junkin odvrhly a snaží se s monstry žít v souladu.
+Vedle nich dvě menší mocnosti bez velmocenského postavení: **Meridián**, putovní národ plovoucích ostrovů a spojených lodí, a **Země obrody**, mikrostáty na jihu Afriky a Ameriky, které džunkin odvrhly a snaží se s monstry žít v souladu.
 
 ---
 
 ## Lovecký řád
 
-Se vznikem státu se lovectví institucionalizovalo a vznikl **Ústřední lovecký řád** (中央猟士団, *Chūō Ryōshi-dan*), zkráceně **Ryōdan**.
+Se vznikem státu se lovectví institucionalizovalo a vznikl **Ústřední lovecký řád** (中央猟士団, *Čúó rjóši-dan*), zkráceně **Rjódan**.
 
 Lovecký kovenant formálně zanikl a nahradil ho **Lovecký zákoník**, komplexní soubor pravidel existence lovců ve státě.
 
@@ -1067,44 +1029,38 @@ Nultá generace lovců, tedy ti, kdo pamatují svět před válkou, dnes buď ne
   },
   {
     slug: "aokami",
-    title: "Aokami",
+    title: "Zkáza kraje Aokami (2138)",
     category: "Historie",
     kaichi_required: 0,
     sort_order: 7,
     content: `# Aokami
 
-**Aokami** (青神, *modré božstvo*) byl kraj v horách jádra Shin Junkinu. Údolí stranou hlavních tras, jedno z mála sídel, které přečkalo Světovou válku konce i Ozvěnu zkázy skoro beze změny. Zaniklo roku 2138.
+**Aokami** byl kraj v horách centrálního Šin Džunkinu. Údolí stranou hlavních tras, jedno z mála sídel, které přečkalo Světovou válku konce i Ozvěnu zkázy. 
 
 ---
 
 ## Co se stalo
 
-Kraj čelil přes rok sílícímu tlaku monster. Obyvatelé se stáhli do opevněných usedlostí a čekali na pomoc. Než armáda dorazila, bariéry padly a údolí obsadili lidožrouti.
+Kraj čelil sílícímu tlaku monster. Obyvatelé se stáhli do opevněných usedlostí a čekali na pomoc. Místo lovců přišla armáda, a to pozdě. Bariéry padly a údolí obsadili lidožrouti i jiná, horší monstra.
 
-Zásah skončil vyklizením kraje. Přeživší odešli do sběrných táborů, děti bez rodin do státní péče a část z nich na akademie projektu Akano3. Aokami se od té doby neosídluje a prostředky na obnovu se neuvolňují.
+Armádě se podařilo vlnu monster potlačit, ale ztráty na životech byly masivní. Přeživší odešli do sběrných uprchlických táborů, děti bez rodin do státní péče a část z nich na akademie projektu Akano3.
 
 ---
 
 ## Co si z toho vzít
 
-Aokami se uvádí jako doklad toho, že osídlení mimo dosah rychlé pomoci se udržet nedá, ať je jakkoli staré a zachovalé. Kraj, který přečkal konec světa, nepřečkal jedinou zimu poté, co k němu monstra našla cestu.
-
-:::k3
-V Aokami se proměnila část místních obyvatel. Kolik, se nezjišťuje.
-
-Kde je proměněný prokázán, uplatňuje se krevní karanténa: vypálení usedlosti i s příbuzenstvem. V Aokami se použila plošně a týkala se stovek lidí, které veřejná evidence vede jako nedohledané.
-:::
+Aokami se uvádí jako doklad toho, že osídlení mimo dosah rychlé pomoci se udržet nedá, ať je jakkoli staré a zachovalé. Kraj podlehl během jediné zimy.
 
 :::k4
-Rodiny z Aokami žádaly o Návrat pro proměněné příbuzné. Žádosti byly zamítnuty pro nedostatek kapacity.
+V Aokami se proměnila v monstra část místních obyvatel a je prokázáno, že tomu šlo zabránit. Sérum pro proměnu zpět do kraje nikdy nedorazilo. 
 :::
 
 :::revise6
-Zamítnuty byly proto, že Návrat neexistuje. Evidence žádostí i zdůvodnění kapacitou se vedou u všech takových případů, aby opatření působilo funkčně.
+Nedorazilo, protože to sérum neexistuje.
 :::
 
 :::k6
-V Aokami žil rod, jehož potomci se dokážou vlastní vůlí a při plném vědomí proměnit v lidožrouta.
+V Aokami žil rod, jehož potomci se dokážou vlastní vůlí a při plném vědomí proměnit v monstra.
 
 Rozhodnutí rod odstranit padlo dřív, než kraj napadla monstra. Jednání o přesunu i o výzkumu selhalo, rod odmítl údolí opustit. Zásah byl odložen, dokud útok monster neposkytl krytí pro plošné vypálení usedlostí. Dohledání jednotlivců převzala Stínová divize.
 
@@ -1112,24 +1068,22 @@ Poslední evidovaný nositel linie je nezletilý a je veden pod dohledem na Akan
 :::
 
 :::k7
-Rod se jmenuje Mikazuki (三日月).
+Nasycený lidožrout uvažuje lépe než člověk a ve všech aspektech je člověku nadřazený. Linie, která proměnu ovládá vůlí, je použitelná jako zbraň. Lidožrouti mají potenciál přemoci lidstvo a chovat ho jako chovná zvířata pro maso, zatímco převezmou kontrolu nad civilizací a světem. Cokoli, co zvedá šanci tohoto scénáře, musí být bez ohledů zničeno.
 
-Nasycený lidožrout uvažuje lépe než člověk. Linie, která proměnu ovládá vůlí, je použitelná jako zbraň i jako počátek populace schopné chovat lidi jako zdroj. Riziko se hodnotí bez ohledu na chování jednotlivých nositelů.
-
-Odklad zásahu do doby, kdy jej zaštítí vnější událost, je schválený postup pod označením řízená prodleva.
+Odklad zásahu do doby, kdy jej zaštítí vnější událost, je schválený postup.
 :::`,
   },
 
   // ─── SVĚT ──────────────────────────────────────────────────────────────────
   {
     slug: "shin-junkin",
-    title: "Shin Junkin",
+    title: "Šin Džunkin",
     category: "Svět",
     kaichi_required: 0,
     sort_order: 1,
-    content: `# Shin Junkin
+    content: `# Šin Džunkin
 
-**新純金**, Nový Junkin. Velkostát, ve kterém žijeme.
+**新純金**, Nový Džunkin. Velkostát, ve kterém žijeme.
 
 ---
 
@@ -1141,15 +1095,13 @@ Je to nejlepší místo k životu, jaké v Oceánii je. Kdokoli odjinud sem chce
 
 ---
 
-## Co Shin Junkin tvrdí
+## Co Šin Džunkin tvrdí
 
-Že junkin nebyl chyba.
-
-Katastrofu podle státní doktríny nezpůsobila látka ani její těžba, ale přílišná individualizace a sobectví lidstva. Lidé si brali, nedávali a nikdo je nedržel v řádu.
+Podle státní doktríny katastrofu nezpůsobil džunkin ani jeho těžba, ale přílišná individualizace a sobectví lidstva.
 
 Z toho plynou dvě věty, které zazní při každé oficiální příležitosti:
 
-> *Nikdo nemá hladovět. Každý musí pracovat a dar junkinu nezneužívat.*
+> *Nikdo nemá hladovět. Každý musí pracovat a dar džunkinu nezneužívat.*
 
 Cílem státu je obnovit přístup do vesmíru a k těžbě. Všechno ostatní je prostředek.
 
@@ -1157,13 +1109,13 @@ Cílem státu je obnovit přístup do vesmíru a k těžbě. Všechno ostatní j
 
 ## Sebevědomí
 
-Shin Junkin je o své nadřazenosti a pravdě přesvědčen a považuje to za zjištěný fakt, ne za názor. Toto přesvědčení je oficiální a veřejné.
+Šin Džunkin oficiálně a veřejně prohlašuje svou nadřazenost za zjištěný fakt.
 
 ---
 
 ## Monstra
 
-Shin Junkin považuje monstra za šintoistické bytosti. Neodpovídají přesně příběhům, které se o nich po staletí vyprávěly, ale nikdo zde nepochybuje, že jde o totéž.
+Šin Džunkin považuje monstra za šintoistické bytosti, 鬼 (*Oni*) a jim podobné. Neodpovídají přesně příběhům, které se o nich po staletí vyprávěly, ale nikdo zde nepochybuje, že jde o totéž.
 
 Je to jediné místo, kde stát připouští, že něčemu nerozumí zcela.`,
   },
@@ -1175,12 +1127,12 @@ Je to jediné místo, kde stát připouští, že něčemu nerozumí zcela.`,
     sort_order: 2,
     content: `# Regiony Oceánie
 
-Území pod vlivem Shin Junkinu, která nejsou Shin Junkin. Všechna tři dodávají suroviny, pracovní sílu a vojáky. Všechna tři dostávají ochranu a příděly.
+Území pod vlivem Šin Džunkinu, která nejsou Šin Džunkin. Všechna tři dodávají suroviny, pracovní sílu a vojáky. Všechna tři dostávají ochranu a příděly.
 
 :::karta Jižní provincie
 Bývalé Filipíny, Tchaj-wan, Indonésie a Guinea.
 
-Mikrostáty vojensky podrobené Shin Junkinu. Formálně mají vlastní správu, fakticky dodávají, co se po nich chce.
+Mikrostáty vojensky podrobené Šin Džunkinu. Formálně mají vlastní správu, fakticky dodávají, co se po nich chce.
 
 **Život:** snesitelný
 
@@ -1209,7 +1161,7 @@ Velké pevniny jsou poseté monstry a obyvatelné jen stěží. Na Čínu navíc
 
 ---
 
-Zda je ta výměna spravedlivá, není otázka, která by se veřejně kladla.`,
+Veřejně se o téhle výměně nediskutuje.`,
   },
   {
     slug: "ostatni-mocnosti",
@@ -1222,17 +1174,17 @@ Zda je ta výměna spravedlivá, není otázka, která by se veřejně kladla.`,
 Po válce zbyly tři velmoci. Vedle nich existují dvě menší mocnosti bez velmocenského postavení.
 
 :::karta Konfederace
-*Velmoc. Hlavní protivník Shin Junkinu.*
+*Velmoc. Hlavní protivník Šin Džunkinu.*
 
 Několik pobřežních států bývalé Ameriky, propojených obrněnými vlaky, které projíždějí vybombardovaným a monstry zaplněným vnitrozemím.
 
-Stojí na individualismu, tedy na přesvědčení, že jednotlivec je víc než celek. Z pohledu Shin Junkinu je to přesně ta chyba, která svět zabila, zopakovaná znovu a vědomě.
+Stojí na individualismu, tedy na přesvědčení, že jednotlivec je víc než celek. Podle Šin Džunkinu právě tenhle přístup zničil svět.
 :::
 
 :::karta Pakt Europa
 *Velmoc. Izolacionisté.*
 
-Odstřihli se od světa a velmi přísně omezili užívání junkinu. Monstra u nich proto skoro nejsou, zaplatili za to však technologickým zaostáváním, které dohnat nedokážou.
+Odstřihli se od světa a velmi přísně omezili užívání džunkinu. Monstra u nich proto skoro nejsou, zaplatili za to však technologickým zaostáváním, které dohnat nedokážou.
 :::
 
 :::karta Meridián
@@ -1240,15 +1192,15 @@ Odstřihli se od světa a velmi přísně omezili užívání junkinu. Monstra u
 
 Putovní národ. Plovoucí ostrovy a spojené lodě křižující Pacifik a Atlantik, živí se vytahováním technologií a paliva ze strojů na dně oceánů.
 
-Pokusili se usadit v Austrálii. Shin Junkin je zničil, protože to bylo příliš blízko. Meridián přijímá uprchlíky a vyhnance odkudkoli.
+Pokusili se usadit v Austrálii. Šin Džunkin je zničil, protože to bylo příliš blízko. Meridián přijímá uprchlíky a vyhnance odkudkoli.
 :::
 
 :::karta Země obrody
 *Menší mocnost. Mikrostáty.*
 
-Na jihu Afriky a Ameriky. Junkin odvrhly úplně a snaží se s monstry žít v souladu.
+Na jihu Afriky a Ameriky. Džunkin odvrhly úplně a snaží se s monstry žít v souladu.
 
-Obyvatelé Shin Junkinu o nich buď nevědí, nebo se jejich naivitě smějí.
+Obyvatelé Šin Džunkinu o nich buď nevědí, nebo se jejich naivitě smějí.
 :::
 
 ---
@@ -1265,7 +1217,7 @@ V Paktu Europa, Konfederaci a Zemích obrody žijí prakticky jen lidé **Cizíh
     sort_order: 4,
     content: `# Původ
 
-Shin Junkin rozlišuje obyvatele podle **původu**, tedy podle toho, odkud pochází jejich rodina a jaký mají vztah ke státu.
+Šin Džunkin rozlišuje obyvatele podle **původu**, tedy podle toho, odkud pochází jejich rodina a jaký mají vztah ke státu.
 
 Původ je zapsaný v evidenci, nosí se viditelně a promítá se do toho, kam až se člověk dostane, do studia i do zaměstnání.
 
@@ -1275,9 +1227,9 @@ Původ je zapsaný v evidenci, nosí se viditelně a promítá se do toho, kam a
 
 ## Místní
 
-Pocházejí ze Shin Junkinu a žijí v něm. Cokoli dělají pro stát, dělají pro sebe. Jejich rodiny tu byly před válkou a budou tu po ní.
+Pocházejí ze Šin Džunkinu a žijí v něm. Práci pro stát berou jako práci pro sebe. Jejich rodiny tu žily už před válkou.
 
-Místní častěji používají japonské názvy pro věci: většina prvků světa má vedle běžného označení i vznešenější japonské. Čišiki. Shidōsei. Ryōdan. Je to zvyk, ne předpis, a je poznat.
+Místní častěji používají japonské názvy pro věci: většina prvků světa má vedle běžného označení i vznešenější japonské. Čišiki. Šidósei. Rjódan. Předpis to není, jen zvyk.
 
 Častěji se také odkazují na dobu před válkou, na Zlatou generaci a na Japonsko.
 
@@ -1287,7 +1239,7 @@ Místní častěji používají japonské názvy pro věci: většina prvků sv�
 
 Pocházejí odjinud z Oceánie: z Jižních provincií, Nového pásma nebo Okraje.
 
-Co dělají pro stát, dělají spíš pro ty, kdo si žijí v bohatství a bezpečí v Shin Junkinu. Sami z toho blahobytu dostávají výrazně méně.
+Co dělají pro stát, dělají spíš pro ty, kdo si žijí v bohatství a bezpečí v Šin Džunkinu. Sami z toho blahobytu dostávají výrazně méně.
 
 Geneticky ani vzhledem je od Místních rozlišit nejde. Za Zlaté generace se lidstvo promíchalo natolik, že barva ani rysy dnes o původu neříkají nic. Rozdíl je ve skutečném původu a ve vztahu ke kraji.
 
@@ -1309,7 +1261,7 @@ Hlavní rozdíl oproti předchozím dvěma: je to na nich vidět.`,
     sort_order: 2,
     content: `# Řád, význam a role
 
-Základní společenská doktrína Shin Junkinu. Vyučuje se od základní školy.
+Základní společenská doktrína Šin Džunkinu. Vyučuje se od základní školy.
 
 > *Každý má své místo. Místo je povinnost. Povinnost je ochrana.*
 
@@ -1321,17 +1273,15 @@ Základní společenská doktrína Shin Junkinu. Vyučuje se od základní škol
 
 Každý má přidělenou nebo zvolenou roli: v rodině, v týmu, v jednotce, v odboru, v zaměstnání. Role je soubor konkrétních povinností, s jejichž splněním někdo jiný počítá.
 
-Změnit roli lze, ale je to formální úkon. Nikdo v Shin Junkinu nezůstává mezi rolemi dlouho a stát to nedovolí.
+Změnit roli lze, ale je to formální úkon. Nikdo v Šin Džunkinu nezůstává mezi rolemi dlouho a stát to nedovolí.
 
 ---
 
 ## Proč se dbá na to, aby nikdo nezůstal bez místa
 
-Ztráta role je víc než sociální problém.
+Člověk bez práce a postavení je nebezpečný pro okolí, a stát ho proto nenechá bez pomoci.
 
-Člověk, který přijde o práci, postavení a důvod vstávat, není ponechán osudu. Prázdné místo v řádu je nebezpečné pro okolí.
-
-Systém podpory, přeřazení a nucené práce, který cizincům připadá tvrdý, existuje právě proto. Je opatřením proti tomu, co po pádu přichází.
+Slouží k tomu systém podpory, přeřazení a nucené práce. Cizincům připadá tvrdý.
 
 ---
 
@@ -1374,12 +1324,12 @@ Zajišťuje, že subjekt nemůže lhát. Neumí číst myšlenky, zjistit nepolo
 
 ## Proč se nepoužívá častěji
 
-Jedna dávka odpovídá jedné otázce a dávek je málo. Zkoušky se plánují, otázky se volí předem a promarněná otázka se nevrací.
+Jedna dávka odpovídá jedné otázce a dávek je málo. Zkoušky se plánují, otázky se volí předem a promarněnou otázku nelze opakovat.
 
 :::k3
 Látkou je **miasma**. Neurotoxický účinek krátkodobě otupí mysl a subjekt se stane vnímavějším a méně schopným klamu.
 
-Každá zkouška je tedy zároveň dávkou jedu. Kdo chodí na zkoušky často, nese to na sobě.
+Každá zkouška je tedy zároveň dávkou jedu a na lidech, kteří je podstupují často, je to vidět.
 :::
 
 :::k7
@@ -1404,7 +1354,7 @@ Studenti Akademie zkouškám běžně nepodléhají. Setkají se s nimi až jako
     sort_order: 3,
     content: `# Ústřední lovecký řád
 
-**中央猟士団**, *Chūō Ryōshi-dan*. V běžné řeči **Ryōdan**.
+**中央猟士団**, *Čúó rjóši-dan*. V běžné řeči **Rjódan**.
 
 ---
 
@@ -1420,21 +1370,21 @@ Soudní pravomoc plyne přímo z kovenantu: lovce soudí jenom jiní lovci. Zůs
 
 ## Jak rozhoduje
 
-Ryōdan funguje demokraticky a každý lovec má jeden hlas. Většinu rozhodnutí dělá volený **Nejvyšší koncil**, který zasedá stále.
+Rjódan funguje demokraticky a každý lovec má jeden hlas. Většinu rozhodnutí dělá volený **Nejvyšší koncil**, který zasedá stále.
 
-Být lovcem je zároveň nejbližší postavení k občanským právům v jejich starém smyslu, jaké lze v Shin Junkinu získat.
+Být lovcem je zároveň nejbližší postavení k občanským právům v jejich starém smyslu, jaké lze v Šin Džunkinu získat.
 
 ---
 
-## Ryōdan a stát
+## Rjódan a stát
 
-Ryōdan má monopol na lov monster. Je to jediná organizace ve státě, bez které se stát neobejde a kterou zároveň neřídí.
+Rjódan má monopol na lov monster. Je to jediná organizace ve státě, bez které se stát neobejde a kterou zároveň neřídí.
 
 Stát si drží kontrolu třemi způsoby a nezakrývá to:
 
 - **Rozpočet.** Lovci jsou závislí na státním financování rent i provozu.
 - **Politický dohled.** Velké operace musí formálně schválit státní rada, často až zpětně. Rada má vyhrazená místa v koncilu.
-- **Armáda.** Existuje mimo jiné proto, aby Ryōdan nebyl jedinou ozbrojenou silou s privilegii.
+- **Armáda.** Existuje mimo jiné proto, aby Rjódan nebyl jedinou ozbrojenou silou s privilegii.
 
 Napětí mezi řádem a státem je trvalé, oboustranně uznávané a záměrné.`,
   },
@@ -1465,9 +1415,9 @@ Vznikl s nimi lovecký kovenant. Válku si pamatují, dobu před ní ne: byli te
 :::
 
 :::karta Druhá generace
-Učedníci první generace přes Shidōsei a poté všichni, kdo se stali lovci po ustavení Shin Junkinu v roce 2120.
+Učedníci první generace přes Šidósei a poté všichni, kdo se stali lovci po ustavení Šin Džunkinu v roce 2120.
 
-První generace, která lovectví nevynalezla, ale zdědila. Vyrostla v hotové instituci s licencemi, zákoníkem a rozpočtem.
+Lovectví převzali jako hotovou instituci s licencemi, zákoníkem a rozpočtem.
 
 **Dnes:** pětadvacet až padesát, tvoří většinu činných lovců.
 :::
@@ -1475,7 +1425,7 @@ První generace, která lovectví nevynalezla, ale zdědila. Vyrostla v hotové 
 :::karta Třetí generace
 Studenti projektu Akano.
 
-První generace, která se lovcem nestává tím, že by ji někdo našel a vzal si ji k sobě, ale tím, že projde školou. Jak to lovectví změní, se teprve ukáže.
+První generace, která se k lovectví dostává přes školu.
 
 **Dnes:** patnáct až devatenáct.
 :::`,
@@ -1488,7 +1438,7 @@ První generace, která se lovcem nestává tím, že by ji někdo našel a vzal
     sort_order: 5,
     content: `# Divize
 
-Ryōdan se dělí na divize podle toho, proti čemu jeho lovci stojí.
+Rjódan se dělí na divize podle toho, proti čemu jeho lovci stojí.
 
 :::karta Lovci
 Základní a nejpočetnější divize. Fyzická monstra, fyzický terén, fyzický střet.
@@ -1507,9 +1457,9 @@ Trojice specializované na informační prostor. Ne každé monstrum má tělo a
 :::
 
 :::k5
-**Stínová divize.** Třetí divize Ryōdanu. Loví lidi.
+**Stínová divize.** Třetí divize Rjódanu. Loví lidi.
 
-Slouží k ní nejčastěji lovci, kterým se rozpadla trojice a kteří nechtějí přejít na úřední ani výukové místo. Chtějí lovit dál a tohle je práce, která zbývá.
+Slouží k ní nejčastěji lovci, kterým se rozpadla trojice a kteří nechtějí přejít na úřední ani výukové místo. Chtějí lovit dál.
 :::
 
 :::k6
@@ -1536,7 +1486,7 @@ Přidělení ke Stínům se nenabízí každému. Lovec, který ke Stínům odej
 
 ## Odkud je napětí
 
-Z privilegií. Lovec stojí nad běžným zákonem, má doživotní rentu a soudí ho jen jeho vlastní lidé. Voják nemá nic z toho a dělá práci, ve které se také umírá.
+Důvodem jsou privilegia. Lovec stojí nad běžným zákonem, má doživotní rentu a soudí ho jen jeho vlastní lidé. Voják nic z toho nemá, i když ve službě také riskuje život.
 
 - Vojáci vidí v lovcích elitu a zároveň jim závidí postavení.
 - Lovci považují armádu za nutnou, ale méněcennou sílu.
@@ -1547,7 +1497,7 @@ Střety mezi oběma složkami se dějí, nejčastěji proto, že na tutéž situ
 
 ## K čemu to je dobré
 
-Armáda je přiznaně tím, kdo drží lovce v mezích. Bez ní by byl Ryōdan jedinou ozbrojenou silou s výsadami, což stát nepřipustí.
+Armáda je přiznaně tím, kdo drží lovce v mezích. Bez ní by byl Rjódan jedinou ozbrojenou silou s výsadami, což stát nepřipustí.
 
 Stát obě složky záměrně drží v rovnováze: podporuje spolupráci a zároveň využívá jejich rivalitu jako kontrolní mechanismus.
 
@@ -1557,7 +1507,7 @@ Stát obě složky záměrně drží v rovnováze: podporuje spolupráci a záro
 
 Lovci, kterým se rozpadla trojice, zpravidla odcházejí do armády. V armádě proto slouží nezanedbatelný počet bývalých lovců, kteří mají mezi lovci dál kamarády.
 
-Právě oni drží vztah obou složek v mezích, ve kterých se dá pracovat.`,
+Díky nim spolu obě složky dokážou spolupracovat.`,
   },
 ]
 

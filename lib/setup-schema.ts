@@ -1,5 +1,5 @@
 import { sql } from "@/lib/db"
-import { renameKaichi } from "@/lib/cisiki"
+import { REVISION, reviseArticle, type ArticleText } from "@/lib/knihovna-revize"
 
 // Sloupce pro obsazení běhu, které přibyly po první migraci. Doplní se samy
 // při prvním dotazu (a taky v /api/admin/migrate), aby nová verze fungovala
@@ -29,13 +29,7 @@ export function ensureSetupColumns(): Promise<void> {
         sql`CREATE UNIQUE INDEX IF NOT EXISTS runs_one_test ON runs (is_test) WHERE is_test`,
       ])
     }
-    // Články knihovny jsou v databázi, na nový název (lib/cisiki.ts) se přepíšou tady.
-    if (has("wiki_articles", "title")) {
-      const old = await sql`SELECT id, title, content FROM wiki_articles WHERE title ~ 'Kaichi|KAICHI' OR content ~ 'Kaichi|KAICHI|階知'`
-      for (const a of old) {
-        await sql`UPDATE wiki_articles SET title = ${renameKaichi(a.title)}, content = ${renameKaichi(a.content)} WHERE id = ${a.id} AND content = ${a.content}`
-      }
-    }
+    if (has("wiki_articles", "title")) await reviseLibrary()
     await ensureRunKeys()
     // Pravidla obsazení (lib/assignment-rules.ts) platí ve všech bězích, proto bez run_id.
     await sql`
@@ -103,4 +97,19 @@ async function ensureRunKeys(): Promise<void> {
     INSERT INTO game_config (run_id, lesson_window_active, lesson_window_end)
     SELECT id, false, null FROM runs WHERE id NOT IN (SELECT run_id FROM game_config)
   `
+}
+
+// Jednorázové úpravy obsahu, které už v databázi proběhly.
+async function reviseLibrary(): Promise<void> {
+  await sql`CREATE TABLE IF NOT EXISTS content_revisions (name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`
+  const [done] = await sql`SELECT 1 FROM content_revisions WHERE name = ${REVISION}`
+  if (done) return
+  const rows = await sql`SELECT id, slug, title, content, category FROM wiki_articles`
+  await sql.transaction([
+    ...rows.map(r => {
+      const a = reviseArticle(r as unknown as ArticleText)
+      return sql`UPDATE wiki_articles SET title = ${a.title}, content = ${a.content}, category = ${a.category} WHERE id = ${r.id} AND content = ${r.content}`
+    }),
+    sql`INSERT INTO content_revisions (name) VALUES (${REVISION}) ON CONFLICT DO NOTHING`,
+  ])
 }

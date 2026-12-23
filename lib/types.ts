@@ -2,7 +2,7 @@ import type { CSSProperties, ComponentType } from "react"
 
 export type Role = "gm" | "teacher" | "ruze" | "student" | "display" | "library"
 export type Specialization = "combat" | "tactical" | "support"
-// Původ podle evidence Shin Junkinu (článek knihovny „Původ“)
+// Původ podle evidence Šin Džunkinu (článek knihovny „Původ“)
 export type Origin = "mistni" | "pribuzni" | "cizi"
 export type Triplet = "A" | "B"
 export type ActionType =

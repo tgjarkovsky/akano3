@@ -109,7 +109,7 @@ export function WikiAdminPanel() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               <div>
-                <label style={labelStyle}>VYŽADUJE čišiki</label>
+                <label style={labelStyle}>VYŽADUJE ČIŠIKI</label>
                 <select
                   value={form.kaichiRequired}
                   onChange={e => setForm(f => ({ ...f, kaichiRequired: Number(e.target.value) }))}

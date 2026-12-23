@@ -13,7 +13,7 @@ export const CLUSTER_CENTERS: Record<string, { x: number; y: number }> = {
   "Svět":             { x: 170, y: 670 },
   "Řád a společnost": { x: 350, y: 1040 },
   "Monstra":          { x: 930, y: 1040 },
-  "Junkin":           { x: 980, y: 620 },
+  "Džunkin":          { x: 980, y: 620 },
 }
 const FALLBACK_CENTER = { x: 600, y: 600 }
 const HULL_PADDING = 34

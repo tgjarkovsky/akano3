@@ -29,7 +29,7 @@ export function LibraryView() {
         <h1 style={{ fontSize:"1.3rem", fontWeight:700, color:"var(--c-text)", margin:0 }}>Knihovna</h1>
         <div style={{ flex:1 }} />
         <label style={{ display:"flex", alignItems:"center", gap:8, fontSize:"0.75rem", letterSpacing:"0.08em", color:"var(--c-text-muted)" }}>
-          čišiki
+          ČIŠIKI
           <select
             value={kaichi}
             onChange={e => changeKaichi(Number(e.target.value))}
