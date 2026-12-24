@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Oswald, Spectral, Space_Mono, Rock_Salt, Inria_Serif, Inknut_Antiqua } from "next/font/google";
+import { Oswald, Spectral, Space_Mono, Inria_Serif, Inknut_Antiqua } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import "./hra.css";
 import { Providers } from "./providers"
 
-// Akano3 DS type system: Oswald display · Spectral body serif · Space Mono meta · Rock Salt brush
+// Příprava a odkrytá Růže: Oswald display · Spectral body serif · Space Mono meta
 const oswald = Oswald({
   variable: "--font-display",
   subsets: ["latin", "latin-ext"],
@@ -21,12 +21,6 @@ const spaceMono = Space_Mono({
   variable: "--font-mono",
   weight: ["400", "700"],
   subsets: ["latin", "latin-ext"],
-});
-
-const rockSalt = Rock_Salt({
-  variable: "--font-brush",
-  weight: ["400"],
-  subsets: ["latin"], // Rock Salt: no latin-ext; brush accent only, no Czech running copy
 });
 
 // Písma vizuálního manuálu (docs/vizualni-manual.md): přihláška, spis a herní obrazovky.
@@ -57,7 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="cs"
-      className={`${oswald.variable} ${spectral.variable} ${spaceMono.variable} ${rockSalt.variable} ${inria.variable} ${inknut.variable} h-full antialiased`}
+      className={`${oswald.variable} ${spectral.variable} ${spaceMono.variable} ${inria.variable} ${inknut.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Providers>{children}</Providers>

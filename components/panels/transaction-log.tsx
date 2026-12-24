@@ -16,7 +16,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { downloadText } from "@/lib/download"
-import { fakeTeacher, hashId } from "@/lib/ruze-mask"
+import { fakeTeacher, hashId, shownSourceId, shownSourceRole } from "@/lib/ruze-mask"
 import { buildReversal, isReversal, isReversed, shownNote } from "@/lib/point-resolution"
 import type { ActionType, PointEntry, Role } from "@/lib/types"
 
@@ -54,16 +54,18 @@ export function TransactionLog({
 
   const filtered = useMemo(() => {
     let rows = [...pointLog]
-    if (filterRole)   rows = rows.filter(e => e.sourceRole === filterRole)
+    // Učitel hledá jen v tom, co v tabulce vidí, jinak by filtr nebo hledání Růži prozradily. GM najde i pravé jméno.
+    if (filterRole)   rows = rows.filter(e => (isGM ? e.sourceRole : shownSourceRole(e)) === filterRole)
     if (filterAction) rows = rows.filter(e => e.actionType === filterAction)
     if (filterTeam)   rows = rows.filter(e => e.resolvedTeamIds.includes(filterTeam))
     if (search)       rows = rows.filter(e =>
       (e.note ?? "").toLowerCase().includes(search.toLowerCase()) ||
-      getCharName(e.sourceCharacterId).toLowerCase().includes(search.toLowerCase())
+      getCharName(shownSourceId(e)).toLowerCase().includes(search.toLowerCase()) ||
+      (isGM && getCharName(e.sourceCharacterId).toLowerCase().includes(search.toLowerCase()))
     )
     if (maxRows) rows = rows.slice(0, maxRows)
     return rows
-  }, [pointLog, filterRole, filterAction, filterTeam, search, maxRows])
+  }, [pointLog, filterRole, filterAction, filterTeam, search, maxRows, isGM])
 
   const handleExport = () => {
     const header = "Čas,Kdo,Role,Typ,Cíl,Týmy,Body,Poznámka"
@@ -93,7 +95,7 @@ export function TransactionLog({
             <SelectTrigger aria-label="Role"><SelectValue>{(v: string) => v ? ROLE_LABELS[v as Role] : "Role"}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="">Všechny role</SelectItem>
-              {(["gm","teacher","ruze","student"] as const).map(r => <SelectItem key={r} value={r}>{ROLE_LABELS[r]}</SelectItem>)}
+              {(["gm","teacher","ruze","student"] as const).filter(r => isGM || r !== "ruze").map(r => <SelectItem key={r} value={r}>{ROLE_LABELS[r]}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={filterAction} onValueChange={(v) => setFilterAction(v ?? "")}>

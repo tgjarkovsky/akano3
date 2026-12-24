@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { useGame } from "@/lib/game-context"
 import { CIRCLES, TEAMS, UNITS } from "@/lib/data"
-import { RoleBadge, KaichiBadge, SpecBadge } from "@/components/shared/badges"
+import { KaichiBadge, SpecBadge } from "@/components/shared/badges"
 import { TeamIcon } from "@/components/shared/team-icon"
 
 export function PeoplePanel() {
@@ -46,7 +46,7 @@ export function PeoplePanel() {
         <Table className="hra-table">
           <TableHeader>
             <TableRow>
-              {["Jméno","Role","Tým","Jednotka","Kruhy","Specializace","Čišiki"].map(h => <TableHead key={h}>{h}</TableHead>)}
+              {["Jméno","Tým","Jednotka","Kruhy","Specializace","Čišiki"].map(h => <TableHead key={h}>{h}</TableHead>)}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -57,7 +57,6 @@ export function PeoplePanel() {
               return (
                 <TableRow key={c.id}>
                   <TableCell><b>{c.name}</b></TableCell>
-                  <TableCell><RoleBadge role={c.role} /></TableCell>
                   <TableCell>{team ? <span className="hra-team"><TeamIcon teamId={team.id} /> {team.name}</span> : "–"}</TableCell>
                   <TableCell>{unit?.name ?? "–"}</TableCell>
                   <TableCell className="hra-wrap">{circles.length > 0 ? circles.map(ci => ci.name).join(", ") : "–"}</TableCell>

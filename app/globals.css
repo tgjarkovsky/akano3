@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Tmavý režim aplikace nemá. Varianta zůstává, aby se třídy dark: v components/ui
+   nezapínaly podle nastavení systému. */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -46,11 +48,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  /* Akano3 DS fonts: Spectral body serif, Oswald display, Space Mono meta, Rock Salt brush */
+  /* Akano3 DS fonts: Spectral body serif, Oswald display, Space Mono meta */
   --font-mono: var(--font-mono);
   --font-heading: var(--font-display);
   --font-display: var(--font-display);
-  --font-brush: var(--font-brush);
   /* Akano3 DS screen-print shadows — hard, warm-dark, offset (no blur) */
   --shadow-print-sm: 2px 2px 0 rgba(20,18,16,0.16);
   --shadow-print-md: 4px 4px 0 rgba(20,18,16,0.20);
@@ -116,69 +117,6 @@
   --sidebar-ring:           #E0B080;
 }
 
-.dark {
-  /* Akano3 DS — "night" surface (oxblood ground, bone text, sand CTA) */
-  --background: #3A0808;   /* oxblood-900 */
-  --foreground: #F4ECDF;   /* bone */
-  --card: #520C0C;         /* oxblood-800 */
-  --card-foreground: #F4ECDF;
-  --popover: #520C0C;
-  --popover-foreground: #F4ECDF;
-  --primary: #E0B080;      /* sand CTA pops on night */
-  --primary-foreground: #3A0808;
-  --secondary: #0C5F5F;    /* teal-800 */
-  --secondary-foreground: #F4ECDF;
-  --muted: #520C0C;
-  --muted-foreground: #EAC49B;  /* sand-400 */
-  --accent: #E0B080;
-  --accent-foreground: #0C0B0A;
-  --destructive: #C24A3E;  /* oxblood-400 — readable on night */
-  --border: rgba(244,236,223,0.18);   /* bone hairline on night */
-  --input: rgba(244,236,223,0.07);
-  --ring: #E0B080;
-  --chart-1: #2FAEAE;
-  --chart-2: #E0B080;
-  --chart-3: #EAC49B;
-  --chart-4: #5AC4C4;
-  --chart-5: #C24A3E;
-  --sidebar: #2E0606;
-  --sidebar-foreground: #F4ECDF;
-  --sidebar-primary: #E0B080;
-  --sidebar-primary-foreground: #3A0808;
-  --sidebar-accent: #0C5F5F;
-  --sidebar-accent-foreground: #F4ECDF;
-  --sidebar-border: rgba(244,236,223,0.18);
-  --sidebar-ring: #E0B080;
-}
-
-.theme-teal {
-  /* Akano3 DS — teacher "teal night" surface (deep teal ground, bone text, sand CTA)
-     Surfaces sit one step deeper than the teal scale so colored text clears AA. */
-  --background: #083C3C;   /* deeper than teal-900 */
-  --foreground: #F4ECDF;   /* bone */
-  --card: #0A4A4A;         /* teal-900 */
-  --card-foreground: #F4ECDF;
-  --popover: #0A4A4A;
-  --popover-foreground: #F4ECDF;
-  --primary: #E0B080;      /* sand CTA */
-  --primary-foreground: #0C0B0A;
-  --secondary: #8A1D18;    /* oxblood-600 */
-  --secondary-foreground: #F4ECDF;
-  --muted: #0A4A4A;
-  --muted-foreground: #EAC49B;  /* sand-400 */
-  --accent: #E0B080;
-  --accent-foreground: #0C0B0A;
-  --destructive: #F0B0A6;  /* lightened oxblood — AA on teal-900 card */
-  --border: rgba(244,236,223,0.18);
-  --input: rgba(244,236,223,0.07);
-  --ring: #E0B080;
-  --chart-1: #5AC4C4;
-  --chart-2: #E0B080;
-  --chart-3: #EAC49B;
-  --chart-4: #2FAEAE;
-  --chart-5: #E0897D;
-}
-
 .theme-ink {
   /* Akano3 DS — GM "ink backstage" surface (ink ground, bone text, oxblood CTA) */
   --background: #141210;   /* ink-800 */
@@ -236,23 +174,6 @@
   --c-teal:         #0E7474;              /* info teal, AA on paper */
   --c-success:      #2F7D4F;
 }
-.theme-teal {
-  --c-bg:           #083C3C;              /* deep teal night */
-  --c-bg-card:      #0A4A4A;
-  --c-bg-section:   rgba(244,236,223,0.05);
-  --c-border:       rgba(244,236,223,0.12);
-  --c-border-mid:   rgba(244,236,223,0.18);
-  --c-border-str:   rgba(244,236,223,0.28);
-  --c-text:         #F4ECDF;              /* bone */
-  --c-text-muted:   #EAC49B;              /* sand-400 */
-  --c-text-faint:   rgba(244,236,223,0.65);
-  --c-accent:       #E0B080;              /* sand */
-  --c-topbar:       #062E2E;
-  --c-input:        rgba(244,236,223,0.07);
-  --c-input-border: rgba(244,236,223,0.18);
-  --c-teal:         #5AC4C4;              /* teal-400 — info reads on teal ground */
-  --c-success:      #8FD8AC;
-}
 .theme-ink {
   --c-bg:           #141210;              /* ink backstage */
   --c-bg-card:      #2A2622;
@@ -270,24 +191,6 @@
   --c-teal:         #2FAEAE;              /* teal-500 — reads on ink */
   --c-success:      #5BBF87;
 }
-.dark {
-  --c-bg:           #3A0808;              /* oxblood night */
-  --c-bg-card:      #520C0C;
-  --c-bg-section:   rgba(244,236,223,0.05);
-  --c-border:       rgba(244,236,223,0.12);
-  --c-border-mid:   rgba(244,236,223,0.18);
-  --c-border-str:   rgba(244,236,223,0.28);
-  --c-text:         #F4ECDF;              /* bone */
-  --c-text-muted:   #EAC49B;              /* sand-400 */
-  --c-text-faint:   rgba(244,236,223,0.4);
-  --c-accent:       #E0B080;              /* sand — warm accent on night */
-  --c-topbar:       #2E0606;
-  --c-input:        rgba(244,236,223,0.07);
-  --c-input-border: rgba(244,236,223,0.18);
-  --c-teal:         #2FAEAE;              /* teal-500 — reads on oxblood night */
-  --c-success:      #5BBF87;
-}
-
 .theme-ruze {
   /* Akano3 DS — Růže "system takeover", full dark terminal (design C).
      Every oxblood token replaced by the magenta/pink family on near-black;
@@ -350,9 +253,6 @@
 }
 .glitch-title::before { transform:translate(-2px,-1px); color:#FF2E88; opacity:0.7; }
 .glitch-title::after  { transform:translate(2px,1px);  color:#2FAEAE; opacity:0.6; }
-.torn-card {
-  clip-path: polygon(0 0, 100% 0, 100% 86%, 92% 91%, 96% 100%, 60% 96%, 38% 100%, 19% 93%, 0 98%);
-}
 .hack-scanlines {
   background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,46,136,0.05) 3px 4px);
 }
@@ -365,7 +265,7 @@
 
 /* ── Růže heavy glitch layer — torn, leaking, corrupted ── */
 /* chromatic aberration on every heading in her world */
-.theme-ruze h1, .theme-ruze h2, .theme-ruze h3, .theme-ruze .ds-label {
+.theme-ruze h1, .theme-ruze h2, .theme-ruze h3 {
   text-shadow: 2px 0 rgba(255,46,136,0.55), -2px 0 rgba(47,174,174,0.45);
 }
 /* periodic horizontal slice-glitch sweeping the screen */
@@ -472,15 +372,6 @@ tr:nth-child(n+41) .mask-blip-rose { animation:none; }
 }
 
 /* ── Akano3 custom styles ─────────────────────────────────────────────────── */
-/* Poster label: Oswald, uppercase, wide tracking — for metadata/overlines/labels */
-.ds-label     { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-.ds-overline  { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.22em; font-weight: 500; }
-.font-cinzel        { font-family: var(--font-brush); }  /* brand brush accent (Rock Salt) */
-.sand-card          { background:var(--sand-500) !important; color:var(--ink-900) !important; }
-.sand-card *        { color:var(--ink-900) !important; border-color:var(--sand-700) !important; }
-.teal-btn           { background:var(--teal-700) !important; color:var(--bone-100) !important; }
-.teal-btn:hover     { background:var(--teal-600) !important; }
-
 @keyframes slide-in-right {
   from { transform:translateX(100%); opacity:0; }
   to   { transform:translateX(0);   opacity:1; }

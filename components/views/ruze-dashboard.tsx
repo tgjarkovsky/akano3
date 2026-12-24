@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useRef, useState } from "react"
 import { IconTerminal2 } from "@tabler/icons-react"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -126,18 +126,19 @@ rm -rf /oxblood && paint --pink
 export function RuzeDashboard({ hidden, onToggle }: { hidden: boolean; onToggle: () => void }) {
   const codeText = Array.from({ length: 8 }, () => FAKE_CODE).join("\n")
 
+  const taps = useRef<number[]>([])
+
   if (hidden) {
-    // panic mode — plain student profile, only an unremarkable chip leads back
-    return (
-      <div>
-        <div className="hra-in hra-on-desk" style={{ display:"flex", justifyContent:"flex-end", paddingBottom:8 }}>
-          <button onClick={onToggle} className="hra-chip" style={{ background:"none", color:"inherit", cursor:"pointer" }}>
-            ACCESS: STANDARD
-          </button>
-        </div>
-        <StudentDashboard />
-      </div>
-    )
+    // Skrytá Růže nesmí mít na obrazovce nic, co ostatní studenti nemají. Zpátky
+    // ji dostane jen pět klepnutí na vlastní jméno v hlavičce během tří vteřin.
+    const countTaps = (e: React.MouseEvent) => {
+      if (!(e.target as Element).closest(".hra-student h1")) return
+      taps.current = [...taps.current.filter(t => e.timeStamp - t < 3000), e.timeStamp]
+      if (taps.current.length < 5) return
+      taps.current = []
+      onToggle()
+    }
+    return <div onClick={countTaps}><StudentDashboard /></div>
   }
 
   return (

@@ -1,6 +1,6 @@
 # Herní obrazovky podle vizuálního manuálu
 
-Stav: schváleno 24. 12. 2026, etapy 0 až 6 hotové ve větvi. Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
+Stav: schváleno 24. 12. 2026, všech sedm etap hotových ve větvi, zbývá spojit do `main` a pushnout. Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
 pravidla jsou v `docs/vizualni-manual.md`. Nahrazuje vzhled ze specifikace
 `docs/superpowers/specs/2026-07-29-role-themes-design.md`.
 
@@ -93,14 +93,15 @@ stejný jako v záložkách. Rozhlas je jen místní stav okna, které ho zapne,
 se štítek „Živé vysílání“ nikdy neukáže (bylo tak i dřív, vyřešit zvlášť).
 
 ### 7. Čiu, úklid, spojení
-- Odkrytý režim: ověřit záblesky růže u učitele a Velínu. (Potrhané rohy mají třídy `.hra-tile`
-  a `.hra-chart`, starý háček na inline stylu zmizel v etapě 3.)
-- Skrytý režim nesmí Čiu prozradit. Štítek „Růže“ z hlavičky zmizel v etapě 2. Zbývá tlačítko
-  Rozhlas, štítek „Růže“ u Čiu v učitelově záložce Lidé, volba „Růže“ ve filtru logu
-  a přepínač „ACCESS: STANDARD“, které studenti nemají (bylo tak i před přestylováním). Rozhodnout, jestli je při skrytí schovat.
-- Smazat `components/ui/switch.tsx`, od etapy 5 ho nic nepoužívá, a nepoužité `.dark`, `.theme-teal` a písma, která už nikdo nečte (Příprava a Čiu část
-  z nich dál potřebují).
-- Projít všechny role naráz ve Zkušebně, teprve pak nabídnout spojení do `main` a push.
+- Skrytá Čiu má na obrazovce přesně to, co ostatní studenti. Tlačítko Rozhlas a přepínač
+  „ACCESS: STANDARD“ zmizely. Odkryje se pěti klepnutími na vlastní jméno v hlavičce během tří
+  vteřin, zpátky ji schová tlačítko „ACCESS: OVERRIDE“.
+- Učitel nevidí štítek ani filtr „Růže“ a v logu hledá jen v tom, co má v tabulce. Velín vidí vše.
+- Záblesky růže v logu a na pozadí u učitele a Velínu zůstaly, jsou to záměrné stopy ze
+  specifikace `2026-07-29-ruze-hacker-design.md`. Neříkají, kdo Růže je.
+- Skrytí je jen na obrazovce. Kdo otevře vývojářské nástroje prohlížeče, roli Růže v datech najde.
+- Smazáno: `components/ui/switch.tsx`, `.dark`, `.theme-teal`, nepoužité třídy a písmo Rock Salt.
+  `.theme-paper` zůstává, drží náhled textů v Přípravě.
 
 ## Kontrola každé etapy
 
@@ -124,6 +125,7 @@ kvůli `globals.css`.
 | Graf na černé ploše | Na okrové mají barvy týmů kontrast jen 1,0 až 2,5 : 1, na černé 4,3 až 12,5 : 1 | hotovo v etapě 2, plyne z barev týmů |
 | Černé pozadí Velínu | Manuál chce pozadí v jedné z hlavních barev | rozhodnuto |
 | Růžový režim Čiu | Vzhled uvnitř hry, má působit cizorodě | rozhodnuto |
+| Nedostupná tlačítka jsou zesvětlená | Manuál nechce průhlednost, ale stav musí být poznat | oznámeno, zatím ponecháno |
 | Rudý alarm na petrolejovém pozadí učitele | Malý kontrast obou barev | řeší bílá linka, jak manuál radí |
 
 ## K potvrzení během práce

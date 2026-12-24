@@ -1,3 +1,5 @@
+## [2026-12-24] - Herní obrazovky podle vizuálního manuálu, etapa 7: skrytá Čiu nemá na obrazovce nic, co ostatní studenti nemají, odkryje se pěti klepnutími na své jméno. Učitelé už nevidí štítek ani filtr Růže a hledání v logu ji neprozradí, Velín vidí vše. Úklid starých témat, tříd a písma, které už nic nepoužívá.
+
 ## [2026-12-24] - Herní obrazovky podle vizuálního manuálu, etapa 6: projekce. Žebříček se vždy vejde celý (tři sloupce, na 4:3 dva) a písmo se přizpůsobí velikosti obrazovky, první tři mají černou plochu s pořadím. Graf týmů je na černé ploše a u konců čar má jméno i body. Alarm střídá rudou a černou, má ikonu podle typu a zpráva zůstává pořád čitelná, i když je dlouhá. Během alarmu se pohledy nestřídají.
 
 ## [2026-12-24] - Herní obrazovky podle vizuálního manuálu, etapa 5: zbytek Velínu. Přehled má nahoře pruh s vedoucím týmem a stavem alarmu (při alarmu rudý), Čišiki je tabulka s římskými stupni a snížení má rudé potvrzení, Nastavení má tři sekce bez rámečků: okno pro body za hodinu s tlačítky Otevřít a Zavřít, body k darování a sestavení hry.

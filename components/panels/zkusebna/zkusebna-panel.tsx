@@ -63,7 +63,7 @@ export function ZkusebnaPanel() {
               {TEACHERS.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}
             </select>
           </RoleCard>
-          <RoleCard Icon={IconFlower} title="Růže" id={RUZE_ID} text="Student s tajným přístupem k bodům." />
+          <RoleCard Icon={IconFlower} title="Růže" id={RUZE_ID} text="Student s tajným přístupem k bodům. Odkryje se pěti klepnutími na své jméno." />
           <RoleCard Icon={IconBroadcast} title="Velín" id="GM1" text="Řízení hry: body, alarmy, čišiki, hodiny." />
           <RoleCard Icon={IconBook} title="Knihovna" id="LIB1" text="Terminál s články podle stupně čišiki." />
           <RoleCard Icon={IconDeviceTv} title="Projekce" id="DSP1" text="Velká obrazovka se žebříčkem a alarmem." />

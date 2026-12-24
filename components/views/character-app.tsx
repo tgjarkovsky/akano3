@@ -47,8 +47,8 @@ function CharacterRouter() {
     }
   }, [currentUser, router])
 
-  // Růže panic-hide: defaults ON each login (plain student profile), the chip
-  // reveals her special access. sessionStorage so a refresh keeps her choice
+  // Růže panic-hide: defaults ON each login (plain student profile), five taps on
+  // her own name reveal her special access. sessionStorage so a refresh keeps her choice
   // but a fresh login starts back in cover.
   const [ruzeHidden, setRuzeHidden] = useState(true)
   useEffect(() => {
@@ -83,7 +83,7 @@ function CharacterRouter() {
     <div className={`${themeClass} hra-desk`} data-role={lookRole}>
       {role !== "library" && <>
         <AlarmBannerStrip />
-        <TopBar showBroadcast={role !== "student"} ruzeHidden={ruzeHidden} />
+        <TopBar showBroadcast={role !== "student" && !(role === "ruze" && ruzeHidden)} ruzeHidden={ruzeHidden} />
       </>}
       <div className="hra-page">
         {role === "student" && <StudentDashboard />}
