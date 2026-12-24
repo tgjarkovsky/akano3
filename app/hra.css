@@ -1,0 +1,153 @@
+/* ─── Herní obrazovky ───────────────────────────────────────────────────
+   Podle vizuálního manuálu (docs/vizualni-manual.md), ve stylu přihlášky:
+   okrové tělo pevné šířky na pozadí v barvě role, ostré rohy, bez stínů.
+   Plán a vědomé výjimky: docs/superpowers/plans/2026-12-24-herni-obrazovky-manual.md
+
+   .hra + data-role dává components/views/character-app.tsx na obal i na <body>
+   (dialogy, výběry a výsuvné panely se kreslí mimo strom stránky). Příprava
+   zůstává na .theme-ink a tenhle soubor se jí netýká.
+
+   Barvy --h-* čtou třídy hra-*. Odkrytá Růže má místo .hra svoje .theme-ruze
+   s vlastními --h-*, takže sdílí stavbu stránky, ale ne vzhled. */
+
+.hra {
+  --h-desk: var(--ak-red); --h-desk-ink: var(--ak-white);
+  --h-sheet: var(--ak-ochre); --h-ink: var(--ak-black); --h-focus: var(--ak-black);
+  --h-width: 1240px;
+
+  --font-display: var(--font-inknut); --font-sans: var(--font-inria); --font-mono: var(--font-inria);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+  /* Inknut má jen regular; prohlížeč nesmí tučný řez dopočítat */
+  font-synthesis: none;
+
+  /* sdílené komponenty (components/ui) */
+  --radius: 0px;
+  --background: var(--ak-ochre); --foreground: var(--ak-black);
+  --card: var(--ak-ochre); --card-foreground: var(--ak-black);
+  --popover: var(--ak-ochre); --popover-foreground: var(--ak-black);
+  --primary: var(--ak-teal); --primary-foreground: var(--ak-white);
+  --secondary: var(--ak-red); --secondary-foreground: var(--ak-white);
+  --muted: var(--ak-ochre); --muted-foreground: var(--ak-black);
+  --accent: var(--ak-teal); --accent-foreground: var(--ak-white);
+  --destructive: var(--ak-red); --border: var(--ak-black); --input: var(--ak-black); --ring: var(--ak-black);
+  --shadow-print-sm: none; --shadow-print-md: none; --shadow-print-lg: none;
+
+  /* inline styly panelů */
+  --c-bg: var(--ak-ochre); --c-bg-card: var(--ak-ochre); --c-bg-section: var(--ak-ochre); --c-topbar: var(--ak-ochre);
+  --c-border: var(--ak-black); --c-border-mid: var(--ak-black); --c-border-str: var(--ak-black);
+  --c-text: var(--ak-black); --c-text-muted: var(--ak-black); --c-text-faint: var(--ak-black);
+  --c-accent: var(--ak-red); --c-teal: var(--ak-teal); --c-success: var(--ak-teal);
+  --sand-600: var(--ak-black); /* pořadí v žebříčku; zmizí s jeho přestylováním */
+  --c-input: var(--ak-white); --c-input-border: var(--ak-black);
+}
+.hra[data-role="student"] { --h-width: 1000px; }
+.hra[data-role="teacher"] { --h-desk: var(--ak-teal); }
+.hra[data-role="gm"] { --h-desk: var(--ak-black); }
+body.hra { background: var(--h-desk); }
+
+.hra h1, .hra h2 { font-family: var(--font-display); font-weight: 400; line-height: 1.3; word-spacing: 0.1em; text-wrap: balance; }
+.hra h3 { font-weight: 700; line-height: 1.2; }
+.hra :is(.ds-label, .ds-overline) { font-family: var(--font-sans); font-weight: 700; letter-spacing: 0.08em; }
+.hra :focus-visible { outline: 2px solid var(--h-focus); outline-offset: 2px; box-shadow: none; }
+
+/* ── Stránka: pozadí, hlavička, tělo ── */
+.hra-desk { min-height: 100vh; background: var(--h-desk); color: var(--h-ink); }
+.hra-page { padding: 0 16px 48px; }
+.hra-in { width: 100%; max-width: var(--h-width); margin: 0 auto; }
+.hra-sheet { width: 100%; max-width: var(--h-width); margin: 0 auto; padding: clamp(16px, 3vw, 32px); background: var(--h-sheet); color: var(--h-ink); min-width: 0; }
+.hra-on-desk { color: var(--h-desk-ink); --h-focus: var(--h-desk-ink); }
+
+.hra-top { padding: 10px 16px; background: var(--h-top, var(--h-desk)); color: var(--h-desk-ink); --h-focus: var(--h-desk-ink); }
+.hra-top > .hra-in, .hra-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.hra-top-side { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hra-title { padding: 10px 0 16px; }
+.hra-title h1 { margin: 0; font-size: 1.6rem; }
+.hra-brand { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; font-family: var(--font-sans); font-size: 1rem; font-weight: 700; text-align: left; }
+button.hra-brand { color: inherit; cursor: pointer; }
+.hra-brand img { width: 40px; height: 42px; flex: 0 0 auto; }
+.hra-brand i { font-weight: 400; }
+.hra-who { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+
+/* ── Tlačítka: obdélníky, Inknut Antiqua ── */
+.hra-btn, .hra :is([data-slot="button"], [data-slot="alert-dialog-action"], [data-slot="alert-dialog-cancel"], [data-slot="sheet-close"]) {
+  min-height: 40px; border-radius: 0; font-family: var(--font-display); font-weight: 400; line-height: 1; transition: none;
+}
+.hra-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid currentColor; background: none; color: inherit; font-size: 0.82rem; cursor: pointer; text-decoration: none; }
+.hra-btn:hover { box-shadow: inset 0 0 0 1px currentColor; }
+/* hlavní tlačítko na pozadí role: okrová plocha */
+.hra-btn-main { background: var(--ak-ochre); border-color: var(--ak-ochre); color: var(--ak-black); }
+.hra-btn-live { background: var(--ak-red); border-color: var(--ak-white); color: var(--ak-white); }
+.hra :is([data-slot="button"], [data-slot="alert-dialog-action"], [data-slot="alert-dialog-cancel"], [data-slot="sheet-close"]):hover {
+  transform: none; filter: none; box-shadow: inset 0 0 0 1px var(--ak-black);
+}
+.hra :is([data-slot="button"], [data-slot="alert-dialog-action"]):disabled { opacity: 0.4; }
+
+/* ── Pole ── */
+.hra :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  min-height: 40px; border: 1px solid var(--ak-black); border-radius: 0; background: var(--ak-white); color: var(--ak-black); box-shadow: none; transition: none;
+}
+.hra [data-slot="input"]::placeholder { color: var(--ak-black); opacity: 0.6; }
+.hra [data-slot="label"] { font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+
+/* ── Dialogy, výsuvný panel, výběr, nápověda ── */
+.hra :is([data-slot="alert-dialog-content"], [data-slot="sheet-content"], [data-slot="select-content"], [data-slot="tooltip-content"]) {
+  border-radius: 0; box-shadow: none; --h-focus: var(--ak-black);
+}
+.hra :is([data-slot="alert-dialog-content"], [data-slot="sheet-content"]) { border: 2px solid var(--ak-black); }
+.hra [data-slot="select-content"] { border: 1px solid var(--ak-black); }
+.hra :is([data-slot="alert-dialog-title"], [data-slot="sheet-title"]) { font-size: 1.25rem; font-weight: 400; line-height: 1.3; }
+.hra [data-slot="alert-dialog-description"] { font-size: 1rem; }
+.hra :is([data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"]) { background: rgba(6, 6, 6, 0.6); backdrop-filter: none; }
+.hra :is([data-slot="alert-dialog-footer"], [data-slot="select-item"], [data-slot="progress-track"]) { border-radius: 0; }
+.hra [data-slot="select-item"] { min-height: 36px; }
+.hra [data-slot="progress-track"] { height: 10px; border: 1px solid var(--ak-black); }
+
+/* ── Záložky na pozadí role: aktivní je okrová a navazuje na tělo ── */
+.hra-tabs { display: flex; justify-content: flex-start; gap: 4px; width: 100%; height: auto; max-width: var(--h-width); margin: 0 auto; padding: 0; border-radius: 0; background: none; color: var(--h-desk-ink); overflow-x: auto; scrollbar-width: none; --h-focus: var(--h-desk-ink); }
+.hra-tabs::-webkit-scrollbar { display: none; }
+.hra-tabs > [data-slot="tabs-trigger"] { flex: 0 0 auto; gap: 8px; height: auto; min-height: 44px; padding: 0 14px; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font-family: var(--font-display); font-size: 0.85rem; font-weight: 400; line-height: 1; cursor: pointer; transition: none; }
+.hra-tabs > [data-slot="tabs-trigger"]::after { display: none; }
+.hra-tabs > [data-slot="tabs-trigger"]:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hra-tabs > [data-slot="tabs-trigger"][data-active] { background: var(--h-sheet); color: var(--h-ink); text-decoration: none; --h-focus: var(--h-ink); }
+.hra-tabs > [data-slot="tabs-trigger"]:focus-visible { outline: 2px solid var(--h-focus); outline-offset: -4px; }
+/* Pět záložek studenta se na telefon vejde vedle sebe s ikonou nad popiskem. */
+@media (max-width: 639px) {
+  .hra-tabs-fit { gap: 0; }
+  .hra-tabs-fit > [data-slot="tabs-trigger"] { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 5px; min-height: 56px; padding: 0 2px; font-size: 0.75rem; }
+}
+
+/* ── Štítky: černá (na pozadí role bílá) linka, bez barevného rozlišení ── */
+.hra-chip { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px; border: 1px solid currentColor; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.hra-chip-ink { border-color: var(--ak-black); background: var(--ak-black); color: var(--ak-white); text-transform: none; }
+.hra-chip-alarm { border-color: var(--ak-ochre); background: var(--ak-ochre); color: var(--ak-black); font-weight: 700; }
+
+/* ── Alarm a oznámení ── */
+/* Bílá linka odděluje rudou od rudého i petrolejového pozadí. */
+.hra-alarm { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: var(--ak-red); color: var(--ak-white); border-bottom: 2px solid var(--ak-white); font-size: 1rem; font-weight: 700; text-align: center; }
+.hra-alarm svg { flex: 0 0 auto; }
+.hra .toast { border: 1px solid var(--ak-white); border-radius: 0; box-shadow: none; background: var(--ak-teal); color: var(--ak-white); font-size: 1rem; }
+.hra .toast[data-type="error"] { background: var(--ak-red); }
+.hra .toast[data-type="info"] { background: var(--ak-black); }
+.hra-error { margin: 0; padding: 10px 12px; background: var(--ak-red); color: var(--ak-white); font-size: 0.95rem; }
+
+/* ── Přihlášení do hry a chybová stránka: jeden list uprostřed ── */
+.hra-gate { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px 16px; font-size: 1.0625rem; line-height: 1.55; }
+.hra-gate-in { display: grid; gap: 14px; width: 100%; max-width: 480px; }
+.hra-gate .hra-sheet { display: grid; gap: 16px; width: 100%; }
+.hra-gate h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 5vw, 2rem); }
+.hra-gate h2 { margin: 0; font-size: 1.2rem; }
+.hra-gate p { margin: 0; }
+.hra-gate form, .hra-gate fieldset { display: grid; gap: 16px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.hra-gate legend { margin-bottom: 6px; padding: 0; font-size: 0.95rem; font-weight: 700; }
+.hra-gate fieldset { gap: 8px; }
+.hra-gate :is([data-slot="input"], [data-slot="button"]) { width: 100%; min-height: 48px; font-size: 1rem; }
+.hra-gate pre { margin: 0; font-family: var(--font-sans); font-size: 0.85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hra-field { display: grid; gap: 6px; }
+.hra-code[data-slot="input"] { font-size: 1.25rem; letter-spacing: 0.1em; }
+.hra-gate .hra-section { display: grid; gap: 16px; padding-top: 16px; border-top: 1px solid var(--h-ink); }
+.hra-small { font-size: 0.85rem; }
+.hra-choice { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1px solid var(--ak-black); cursor: pointer; }
+.hra-choice input { width: 18px; height: 18px; accent-color: var(--ak-black); }
+.hra-choice:hover { box-shadow: inset 0 0 0 1px var(--ak-black); }
+.hra-choice:has(input:checked) { border-color: var(--ak-teal); background: var(--ak-teal); color: var(--ak-white); box-shadow: none; }
+.hra-choice:has(input:checked) input { accent-color: var(--ak-white); }

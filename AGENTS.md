@@ -3,7 +3,7 @@ Never use `isolation: "worktree"` when spawning agents in this project. Work dir
 
 <!-- BEGIN:nextjs-agent-rules -->
 # Vizuální manuál
-Veřejné stránky (přihláška, spis hráče, cokoli, co vidí hráči mimo herní panely) se řídí `docs/vizualni-manual.md`. Ne vždy plně striktně, ale **vždy upozorni**, když něco není v souladu s manuálem: co, proč a jestli jde o vědomou výjimku.
+Vše, co vidí hráči (přihláška, spis, herní obrazovky včetně učitele, Velínu a projekce), se řídí `docs/vizualni-manual.md`. Netýká se Přípravy a odkryté Růže. Herní obrazovky se přestylovávají po etapách, plán a schválené výjimky jsou v `docs/superpowers/plans/2026-12-24-herni-obrazovky-manual.md`, základ v `app/hra.css`. Ne vždy plně striktně, ale **vždy upozorni**, když něco není v souladu s manuálem: co, proč a jestli jde o vědomou výjimku.
 
 # This is NOT the Next.js you know
 

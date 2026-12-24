@@ -59,40 +59,26 @@ export function GMDashboard() {
     <div>
       {/* Růže leaves traces in the system — rare faint rose blip */}
       <img src="/ruze-rose.png" alt="" className="rose-ambient" />
-      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:20 }}>
-        <div style={{ display:"flex", alignItems:"center", gap:12 }}>
-          <h1 style={{ color:"var(--c-text)", fontSize:"1.5rem", fontWeight:700 }}>
-            Velitelský přehled
-          </h1>
+      <div className="hra-in hra-on-desk hra-title">
+        <div className="hra-top-side">
+          <h1>Velitelský přehled</h1>
           {/* Běh se přepíná v Přípravě, Velín ho jen ukazuje. */}
           {activeRun && (
-            <div style={{ display:"flex", alignItems:"center", gap:6 }}>
-              <span style={{ color:"var(--c-text)", fontSize:"0.9rem", fontWeight:600 }}>{activeRun.name}</span>
-              <span style={{
-                backgroundColor:"rgba(47,125,79,0.15)", color:"var(--c-success)",
-                border:"1px solid rgba(47,125,79,0.3)", fontSize:"0.72rem",
-                padding:"3px 10px", borderRadius:20, fontWeight:700,
-              }}>
-                AKTIVNÍ
-              </span>
-            </div>
+            <span className="hra-who"><b>{activeRun.name}</b> <span className="hra-chip">Aktivní</span></span>
           )}
           {/* Přechod do Přípravy ve stejné záložce; heslo Přípravy se drží
               v sessionStorage záložky, takže zpět do ní není potřeba se znovu přihlašovat. */}
-          <a href="/priprava" style={{
-            display:"flex", alignItems:"center", gap:6, color:"var(--c-text)",
-            fontSize:"0.85rem", fontWeight:600, textDecoration:"none", border:"1px solid var(--c-border-mid)",
-            borderRadius:6, padding:"6px 12px", minHeight:36, boxSizing:"border-box",
-          }}>
-            <IconClipboardList size={15} /> Příprava
+          <a href="/priprava" className="hra-btn">
+            <IconClipboardList size={16} /> Příprava
           </a>
         </div>
         <PointAssignmentSheet canCorrect />
       </div>
 
-      <Tabs defaultValue="overview">
-        <DashboardTabsList tabs={tabs} wrap />
+      <Tabs defaultValue="overview" className="gap-0">
+        <DashboardTabsList tabs={tabs} />
 
+        <div className="hra-sheet">
         <TabsContent value="overview">
           <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))", gap:12, marginBottom:24 }}>
             {statCard(IconTrophy, "Vedoucí tým",  leader?.name ?? "—")}
@@ -116,6 +102,7 @@ export function GMDashboard() {
         <TabsContent value="kaichi"><KaichiPanel canEdit /></TabsContent>
         <TabsContent value="alarm"><AlarmPanel /></TabsContent>
         <TabsContent value="settings"><GameSetupPanel /></TabsContent>
+        </div>
       </Tabs>
     </div>
   )

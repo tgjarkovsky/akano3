@@ -1,6 +1,7 @@
 "use client"
 
 import React from "react"
+import { Button } from "@/components/ui/button"
 
 export class ErrorBoundary extends React.Component<
   { children: React.ReactNode },
@@ -14,22 +15,16 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.error) {
       return (
-        <div style={{
-          minHeight:"100vh", display:"flex", flexDirection:"column", alignItems:"center",
-          justifyContent:"center", backgroundColor:"#F4ECDF", color:"#701010",
-          gap:16, padding:32,
-        }}>
-          <p style={{ fontWeight:700, fontSize:"1.1rem" }}>Nastala neočekávaná chyba</p>
-          <pre style={{ fontSize:"0.75rem", opacity:0.6, maxWidth:480, whiteSpace:"pre-wrap", wordBreak:"break-word" }}>
-            {this.state.error.message}
-          </pre>
-          <button onClick={() => this.setState({ error: null })} style={{
-            padding:"8px 20px", backgroundColor:"#701010", color:"#F4ECDF",
-            border:"none", borderRadius:6, cursor:"pointer",
-          }}>
-            Zkusit znovu
-          </button>
-        </div>
+        <main className="hra hra-desk hra-gate">
+          <div className="hra-gate-in">
+            <div className="hra-sheet" role="alert">
+              <h1>Něco se pokazilo</h1>
+              <p>Zkus to znovu. Když se chyba vrátí, ukaž tuhle zprávu organizátorům:</p>
+              <pre>{this.state.error.message}</pre>
+              <Button onClick={() => this.setState({ error: null })}>Zkusit znovu</Button>
+            </div>
+          </div>
+        </main>
       )
     }
     return this.props.children

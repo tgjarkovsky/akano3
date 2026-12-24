@@ -2,7 +2,8 @@
 
 import React, { useState, useMemo } from "react"
 import { IconUsers, IconTrophy, IconList, IconChartLine, IconBooks, IconStar } from "@tabler/icons-react"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { DashboardTabsList, type DashboardTab } from "@/components/shared/dashboard-parts"
 import { useGame } from "@/lib/game-context"
 import { standingOf } from "@/lib/standing"
 import { ScoreboardComponent } from "@/components/panels/scoreboard"
@@ -13,12 +14,12 @@ import { PeopleTab } from "./student/people-tab"
 import { HistoryTab } from "./student/history-tab"
 import { StudentActionsTab } from "./student/student-actions-tab"
 
-const TABS: [string, string, React.ElementType][] = [
-  ["scoreboard","Žebříček", IconTrophy],
-  ["people",    "Lidé",     IconUsers],
-  ["actions",   "Akce",     IconStar],
-  ["history",   "Moje body", IconList],
-  ["wiki",      "Informace", IconBooks],
+const TABS: DashboardTab[] = [
+  { value:"scoreboard", label:"Žebříček", Icon:IconTrophy },
+  { value:"people", label:"Lidé", Icon:IconUsers },
+  { value:"actions", label:"Akce", Icon:IconStar },
+  { value:"history", label:"Moje body", Icon:IconList },
+  { value:"wiki", label:"Informace", Icon:IconBooks },
 ]
 
 export function StudentDashboard() {
@@ -39,38 +40,13 @@ export function StudentDashboard() {
   if (!student) return null
 
   return (
-    <div style={{ maxWidth: 860, margin: "0 auto", display: "flex", flexDirection: "column", minHeight: "100dvh" }}>
+    <div>
       <StudentHeader student={student} team={team} teamRank={teamRank} playerStanding={playerStanding} teamStanding={teamStanding} />
 
-      <Tabs defaultValue="scoreboard" style={{ flex:1, display:"flex", flexDirection:"column" }}>
-        <TabsList style={{
-          display:"grid", gridTemplateColumns:`repeat(${TABS.length},minmax(0,1fr))`,
-          backgroundColor:"var(--c-topbar)",
-          borderBottom:"2px solid var(--c-border)",
-          borderRadius:0, padding:0, height:"auto",
-          width:"100%",
-        }}>
-          {TABS.map(([v, label, Icon]) => (
-            <TabsTrigger
-              key={v}
-              value={v}
-              // na telefonu ikona nad popiskem, ať se vejde všech pět záložek
-              className="flex-col gap-1 px-0.5 text-[0.75rem] sm:flex-row sm:gap-2 sm:px-4 sm:text-[0.82rem]"
-              style={{
-                display:"flex", alignItems:"center", justifyContent:"center",
-                paddingTop:10, paddingBottom:10, minHeight:48,
-                fontWeight:700, borderRadius:0,
-                color:"var(--c-text-muted)",
-                letterSpacing:"0.02em",
-              }}
-            >
-              <Icon size={18} />
-              {label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
+      <Tabs defaultValue="scoreboard" className="mt-4 gap-0">
+        <DashboardTabsList tabs={TABS} fit />
 
-        <div style={{ padding:"20px 24px 40px" }}>
+        <div className="hra-sheet">
 
           {/* ŽEBŘÍČEK */}
           <TabsContent value="scoreboard">

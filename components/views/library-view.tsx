@@ -23,7 +23,7 @@ export function LibraryView() {
   }
 
   return (
-    <div style={{ maxWidth:1400, margin:"0 auto", padding:"24px 16px" }}>
+    <div className="hra-sheet">
       <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:20 }}>
         <IconBooks size={26} color="var(--c-text)" strokeWidth={1.6} />
         <h1 style={{ fontSize:"1.3rem", fontWeight:700, color:"var(--c-text)", margin:0 }}>Knihovna</h1>

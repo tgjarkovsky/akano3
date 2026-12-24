@@ -1,3 +1,5 @@
+## [2026-12-24] - Herní obrazovky podle vizuálního manuálu, etapy 0 a 1: společný základ v app/hra.css (okrové tělo, pozadí podle role: student rudé, učitel petrolejové, Velín černé), nová hlavička, záložky, štítky, dialogy, oznámení, pruh alarmu a chybová stránka; přihlášení do hry ve stylu přihlášky. Tmavý režim je zrušený. Obsah záložek, knihovna a projekce přijdou v dalších etapách.
+
 ## [2026-12-24] - Knihovna po faktické kontrole: původ monster a příčina proměny až od čišiki VII, džunkin v monstrech od III, lež o Návratu od V, útok na Meridián od IV; srovnané rozpory a přepsané divné oddíly. Revize umí měnit i vazby na mapě článků. Přehled v docs/knihovna-fakta.md.
 
 ## [2026-12-24] - Knihovna: detektor lži je detektor pravdy a na Akademii se jím testuje každý den, nový příběh nejmenovaného lovce, rozbitou trojici může doplnit učedník, i mimo systém Akademie. Článek Řád, význam a role je nově rozdělený podle stupňů čišiki.

@@ -12,9 +12,7 @@ export function PointAssignmentSheet({ canCorrect }: { canCorrect?: boolean }) {
     <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
       <SheetTrigger
         render={<button />}
-        style={{ backgroundColor:"var(--c-teal)", color:"#F4ECDF", fontWeight:700,
-          padding:"8px 16px", borderRadius:6, border:"none", cursor:"pointer",
-          display:"flex", alignItems:"center", gap:6, fontSize:"0.875rem" }}
+        className="hra-btn hra-btn-main"
       >
         <IconPlus size={16} /> Zadat body
       </SheetTrigger>
@@ -22,7 +20,7 @@ export function PointAssignmentSheet({ canCorrect }: { canCorrect?: boolean }) {
         <SheetHeader>
           <SheetTitle style={{ color:"var(--c-text)" }}>Zadat body</SheetTitle>
         </SheetHeader>
-        <div style={{ marginTop:20 }}>
+        <div style={{ padding:"0 16px 16px", overflowY:"auto" }}>
           <PointAssignmentForm onClose={() => setSheetOpen(false)} canCorrect={canCorrect} />
         </div>
       </SheetContent>
@@ -32,16 +30,12 @@ export function PointAssignmentSheet({ canCorrect }: { canCorrect?: boolean }) {
 
 export type DashboardTab = { value: string; label: string; Icon: React.ElementType }
 
-export function DashboardTabsList({ tabs, wrap }: { tabs: DashboardTab[]; wrap?: boolean }) {
+/** Záložky na pozadí role; aktivní navazuje na .hra-sheet pod nimi. */
+export function DashboardTabsList({ tabs, fit }: { tabs: DashboardTab[]; fit?: boolean }) {
   return (
-    <TabsList style={{ backgroundColor:"var(--c-bg-section)", border:"1px solid var(--c-border)",
-      marginBottom:20, ...(wrap && { flexWrap:"wrap", height:"auto", gap:2 }) }}>
+    <TabsList className={fit ? "hra-tabs hra-tabs-fit" : "hra-tabs"}>
       {tabs.map(({ value, label, Icon }) => (
-        <TabsTrigger key={value} value={value}
-          style={{ color:"var(--c-text-muted)", fontSize:"0.8rem", display:"flex", alignItems:"center", gap:5 }}>
-          <Icon size={13} />
-          {label}
-        </TabsTrigger>
+        <TabsTrigger key={value} value={value}><Icon size={18} /> {label}</TabsTrigger>
       ))}
     </TabsList>
   )

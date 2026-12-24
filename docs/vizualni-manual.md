@@ -1,8 +1,9 @@
 # Vizuální manuál Akano3
 
 Přepis dokumentu „WIP Manuál k vizuální identitě Akano3“ (autorka Ata).
-Zdroj: https://docs.google.com/document/d/1XsV_QFW_3eUGwurYip2ONgiX1PG8oU9IRwpikP8H_mM/edit
-Staženo 2026-11-27. Manuál je rozpracovaný (sekce Web, Sociální sítě, Dokumenty
+Zdroj: https://docs.google.com/document/d/1Bqkf-wS3vtX46sh-K_OiX0xIlKSv2fOi-GBGPLTyrrk/edit
+(starší dokument `1XsV_QFW_…` je od 2026-12-11 označený jako zastaralý).
+Staženo 2026-11-27, ověřeno 2026-12-24: beze změny. Manuál je rozpracovaný (sekce Web, Sociální sítě, Dokumenty
 jsou zčásti TBA). Když se originál změní, tenhle soubor aktualizuj.
 Obrázky z originálu tu nejsou, ukázky hledej v Google Docu.
 
@@ -171,6 +172,7 @@ rozhodnutí; odchylky vždy hlásit.
   černé s podtržením (jako na akano.rolling.cz).
 - Stav „vybráno“: plocha v petrolejové nebo rudé s bílým textem.
   Varování a chyby: rudá plocha, bílý text.
+- Barvy v kódu jen přes `--ak-red`, `--ak-teal`, `--ak-ochre`, `--ak-black`, `--ak-white` (`app/globals.css`).
 - `border-radius: 0` všude; žádné `box-shadow` jako stín, žádné gradienty,
   masky ani `transform` efekty na hover.
 - Minimální písmo 12 px (`0.75rem`).

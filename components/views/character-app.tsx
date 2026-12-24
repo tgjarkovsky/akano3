@@ -13,7 +13,6 @@ import { LibraryView } from "@/components/views/library-view"
 import { AlarmBannerStrip } from "@/components/shared/alarm-banner"
 import { ToastContainer } from "@/components/shared/toast"
 import { TopBar } from "@/components/shared/top-bar"
-import { ThemeProvider } from "@/lib/theme-context"
 import { ErrorBoundary } from "@/components/shared/error-boundary"
 import { CLIENT_IDLE_LOGOUT_MS, logsOutWhenIdle } from "@/lib/game-access"
 import { inZkusebna } from "@/lib/zkusebna"
@@ -60,51 +59,40 @@ function CharacterRouter() {
     return !v
   })
 
-  // Per-role DS ground: student = bone paper (root), růže = hacked terminal, teacher = teal night, GM = ink backstage
+  // Vzhled drží app/hra.css: okrové tělo, pozadí podle role. Skrytá Růže vypadá
+  // jako student, odkrytá má vlastní téma. Projekce má zatím vzhled ve své komponentě.
   const role = currentUser?.role
   const themeClass =
-    role === "teacher" ? "theme-teal" :
-    role === "gm"      ? "theme-ink"  :
-    role === "ruze"    ? (ruzeHidden ? "" : "theme-ruze") : ""
+    !role || role === "display" ? "" :
+    role === "ruze" && !ruzeHidden ? "theme-ruze" : "hra"
+  const lookRole = role === "ruze" ? "student" : role
 
-  // Mirror the theme onto <body>: sheets/selects/dialogs render in portals
-  // outside this tree and would otherwise resolve theme vars against :root.
+  // Totéž na <body>: dialogy, výběry a výsuvné panely se kreslí mimo tenhle strom.
   useEffect(() => {
-    if (!themeClass) return
-    document.body.classList.add(themeClass)
-    return () => document.body.classList.remove(themeClass)
-  }, [themeClass])
+    if (!themeClass || !lookRole) return
+    const body = document.body
+    body.classList.add(themeClass)
+    body.dataset.role = lookRole
+    return () => { body.classList.remove(themeClass); delete body.dataset.role }
+  }, [themeClass, lookRole])
 
   if (!currentUser) return null
   if (role === "display") return <DisplayScreen />
-  if (role === "library") {
-    return (
-      <div style={{ minHeight:"100vh", backgroundColor:"var(--c-bg)", color:"var(--c-text)" }}>
-        <LibraryView />
-      </div>
-    )
-  }
 
   return (
-    <div className={themeClass} style={{ minHeight:"100vh", backgroundColor:"var(--c-bg)", color:"var(--c-text)" }}>
-      <AlarmBannerStrip />
-      <TopBar showBroadcast={["gm","teacher","ruze"].includes(role ?? "")} ruzeHidden={ruzeHidden} />
-      {role === "student" || role === "ruze" ? (
-        <>
-          {role === "student"
-            ? <StudentDashboard />
-            : <RuzeDashboard hidden={ruzeHidden} onToggle={toggleRuzeHidden} />}
-          <ToastContainer />
-        </>
-      ) : (
-        <>
-          <div style={{ maxWidth:1400, margin:"0 auto", padding:"24px 16px" }}>
-            {role === "gm"      && <GMDashboard />}
-            {role === "teacher" && <TeacherDashboard />}
-          </div>
-          <ToastContainer />
-        </>
-      )}
+    <div className={`${themeClass} hra-desk`} data-role={lookRole}>
+      {role !== "library" && <>
+        <AlarmBannerStrip />
+        <TopBar showBroadcast={role !== "student"} ruzeHidden={ruzeHidden} />
+      </>}
+      <div className="hra-page" style={role === "library" ? { paddingTop:16 } : undefined}>
+        {role === "student" && <StudentDashboard />}
+        {role === "ruze"    && <RuzeDashboard hidden={ruzeHidden} onToggle={toggleRuzeHidden} />}
+        {role === "teacher" && <TeacherDashboard />}
+        {role === "gm"      && <GMDashboard />}
+        {role === "library" && <LibraryView />}
+      </div>
+      {role !== "library" && <ToastContainer />}
     </div>
   )
 }
@@ -113,13 +101,11 @@ function CharacterRouter() {
 export function CharacterApp({ id }: { id: string }) {
   return (
     <ErrorBoundary>
-      <ThemeProvider>
-        <TooltipProvider>
-          <GameProvider initialUserId={id}>
-            <CharacterRouter />
-          </GameProvider>
-        </TooltipProvider>
-      </ThemeProvider>
+      <TooltipProvider>
+        <GameProvider initialUserId={id}>
+          <CharacterRouter />
+        </GameProvider>
+      </TooltipProvider>
     </ErrorBoundary>
   )
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Oswald, Spectral, Space_Mono, Rock_Salt, Inria_Serif, Inknut_Antiqua } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import "./hra.css";
 import { Providers } from "./providers"
 
 // Akano3 DS type system: Oswald display · Spectral body serif · Space Mono meta · Rock Salt brush
@@ -28,7 +29,7 @@ const rockSalt = Rock_Salt({
   subsets: ["latin"], // Rock Salt: no latin-ext; brush accent only, no Czech running copy
 });
 
-// Písma vizuálního manuálu (docs/vizualni-manual.md), zatím jen pro přihlášku:
+// Písma vizuálního manuálu (docs/vizualni-manual.md): přihláška, spis a herní obrazovky.
 // Inria Serif na text a nadpisy h3+, Inknut Antiqua (jen regular) na h1, h2 a tlačítka.
 const inria = Inria_Serif({
   variable: "--font-inria",

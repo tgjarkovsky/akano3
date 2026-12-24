@@ -130,15 +130,8 @@ export function RuzeDashboard({ hidden, onToggle }: { hidden: boolean; onToggle:
     // panic mode — plain student profile, only an unremarkable chip leads back
     return (
       <div>
-        <div style={{
-          maxWidth:1400, margin:"0 auto", padding:"16px 16px 0",
-          display:"flex", justifyContent:"flex-end",
-        }}>
-          <button onClick={onToggle} style={{
-            fontFamily:"var(--font-mono)", fontSize:"0.68rem", fontWeight:600,
-            backgroundColor:"var(--c-bg-section)", color:"var(--c-text-faint)",
-            border:"1px solid var(--c-border)", padding:"3px 9px", borderRadius:2, cursor:"pointer",
-          }}>
+        <div className="hra-in hra-on-desk" style={{ display:"flex", justifyContent:"flex-end", paddingBottom:8 }}>
+          <button onClick={onToggle} className="hra-chip" style={{ background:"none", color:"inherit", cursor:"pointer" }}>
             ACCESS: STANDARD
           </button>
         </div>
@@ -163,9 +156,8 @@ export function RuzeDashboard({ hidden, onToggle }: { hidden: boolean; onToggle:
       <div className="ruze-slices" />
       <div className="torn-strip" />
       <div className="ruze-skew ruze-pinkwash" style={{ position:"relative", zIndex:1 }}>
-        <div style={{
-          maxWidth:1400, margin:"0 auto", padding:"16px 16px 0",
-          display:"flex", justifyContent:"space-between", alignItems:"center",
+        <div className="hra-in" style={{
+          padding:"16px 0", display:"flex", justifyContent:"space-between", alignItems:"center",
         }}>
           <span className="glitch-title" data-t="RŮŽE // STUDENT+"
             style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.1rem", letterSpacing:"0.06em", color:"var(--pink-hot)" }}>

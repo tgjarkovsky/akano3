@@ -32,16 +32,15 @@ export function TeacherDashboard() {
     <div>
       {/* Růže leaves traces in the system — rare faint rose blip */}
       <img src="/ruze-rose.png" alt="" className="rose-ambient" />
-      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:20 }}>
-        <h1 style={{ color:"var(--c-text)", fontSize:"1.5rem", fontWeight:700 }}>
-          Učitelský přehled
-        </h1>
+      <div className="hra-in hra-on-desk hra-title">
+        <h1>Učitelský přehled</h1>
         <PointAssignmentSheet />
       </div>
 
-      <Tabs defaultValue="overview">
+      <Tabs defaultValue="overview" className="gap-0">
         <DashboardTabsList tabs={tabs} />
 
+        <div className="hra-sheet">
         <TabsContent value="overview">
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20 }}>
             <SectionCard title="ŽEBŘÍČEK">
@@ -61,6 +60,7 @@ export function TeacherDashboard() {
             ? <WikiPanel characterId={teacher.id} kaichiLevel={teacher.kaichiLevel ?? 0} />
             : <p style={{ color:"var(--c-text-muted)", textAlign:"center", padding:"40px 0" }}>Postava nenalezena.</p>}
         </TabsContent>
+        </div>
       </Tabs>
     </div>
   )

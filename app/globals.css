@@ -57,6 +57,10 @@
   --shadow-print-lg: 6px 6px 0 rgba(20,18,16,0.24);
 }
 
+/* Pět barev vizuálního manuálu (docs/vizualni-manual.md). Čte je přihláška, spis
+   a herní obrazovky (app/hra.css); maily je mají zvlášť v lib/mail-templates.ts. */
+:root { --ak-red: #72150C; --ak-teal: #14797C; --ak-ochre: #DDB57E; --ak-black: #060606; --ak-white: #FFFFFF; }
+
 /* ============================================================
    AKANO3 DESIGN SYSTEM · palette (inlined from design-system/tokens)
    Four-ink poster palette: oxblood night · sand warmth · teal cool
@@ -231,7 +235,6 @@
   --c-input-border: rgba(20,18,16,0.22);
   --c-teal:         #0E7474;              /* info teal, AA on paper */
   --c-success:      #2F7D4F;
-  --c-brandband:    #520C0C;              /* topbar brand band — oxblood night everywhere */
 }
 .theme-teal {
   --c-bg:           #083C3C;              /* deep teal night */
@@ -328,7 +331,10 @@
   --c-input-border: rgba(255,111,165,0.35);
   --c-teal:         #FF6FA5;             /* no teal in her world — soft pink */
   --c-success:      #FF9EC4;             /* light pink */
-  --c-brandband:    #1A0611;             /* topbar brand band — hacked over */
+
+  /* stavba stránky z app/hra.css v jejích barvách */
+  --h-desk: #12040C; --h-desk-ink: #F8E7EF; --h-top: #1A0611;
+  --h-sheet: #1F0A17; --h-ink: #F8E7EF; --h-focus: #FF2E88; --h-width: 1000px;
 
   --pink-hot:   #FF2E88;
   --pink-soft:  #FF6FA5;
@@ -491,6 +497,9 @@ tr:nth-child(n+41) .mask-blip-rose { animation:none; }
   to   { transform:translateX(0);   opacity:1; }
 }
 .toast-slide { animation: slide-in-right 0.3s ease-out; }
+.toast { max-width: 320px; padding: 10px 16px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.4); background: var(--c-success); color: #F4ECDF; font-size: 0.875rem; font-weight: 500; }
+.toast[data-type="error"] { background: var(--destructive); }
+.toast[data-type="info"] { background: var(--c-teal); }
 
 @keyframes rank-update {
   0%   { background: rgba(16,128,128,0.15); }
@@ -938,7 +947,7 @@ tr:nth-child(n+41) .mask-blip-rose { animation:none; }
    Jen pět barev manuálu, ostré rohy, bez stínů, linky černé (na petrolejové
    bílé). h1, h2 a tlačítka Inknut Antiqua regular, ostatní Inria Serif. */
 .spis-screen, .spis, .kn {
-  --s-red: #72150C; --s-teal: #14797C; --s-ochre: #DDB57E; --s-black: #060606; --s-white: #FFFFFF;
+  --s-red: var(--ak-red); --s-teal: var(--ak-teal); --s-ochre: var(--ak-ochre); --s-black: var(--ak-black); --s-white: var(--ak-white);
   --s-accent: var(--s-red);
   --font-display: var(--font-inknut); --font-sans: var(--font-inria); --font-mono: var(--font-inria);
 }
@@ -1250,7 +1259,7 @@ button.kn-tile { width: 100%; height: 100%; text-align: left; cursor: pointer; f
    nebo rudá plocha s bílým textem, chyba = rudá plocha. Linky černé/bílé.
    h1, h2 a tlačítka Inknut Antiqua (jen regular), ostatní Inria Serif. */
 .pr {
-  --p-red: #72150C; --p-teal: #14797C; --p-ochre: #DDB57E; --p-black: #060606; --p-white: #FFFFFF;
+  --p-red: var(--ak-red); --p-teal: var(--ak-teal); --p-ochre: var(--ak-ochre); --p-black: var(--ak-black); --p-white: var(--ak-white);
   --p-desk: var(--p-red); --p-ink: var(--p-black); --p-sheet: var(--p-ochre); --p-field: var(--p-white);
   --font-display: var(--font-inknut); --font-sans: var(--font-inria); --font-mono: var(--font-inria);
   flex: 1; min-height: 100vh; background: var(--p-desk); color: var(--p-ink);
