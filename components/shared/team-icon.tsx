@@ -4,7 +4,7 @@ import React from "react"
 import { IconShield } from "@tabler/icons-react"
 import { TEAM_ICONS } from "@/lib/data"
 
-// Šedá platí v Přípravě a na projekci; v herních obrazovkách bere ikona barvu textu (hra.css).
+// Šedá platí v Přípravě; v herních obrazovkách bere ikona barvu textu (hra.css).
 export function TeamIcon({
   teamId, size = 16, strokeWidth = 1.8,
 }: {

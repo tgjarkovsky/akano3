@@ -481,17 +481,6 @@ tr:nth-child(n+41) .mask-blip-rose { animation:none; }
 .teal-btn           { background:var(--teal-700) !important; color:var(--bone-100) !important; }
 .teal-btn:hover     { background:var(--teal-600) !important; }
 
-@keyframes alarm-pulse {
-  0%,100% { opacity:1; background-color:#c0392b; }
-  50%     { opacity:.85; background-color:#e74c3c; }
-}
-@keyframes alarm-flash {
-  0%,100% { opacity:1; }
-  50%     { opacity:0; }
-}
-.alarm-overlay    { animation: alarm-pulse 1.2s ease-in-out infinite; }
-.alarm-flash-text { animation: alarm-flash 0.8s step-end infinite; }
-
 @keyframes slide-in-right {
   from { transform:translateX(100%); opacity:0; }
   to   { transform:translateX(0);   opacity:1; }

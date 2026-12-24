@@ -60,10 +60,10 @@ function CharacterRouter() {
   })
 
   // Vzhled drží app/hra.css: okrové tělo, pozadí podle role. Skrytá Růže vypadá
-  // jako student, odkrytá má vlastní téma. Projekce má zatím vzhled ve své komponentě.
+  // jako student, odkrytá má vlastní téma.
   const role = currentUser?.role
   const themeClass =
-    !role || role === "display" ? "" :
+    !role ? "" :
     role === "ruze" && !ruzeHidden ? "theme-ruze" : "hra"
   const lookRole = role === "ruze" ? "student" : role
 

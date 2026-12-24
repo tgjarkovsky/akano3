@@ -11,7 +11,7 @@ import {
 import { useGame } from "@/lib/game-context"
 import type { AlarmState } from "@/lib/types"
 
-const ALARM_TYPES: { type: AlarmState["type"]; label: string; Icon: React.ElementType }[] = [
+export const ALARM_TYPES: { type: AlarmState["type"]; label: string; Icon: React.ElementType }[] = [
   { type:"evacuation", label:"Evakuace",  Icon:IconRun    },
   { type:"battle",     label:"Do zbraně", Icon:IconSwords },
   { type:"assembly",   label:"Nástup",    Icon:IconUsers  },

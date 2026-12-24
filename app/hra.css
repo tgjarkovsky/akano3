@@ -265,6 +265,56 @@ button.hra-brand { color: inherit; cursor: pointer; }
 .hra-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px 12px; margin: 0; padding: 0; list-style: none; }
 @media (max-width: 860px) { .hra-setup { grid-template-columns: minmax(0, 1fr); } }
 
+/* ── Projekce: čte se z několika metrů, celá se musí vejít na obrazovku ── */
+.hra-wall, .hra-wall-alarm { position: fixed; inset: var(--zkusebna-h, 0px) 0 0; }
+.hra-wall { display: flex; flex-direction: column; background: var(--h-desk); color: var(--h-desk-ink); font-size: clamp(14px, min(1.5vw, 2.7vh), 60px); --h-focus: var(--h-desk-ink); }
+.hra-wall-time { flex: 0 0 6px; background: var(--ak-ochre); transform-origin: left; animation: hra-wall-time linear both; }
+@keyframes hra-wall-time { from { transform: scaleX(0); } }
+.hra-wall-top { display: flex; align-items: center; gap: 0 1.2em; padding: 0.5em 1em 0; }
+.hra-wall .hra-brand { font-size: 1em; padding-bottom: 0.4em; }
+.hra-wall .hra-brand img { width: auto; height: 2.2em; }
+.hra-wall-top nav { display: flex; align-self: flex-end; gap: 0.2em; margin-right: auto; }
+.hra-wall-top button { padding: 0.6em 0.9em; border: 0; background: none; color: inherit; font-family: var(--font-display); font-size: 1em; line-height: 1.2; cursor: pointer; }
+.hra-wall-top button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hra-wall-top button[aria-pressed="true"] { background: var(--h-sheet); color: var(--h-ink); text-decoration: none; --h-focus: var(--h-ink); }
+.hra-wall-top button:focus-visible { outline-offset: -4px; }
+.hra-wall-live { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.25em 0.7em; background: var(--ak-white); color: var(--ak-black); font-weight: 700; }
+.hra-wall-clock { font-size: 1.4em; font-weight: 700; }
+.hra-wall-sheet { flex: 1 1 0; min-height: 0; margin: 0 1em 1em; padding: 0.6em 1em; background: var(--h-sheet); color: var(--h-ink); }
+
+.hra-wall-list { container-type: size; height: 100%; margin: 0; padding: 0; list-style: none; }
+.hra-wall-list { display: grid; grid-auto-flow: column; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows-3), minmax(0, 1fr)); gap: 0 2.5%; }
+.hra-wall-list li { display: flex; align-items: center; gap: 0.4em; min-width: 0; border-bottom: 1px solid var(--h-ink); font-size: min(calc(100cqh / var(--rows-3) * 0.48), 2.3cqw); line-height: 1.2; }
+.hra-wall-list .team-icon { width: 1.1em; height: 1.1em; }
+.hra-wall-rank { flex: 0 0 1.7em; padding: 0.1em 0; text-align: center; }
+[data-top] > .hra-wall-rank { background: var(--ak-black); color: var(--ak-white); font-weight: 700; }
+.hra-wall-name { flex: 1 1 0; min-width: 0; overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.hra-wall-shift { font-size: 0.7em; }
+.hra-wall-list b { min-width: 2em; font-size: 1.2em; text-align: right; }
+@media (max-aspect-ratio: 3/2) {
+  .hra-wall-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows-2), minmax(0, 1fr)); }
+  .hra-wall-list li { font-size: min(calc(100cqh / var(--rows-2) * 0.48), 3.4cqw); }
+}
+.hra-wall-chart { height: 100%; background: var(--ak-black); color: var(--ak-white); }
+.hra-wall-chart .hra-empty { padding: 1em; font-size: 1em; }
+
+/* Rudá a černá se střídají po vteřině, zpráva zůstává celou dobu čitelná. */
+.hra-wall-alarm { z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 2vh; padding: 3vh 5vw; overflow: auto; background: var(--ak-red); color: var(--ak-white); text-align: center; animation: hra-wall-alarm 2s step-end infinite; }
+.hra-wall-alarm svg { flex: 0 0 auto; font-size: min(14vw, 24vh); }
+.hra-wall-alarm p { margin: 0; font-size: max(1rem, min(2.4vw, 4.2vh)); font-weight: 700; }
+.hra-wall-alarm h1 { margin: 0; line-height: 1.25; overflow-wrap: anywhere; }
+@keyframes hra-wall-alarm { 50% { background: var(--ak-black); } }
+@media (prefers-reduced-motion: reduce) { .hra-wall-alarm { animation: none; } }
+
+/* Telefon: jeden sloupec, který se posouvá. */
+@media (max-width: 639px) {
+  .hra-wall-top { flex-wrap: wrap; }
+  .hra-wall-top nav { order: 1; width: 100%; }
+  .hra-wall-sheet { overflow: auto; }
+  .hra-wall-list { display: block; container-type: normal; height: auto; }
+  .hra-wall-list li { min-height: 42px; font-size: 1.05rem; }
+}
+
 /* ── Knihovna a Informace ── */
 .hra-select { min-height: 40px; padding: 0 10px; border: 1px solid var(--ak-black); border-radius: 0; background: var(--ak-white); color: var(--ak-black); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
 .hra-search { position: relative; flex: 0 1 280px; }
