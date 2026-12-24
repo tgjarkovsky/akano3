@@ -3,13 +3,14 @@
 import React, { useState, useMemo } from "react"
 import {
   IconPlus, IconDashboard, IconList, IconChartLine, IconStar,
-  IconBell, IconSettings, IconTrophy, IconClipboardList,
+  IconBell, IconSettings, IconClipboardList,
 } from "@tabler/icons-react"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { useGame } from "@/lib/game-context"
 import { ScoreboardComponent, type ScoreMode } from "@/components/panels/scoreboard"
 import { PointAssignmentForm } from "@/components/panels/point-assignment"
 import { PointAssignmentSheet, DashboardTabsList, SectionCard, type DashboardTab } from "@/components/shared/dashboard-parts"
+import { TeamIcon } from "@/components/shared/team-icon"
 import { TransactionLog } from "@/components/panels/transaction-log"
 import { ChartsPanel } from "@/components/panels/charts"
 import { KaichiPanel } from "@/components/panels/kaichi"
@@ -21,7 +22,7 @@ const tabs: DashboardTab[] = [
   { value:"points",   label:"Zadávání bodů", Icon:IconPlus },
   { value:"log",      label:"Log",           Icon:IconList },
   { value:"charts",   label:"Grafy",         Icon:IconChartLine },
-  { value:"kaichi",   label:"čišiki",        Icon:IconStar },
+  { value:"kaichi",   label:"Čišiki",        Icon:IconStar },
   { value:"alarm",    label:"Alarm",         Icon:IconBell },
   { value:"settings", label:"Nastavení",     Icon:IconSettings },
 ]
@@ -33,27 +34,6 @@ export function GMDashboard() {
   const sorted    = useMemo(() => [...teams].sort((a,b) => b.points - a.points), [teams])
   const leader    = sorted[0]
   const activeRun = useMemo(() => runs.find(r => r.id === activeRunId), [runs, activeRunId])
-
-  const statCard = (icon: React.ElementType, label: string, value: string | number, accent?: string) => {
-    const Icon = icon
-    const color = accent ?? "#E0B080"
-    return (
-      <div style={{
-        backgroundColor:"var(--c-bg-card)", borderRadius:10, padding:"16px 20px",
-        display:"flex", alignItems:"center", gap:14,
-        border:"1px solid var(--c-border)",
-        boxShadow:"0 1px 4px rgba(0,0,0,0.08)",
-      }}>
-        <div style={{ backgroundColor: color + "18", padding:10, borderRadius:8, color }}>
-          <Icon size={22} />
-        </div>
-        <div>
-          <p style={{ color:"var(--c-text-muted)", fontSize:"0.72rem", letterSpacing:"0.08em", marginBottom:2 }}>{label}</p>
-          <p style={{ color:"var(--c-text)", fontWeight:900, fontSize:"1.3rem", fontFamily:"monospace", lineHeight:1 }}>{value}</p>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <div>
@@ -80,10 +60,16 @@ export function GMDashboard() {
 
         <div className="hra-sheet">
         <TabsContent value="overview">
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))", gap:12, marginBottom:24 }}>
-            {statCard(IconTrophy, "Vedoucí tým",  leader?.name ?? "—")}
-            {statCard(IconBell,   "Alarm",         alarmState.active ? "AKTIVNÍ" : "Klid", alarmState.active ? "#D96A5C" : "#5BBF87")}
-          </div>
+          <dl className="hra-stats">
+            <div>
+              <dt>Vedoucí tým</dt>
+              <dd>{leader ? <><TeamIcon teamId={leader.id} size={22} /> {leader.name}</> : "–"}</dd>
+            </div>
+            <div data-alarm={alarmState.active || undefined}>
+              <dt>Alarm</dt>
+              <dd>{alarmState.active ? <><IconBell size={22} /> {alarmState.message || "Aktivní"}</> : "Klid"}</dd>
+            </div>
+          </dl>
           <div className="hra-overview">
             <SectionCard title="Žebříček týmů">
               <ScoreboardComponent mode={sbMode} compact showModeToggle onModeChange={setSbMode} />

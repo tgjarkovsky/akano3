@@ -13,8 +13,3 @@ export function TeamIcon({
   const Icon = teamId ? (TEAM_ICONS[teamId] ?? IconShield) : IconShield
   return <Icon className="team-icon" size={size} color="#888" strokeWidth={strokeWidth} style={{ flexShrink:0 }} />
 }
-
-// Legacy alias — keep so existing call-sites that pass only color still compile
-export function TeamDot({ color: _color, teamId }: { color: string; teamId?: string }) {
-  return <TeamIcon teamId={teamId} size={15} />
-}

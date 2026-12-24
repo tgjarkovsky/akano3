@@ -1,6 +1,6 @@
 # Herní obrazovky podle vizuálního manuálu
 
-Stav: schváleno 24. 12. 2026, etapy 0 až 4 hotové ve větvi. Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
+Stav: schváleno 24. 12. 2026, etapy 0 až 5 hotové ve větvi. Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
 pravidla jsou v `docs/vizualni-manual.md`. Nahrazuje vzhled ze specifikace
 `docs/superpowers/specs/2026-07-29-role-themes-design.md`.
 
@@ -96,7 +96,7 @@ z několika metrů, graf týmů, celoobrazovkový alarm.
 - Skrytý režim nesmí Čiu prozradit. Štítek „Růže“ z hlavičky zmizel v etapě 2. Zbývá tlačítko
   Rozhlas, štítek „Růže“ u Čiu v učitelově záložce Lidé, volba „Růže“ ve filtru logu
   a přepínač „ACCESS: STANDARD“, které studenti nemají (bylo tak i před přestylováním). Rozhodnout, jestli je při skrytí schovat.
-- Smazat nepoužité `.dark`, `.theme-teal` a písma, která už nikdo nečte (Příprava a Čiu část
+- Smazat `components/ui/switch.tsx`, od etapy 5 ho nic nepoužívá, a nepoužité `.dark`, `.theme-teal` a písma, která už nikdo nečte (Příprava a Čiu část
   z nich dál potřebují).
 - Projít všechny role naráz ve Zkušebně, teprve pak nabídnout spojení do `main` a push.
 

@@ -238,6 +238,33 @@ button.hra-brand { color: inherit; cursor: pointer; }
 @media (max-width: 1000px) { .hra-tiles-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .hra-tiles-four { grid-template-columns: minmax(0, 1fr); } }
 
+.hra-level[data-slot="select-trigger"] { min-width: 90px; font-size: 1rem; font-weight: 700; }
+.hra-pick[data-slot="select-trigger"] { min-width: 180px; font-size: 1rem; }
+
+.hra-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 28px; border: solid var(--h-ink); border-width: 1px 0; }
+.hra-stats > div { padding: 10px 16px 12px 0; }
+.hra-stats > div + div { padding-left: 16px; border-left: 1px solid var(--h-ink); }
+.hra-stats dt { font-size: 0.85rem; }
+.hra-stats dd { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 1.4rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.hra-stats svg { flex: 0 0 auto; }
+.hra-stats > div[data-alarm] { background: var(--h-alt); color: var(--h-on); }
+
+.hra-setup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 36px 48px; font-size: 1rem; }
+.hra-setup > section { display: grid; gap: 14px; }
+.hra-setup-wide { grid-column: 1 / -1; }
+.hra-setup :is(h2, h3, p) { margin: 0; }
+.hra-setup h2 { font-size: 1.5rem; }
+.hra-setup h3 { margin-bottom: 6px; font-size: 1.1rem; }
+.hra-setup :is([data-slot="input"], .hra-select) { width: 100%; min-height: 44px; font-size: 1rem; }
+.hra-row { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.hra-row .hra-field { flex: 0 1 130px; }
+.hra-row [data-slot="button"] { min-height: 44px; padding: 0 18px; }
+.hra-plate { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 18px; background: var(--h-pick); color: var(--h-on); --h-focus: var(--h-on); }
+.hra-plate p { flex: 1 1 140px; }
+.hra-plate b { display: block; font-size: 1.5rem; line-height: 1.2; }
+.hra-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px 12px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 860px) { .hra-setup { grid-template-columns: minmax(0, 1fr); } }
+
 /* ── Knihovna a Informace ── */
 .hra-select { min-height: 40px; padding: 0 10px; border: 1px solid var(--ak-black); border-radius: 0; background: var(--ak-white); color: var(--ak-black); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
 .hra-search { position: relative; flex: 0 1 280px; }
