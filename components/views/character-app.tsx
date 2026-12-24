@@ -85,7 +85,7 @@ function CharacterRouter() {
         <AlarmBannerStrip />
         <TopBar showBroadcast={role !== "student"} ruzeHidden={ruzeHidden} />
       </>}
-      <div className="hra-page" style={role === "library" ? { paddingTop:16 } : undefined}>
+      <div className="hra-page">
         {role === "student" && <StudentDashboard />}
         {role === "ruze"    && <RuzeDashboard hidden={ruzeHidden} onToggle={toggleRuzeHidden} />}
         {role === "teacher" && <TeacherDashboard />}

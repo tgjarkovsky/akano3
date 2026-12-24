@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
-import { IconBooks, IconLogout } from "@tabler/icons-react"
+import { IconLogout } from "@tabler/icons-react"
 import { WikiPanel } from "@/components/panels/wiki"
 import { useGame } from "@/lib/game-context"
 import { romanNumeral } from "@/lib/utils"
@@ -23,40 +23,28 @@ export function LibraryView() {
   }
 
   return (
-    <div className="hra-sheet">
-      <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:20 }}>
-        <IconBooks size={26} color="var(--c-text)" strokeWidth={1.6} />
-        <h1 style={{ fontSize:"1.3rem", fontWeight:700, color:"var(--c-text)", margin:0 }}>Knihovna</h1>
-        <div style={{ flex:1 }} />
-        <label style={{ display:"flex", alignItems:"center", gap:8, fontSize:"0.75rem", letterSpacing:"0.08em", color:"var(--c-text-muted)" }}>
-          ČIŠIKI
-          <select
-            value={kaichi}
-            onChange={e => changeKaichi(Number(e.target.value))}
-            style={{
-              backgroundColor:"var(--c-bg-card)", border:"2px solid var(--c-border-mid)",
-              color:"var(--c-text)", borderRadius:6, padding:"6px 10px",
-              fontSize:"0.85rem", fontFamily:"monospace", fontWeight:700,
-              boxShadow:"var(--shadow-print-sm)", cursor:"pointer",
-            }}
-          >
-            {KAICHI_OPTIONS.map(k => (
-              <option key={k} value={k}>{k === 0 ? "0" : romanNumeral(k)}</option>
-            ))}
-          </select>
-        </label>
-        <button onClick={logout} style={{
-          all:"unset", boxSizing:"border-box", display:"flex", alignItems:"center", gap:6,
-          padding:"8px 14px", cursor:"pointer", borderRadius:6,
-          border:"2px solid var(--c-border-mid)", backgroundColor:"var(--c-bg-card)",
-          fontWeight:700, fontSize:"0.85rem", color:"var(--c-text)",
-          boxShadow:"var(--shadow-print-sm)",
-        }}>
-          <IconLogout size={16} /> Odejít
-        </button>
-      </div>
+    <>
+      <header className="hra-in hra-on-desk hra-title">
+        <div className="hra-top-side">
+          <span className="hra-brand"><img src="/akano3-kruh.png" alt="Akano3" width={40} height={42} /></span>
+          <h1>Knihovna</h1>
+        </div>
+        <div className="hra-top-side">
+          <label className="hra-who">
+            Stupeň čišiki
+            <select className="hra-select" value={kaichi} onChange={e => changeKaichi(Number(e.target.value))}>
+              {KAICHI_OPTIONS.map(k => (
+                <option key={k} value={k}>{k === 0 ? "0" : romanNumeral(k)}</option>
+              ))}
+            </select>
+          </label>
+          <button onClick={logout} className="hra-btn"><IconLogout size={16} /> Odejít</button>
+        </div>
+      </header>
 
-      <WikiPanel characterId="LIB1" kaichiLevel={kaichi} kaichiOverride={kaichi} />
-    </div>
+      <div className="hra-sheet">
+        <WikiPanel characterId="LIB1" kaichiLevel={kaichi} kaichiOverride={kaichi} />
+      </div>
+    </>
   )
 }

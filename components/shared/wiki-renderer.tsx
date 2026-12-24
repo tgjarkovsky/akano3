@@ -23,12 +23,10 @@ const InlineLinkContext = React.createContext<LinkCtx>({})
 
 function renderLink(slug: string, label: string, key: string, ctx: LinkCtx): React.ReactNode {
   const state = ctx.onNavigate && ctx.resolveLink ? ctx.resolveLink(slug) : "missing"
-  if (state === "locked") return <span key={key} style={{ color:"#d4a017", fontFamily:"monospace" }}>███</span>
+  if (state === "locked") return <span key={key} className="wk-lock">███</span>
   if (state === "missing") return label
   return (
-    <button key={key} onClick={() => ctx.onNavigate?.(slug)} style={{
-      all:"unset", cursor:"pointer", color:"var(--c-accent)", textDecoration:"underline",
-    }}>
+    <button key={key} onClick={() => ctx.onNavigate?.(slug)} className="wk-link">
       {label}
     </button>
   )
@@ -37,17 +35,17 @@ function renderLink(slug: string, label: string, key: string, ctx: LinkCtx): Rea
 function renderMdLine(line: string, idx: number, ctx: LinkCtx): React.ReactNode {
   const inline = (t: string) => inlineFmt(t, ctx)
   // Headings
-  if (line.startsWith("### ")) return <h3 key={idx} style={{ fontSize:"1rem", fontWeight:800, color:"var(--c-text)", margin:"20px 0 6px" }}>{inline(line.slice(4))}</h3>
-  if (line.startsWith("## "))  return <h2 key={idx} style={{ fontSize:"1.15rem", fontWeight:800, color:"var(--c-accent)", margin:"26px 0 8px", borderBottom:"1px solid var(--c-border)", paddingBottom:4 }}>{inline(line.slice(3))}</h2>
-  if (line.startsWith("# "))   return <h1 key={idx} style={{ fontSize:"1.4rem", fontWeight:900, color:"var(--c-text)", margin:"0 0 14px" }}>{inline(line.slice(2))}</h1>
+  if (line.startsWith("### ")) return <h3 key={idx} className="wk-h3">{inline(line.slice(4))}</h3>
+  if (line.startsWith("## "))  return <h2 key={idx} className="wk-h2">{inline(line.slice(3))}</h2>
+  if (line.startsWith("# "))   return <h1 key={idx} className="wk-h1">{inline(line.slice(2))}</h1>
   // HR
-  if (line.match(/^---+$/)) return <hr key={idx} style={{ border:"none", borderTop:"1px solid var(--c-border)", margin:"18px 0" }} />
+  if (line.match(/^---+$/)) return <hr key={idx} className="wk-hr" />
   // Bullet list
   if (line.startsWith("- ") || line.startsWith("* ")) {
     return (
-      <div key={idx} style={{ display:"flex", gap:8, margin:"3px 0", paddingLeft:8 }}>
-        <span style={{ color:"var(--c-accent)", fontWeight:900, flexShrink:0, marginTop:2 }}>·</span>
-        <span style={{ color:"var(--c-text)", fontSize:"0.9rem", lineHeight:1.65 }}>{inline(line.slice(2))}</span>
+      <div key={idx} className="wk-li">
+        <span className="wk-dot">·</span>
+        <span>{inline(line.slice(2))}</span>
       </div>
     )
   }
@@ -55,27 +53,24 @@ function renderMdLine(line: string, idx: number, ctx: LinkCtx): React.ReactNode 
   const numMatch = line.match(/^(\d+)\. (.+)$/)
   if (numMatch) {
     return (
-      <div key={idx} style={{ display:"flex", gap:8, margin:"3px 0", paddingLeft:8 }}>
-        <span style={{ color:"var(--c-accent)", fontWeight:700, flexShrink:0, minWidth:20, fontSize:"0.85rem" }}>{numMatch[1]}.</span>
-        <span style={{ color:"var(--c-text)", fontSize:"0.9rem", lineHeight:1.65 }}>{inline(numMatch[2])}</span>
+      <div key={idx} className="wk-li">
+        <span className="wk-num">{numMatch[1]}.</span>
+        <span>{inline(numMatch[2])}</span>
       </div>
     )
   }
   // Blockquote
   if (line.startsWith("> ")) {
     return (
-      <div key={idx} style={{
-        borderLeft:"3px solid var(--c-border-mid)", paddingLeft:14, margin:"8px 0",
-        color:"var(--c-text-muted)", fontSize:"0.9rem", fontStyle:"italic",
-      }}>
+      <div key={idx} className="wk-quote">
         {inline(line.slice(2))}
       </div>
     )
   }
   // Empty line
-  if (!line.trim()) return <div key={idx} style={{ height:10 }} />
+  if (!line.trim()) return <div key={idx} className="wk-gap" />
   // Normal paragraph
-  return <p key={idx} style={{ margin:"4px 0", color:"var(--c-text)", fontSize:"0.9rem", lineHeight:1.75 }}>{inline(line)}</p>
+  return <p key={idx} className="wk-p">{inline(line)}</p>
 }
 
 function inlineFmt(text: string, ctx: LinkCtx): React.ReactNode {
@@ -94,9 +89,9 @@ function inlineStyle(text: string): React.ReactNode {
   // eslint-disable-next-line no-cond-assign
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) parts.push(text.slice(last, m.index))
-    if (m[2] != null) parts.push(<strong key={m.index} style={{ fontWeight:800, color:"var(--c-text)" }}>{m[2]}</strong>)
-    else if (m[3] != null) parts.push(<em key={m.index} style={{ color:"var(--c-text-muted)" }}>{m[3]}</em>)
-    else if (m[4] != null) parts.push(<code key={m.index} style={{ backgroundColor:"var(--c-bg-section)", padding:"1px 5px", borderRadius:4, fontSize:"0.85em", fontFamily:"monospace" }}>{m[4]}</code>)
+    if (m[2] != null) parts.push(<strong key={m.index}>{m[2]}</strong>)
+    else if (m[3] != null) parts.push(<em key={m.index}>{m[3]}</em>)
+    else if (m[4] != null) parts.push(<code key={m.index}>{m[4]}</code>)
     last = m.index + m[0].length
   }
   if (last < text.length) parts.push(text.slice(last))
@@ -108,58 +103,41 @@ function MdBlock({ lines, struck }: { lines: string[]; struck?: boolean }) {
   const body = <>{lines.map((l, i) => renderMdLine(l, i, ctx))}</>
   if (!struck) return body
   return (
-    <div style={{ textDecoration:"line-through", opacity:0.45 }}>
+    <div className="wk-struck">
       {body}
+    </div>
+  )
+}
+
+/** Štítek utajeného oddílu nebo revize. Kolečko se stupněm ukazuje jen Příprava. */
+function LevelTag({ text, level }: { text: string; level: number }) {
+  return (
+    <div className="wk-tag">
+      <span className="wk-level" aria-hidden>{romanNumeral(level)}</span>
+      <span>{text} · ČIŠIKI {romanNumeral(level)}</span>
     </div>
   )
 }
 
 function RevisionBlock({ lines, requiredLevel }: { lines: string[]; requiredLevel: number }) {
   return (
-    <div style={{
-      borderLeft:"2px solid #c0392b", paddingLeft:14,
-      backgroundColor:"rgba(192,57,43,0.06)", borderRadius:"0 6px 6px 0",
-      padding:"10px 14px", margin:"10px 0",
-    }}>
-      <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:6 }}>
-        <span style={{
-          width:18, height:18, borderRadius:"50%",
-          border:"1px solid #c0392b", backgroundColor:"#1a0000",
-          display:"inline-flex", alignItems:"center", justifyContent:"center",
-          fontSize:"0.5rem", color:"#c0392b", fontFamily:"monospace", fontWeight:700, flexShrink:0,
-        }}>
-          {romanNumeral(requiredLevel)}
-        </span>
-        <span style={{ fontSize:"0.65rem", color:"#c0392b", letterSpacing:"0.1em" }}>
-          REVIZE · ČIŠIKI {romanNumeral(requiredLevel)}
-        </span>
-      </div>
+    <div className="wk-note wk-revision">
+      <LevelTag text="REVIZE" level={requiredLevel} />
       <MdBlock lines={lines} />
     </div>
   )
 }
+
+// Šířky začerněných řádků v procentech; pevné, aby se při překreslení neměnily.
+const BARS = [96, 88, 99, 82, 93]
 
 function RedactedBlock({ lines, requiredLevel, unlocked, struck }: {
   lines: string[]; requiredLevel: number; unlocked: boolean; struck?: boolean
 }) {
   if (unlocked) {
     return (
-      <div style={{
-        borderLeft:"2px solid rgba(212,160,23,0.5)", paddingLeft:14,
-        backgroundColor:"rgba(212,160,23,0.04)", borderRadius:"0 6px 6px 0",
-        padding:"10px 14px", margin:"10px 0",
-      }}>
-        <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:6 }}>
-          <span style={{
-            width:18, height:18, borderRadius:"50%",
-            border:"1px solid #d4a017", backgroundColor:"#1a0a00",
-            display:"inline-flex", alignItems:"center", justifyContent:"center",
-            fontSize:"0.5rem", color:"#d4a017", fontFamily:"monospace", fontWeight:700, flexShrink:0,
-          }}>
-            {romanNumeral(requiredLevel)}
-          </span>
-          <span style={{ fontSize:"0.65rem", color:"#d4a017", letterSpacing:"0.1em" }}>UTAJENO · ČIŠIKI {romanNumeral(requiredLevel)}</span>
-        </div>
+      <div className="wk-note wk-secret">
+        <LevelTag text="UTAJENO" level={requiredLevel} />
         <MdBlock lines={lines} struck={struck} />
       </div>
     )
@@ -170,33 +148,14 @@ function RedactedBlock({ lines, requiredLevel, unlocked, struck }: {
   const barCount = Math.max(1, Math.min(6, Math.ceil(charCount / 80)))
 
   return (
-    <div style={{
-      margin:"10px 0",
-      backgroundColor:"var(--c-bg-section)",
-      border:"1px solid var(--c-border)",
-      borderRadius:8, padding:"14px 16px",
-      userSelect:"none",
-    }}>
-      <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
-        <span style={{ fontSize:"0.65rem", color:"var(--c-text-muted)", letterSpacing:"0.1em" }}>
-          ███ VYŽADUJE ČIŠIKI {romanNumeral(requiredLevel)} ███
-        </span>
-      </div>
-      <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
-        {Array.from({ length: barCount }).map((_, i) => (
-          <div key={i} style={{
-            height:14, borderRadius:3,
-            backgroundColor:"var(--c-text)",
-            width: i === barCount - 1 ? `${40 + Math.random() * 45}%` : `${75 + Math.random() * 25}%`,
-            opacity:0.85,
-          }} />
-        ))}
-      </div>
+    <div className="wk-locked">
+      <p>███ VYŽADUJE ČIŠIKI {romanNumeral(requiredLevel)} ███</p>
+      {Array.from({ length: barCount }).map((_, i) => (
+        <div key={i} style={{ width: `${i === barCount - 1 ? 60 : BARS[i % BARS.length]}%` }} />
+      ))}
     </div>
   )
 }
-
-
 
 /** Kolik sloupců chceme pro daný počet karet, aby žádná neosiřela. */
 function sloupce(pocet: number): number {
@@ -224,17 +183,8 @@ function groupCards(blocks: Block[]): (Block | CardBlockT[])[] {
 
 function CardBlock({ title, lines }: { title: string; lines: string[] }) {
   return (
-    <div style={{
-      border:"1px solid var(--c-border-mid)", borderRadius:8,
-      backgroundColor:"var(--c-bg-section)", padding:"12px 16px 14px",
-    }}>
-      <div style={{
-        fontWeight:800, fontSize:"0.85rem", color:"var(--c-accent)",
-        letterSpacing:"0.04em", marginBottom:8,
-        borderBottom:"1px solid var(--c-border)", paddingBottom:6,
-      }}>
-        {title}
-      </div>
+    <div className="wk-card">
+      <div className="wk-card-title">{title}</div>
       <MdBlock lines={lines} />
     </div>
   )
@@ -244,16 +194,15 @@ export function WikiRenderer({ content, kaichiLevel, onNavigate, resolveLink }: 
   const blocks = parseBlocks(content)
   return (
     <InlineLinkContext.Provider value={{ onNavigate, resolveLink }}>
-    <div>
+    <div className="wk">
       {groupCards(blocks).map((block, i) => {
         if (Array.isArray(block)) {
           return (
-            <div key={i} style={{
-              display:"grid", gap:10, margin:"12px 0",
+            <div key={i} className="wk-cards" style={{
               // Počet sloupců se odvozuje od počtu karet, ne od šířky: jinak by
               // čtyři karty na širokém displeji vyšly 3+1 a jedna by osiřela.
               // minmax drží spodní hranici, takže na úzkém displeji zůstane jeden sloupec.
-              gridTemplateColumns: `repeat(auto-fit, minmax(${Math.floor(680 / sloupce(block.length))}px, 1fr))`,
+              gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${Math.floor(680 / sloupce(block.length))}px), 1fr))`,
             }}>
               {block.map((c, j) => <CardBlock key={j} title={c.title} lines={c.lines} />)}
             </div>

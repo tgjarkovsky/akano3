@@ -5,8 +5,8 @@ import { computeHulls, createSimulation, wrapTitle, type MapLayout, type SimNode
 import type { WikiLink } from "@/lib/types"
 import type { Simulation } from "d3-force"
 
-// 7 pevných odstínů pro obálky shluků — nízká sytost, funguje ve světlém i tmavém tématu
-const HULL_HUES = [210, 30, 120, 275, 350, 170, 55]
+// Popisky mají 16 jednotek, takže od tohohle měřítka mají na obrazovce aspoň 12 px.
+const READABLE = 0.75
 
 interface Props {
   layout: MapLayout
@@ -19,7 +19,7 @@ interface Props {
 
 export function WikiMap({ layout, links, selectedSlug, onSelect, matchedSlugs, queryActive }: Props) {
   const svgRef = useRef<SVGSVGElement>(null)
-  const [view, setView] = useState({ tx: 0, ty: 0, scale: 1 })
+  const [view, setView] = useState({ tx: 0, ty: 0, scale: READABLE })   // tx, ty v px
   const [nodes, setNodes] = useState<SimNode[]>([])
   const [hovered, setHovered] = useState<string | null>(null)
   const pan = useRef<{ px: number; py: number; tx: number; ty: number } | null>(null)
@@ -29,7 +29,7 @@ export function WikiMap({ layout, links, selectedSlug, onSelect, matchedSlugs, q
   // Živá simulace: startuje z usazeného layoutu, tahání uzlu ji rozehřeje.
   useEffect(() => {
     const simNodes: SimNode[] = layout.nodes.map(n => ({ ...n }))
-    const sim = createSimulation(simNodes, links)
+    const sim = createSimulation(simNodes, links, layout.dx, layout.dy)
       .alpha(0).alphaDecay(0.03)
       .on("tick", () => setNodes([...simNodes]))
       .stop()
@@ -42,25 +42,35 @@ export function WikiMap({ layout, links, selectedSlug, onSelect, matchedSlugs, q
 
   const pos = useMemo(() => new Map(nodes.map(n => [n.slug, n])), [nodes])
   const hulls = useMemo(() => (nodes.length ? computeHulls(nodes) : []), [nodes])
-  const hullHue = useMemo(() => {
-    const cats = [...new Set(layout.nodes.map(n => n.category))]
-    return new Map(cats.map((c, i) => [c, HULL_HUES[i % HULL_HUES.length]]))
-  }, [layout])
 
-  // převod z px prohlížeče do jednotek viewBoxu
-  function toViewUnits(clientX: number, clientY: number) {
-    const rect = svgRef.current!.getBoundingClientRect()
-    const scale = Math.min(rect.width / layout.width, rect.height / layout.height)
-    const ox = (rect.width - layout.width * scale) / 2
-    const oy = (rect.height - layout.height * scale) / 2
-    return {
-      x: (clientX - rect.left - ox) / scale,
-      y: (clientY - rect.top - oy) / scale,
+  // Celá mapa, pokud se vejde čitelně. Jinak v čitelném měřítku kolem vybraného článku.
+  const posRef = useRef(pos)
+  posRef.current = pos
+  useEffect(() => {
+    const svg = svgRef.current
+    if (!svg) return
+    const place = () => {
+      const { width, height } = svg.getBoundingClientRect()
+      const scale = Math.min(1.2, Math.max(READABLE, Math.min(width / layout.width, height / layout.height)))
+      const sel = selectedSlug ? posRef.current.get(selectedSlug) : null
+      // okraj mapy se nemá odlepit od okraje rámu
+      const axis = (box: number, size: number, focus: number) =>
+        size * scale <= box ? (box - size * scale) / 2 : Math.min(0, Math.max(box - size * scale, box / 2 - focus * scale))
+      setView({ scale, tx: axis(width, layout.width, sel?.x ?? layout.width / 2), ty: axis(height, layout.height, sel?.y ?? layout.height / 2) })
     }
+    const observer = new ResizeObserver(place)
+    observer.observe(svg)
+    return () => observer.disconnect()
+  }, [layout, selectedSlug])
+
+  // z px prohlížeče do px v rámu mapy
+  function toFrame(clientX: number, clientY: number) {
+    const rect = svgRef.current!.getBoundingClientRect()
+    return { x: clientX - rect.left, y: clientY - rect.top }
   }
-  // z jednotek viewBoxu do souřadnic světa (pod pan/zoom transformací)
+  // z px prohlížeče do souřadnic světa (pod pan/zoom transformací)
   function toWorld(clientX: number, clientY: number) {
-    const p = toViewUnits(clientX, clientY)
+    const p = toFrame(clientX, clientY)
     return { x: (p.x - view.tx) / view.scale, y: (p.y - view.ty) / view.scale }
   }
 
@@ -70,7 +80,7 @@ export function WikiMap({ layout, links, selectedSlug, onSelect, matchedSlugs, q
     if (!svg) return
     function onWheel(e: WheelEvent) {
       e.preventDefault()
-      const p = toViewUnits(e.clientX, e.clientY)
+      const p = toFrame(e.clientX, e.clientY)
       setView(v => {
         const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15
         const scale = Math.min(4, Math.max(0.4, v.scale * factor))
@@ -82,7 +92,7 @@ export function WikiMap({ layout, links, selectedSlug, onSelect, matchedSlugs, q
     svg.addEventListener("wheel", onWheel, { passive: false })
     return () => svg.removeEventListener("wheel", onWheel)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [layout.width, layout.height])
+  }, [])
 
   function startNodeDrag(slug: string, e: React.PointerEvent) {
     e.stopPropagation()
@@ -93,7 +103,7 @@ export function WikiMap({ layout, links, selectedSlug, onSelect, matchedSlugs, q
   }
 
   function onPointerDown(e: React.PointerEvent<SVGSVGElement>) {
-    const p = toViewUnits(e.clientX, e.clientY)
+    const p = toFrame(e.clientX, e.clientY)
     pan.current = { px: p.x, py: p.y, tx: view.tx, ty: view.ty }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
@@ -109,7 +119,7 @@ export function WikiMap({ layout, links, selectedSlug, onSelect, matchedSlugs, q
     }
     const d = pan.current
     if (!d) return
-    const p = toViewUnits(e.clientX, e.clientY)
+    const p = toFrame(e.clientX, e.clientY)
     setView(v => ({ ...v, tx: d.tx + (p.x - d.px), ty: d.ty + (p.y - d.py) }))
   }
 
@@ -129,14 +139,10 @@ export function WikiMap({ layout, links, selectedSlug, onSelect, matchedSlugs, q
     slug !== null && (l.fromSlug === slug || l.toSlug === slug)
 
   return (
-    <div style={{
-      backgroundColor:"var(--c-bg-card)", border:"2px solid var(--c-border-mid)",
-      borderRadius:6, boxShadow:"var(--shadow-print-sm)", overflow:"hidden",
-    }}>
+    <div className="hra-map">
       <svg
         ref={svgRef}
-        viewBox={`0 0 ${layout.width} ${layout.height}`}
-        style={{ display:"block", width:"100%", height:640, cursor:"grab", touchAction:"none" }}
+        aria-label="Mapa článků. Seznam pro čtečky a klávesnici je v Rejstříku."
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -144,26 +150,7 @@ export function WikiMap({ layout, links, selectedSlug, onSelect, matchedSlugs, q
       >
         <g transform={`translate(${view.tx},${view.ty}) scale(${view.scale})`}>
           {/* Obálky shluků — žijí s uzly */}
-          {hulls.map(h => {
-            const hue = hullHue.get(h.category) ?? 210
-            return (
-              <g key={h.category} pointerEvents="none">
-                <rect
-                  x={h.x} y={h.y} width={h.width} height={h.height} rx={24}
-                  fill={`hsla(${hue}, 45%, 50%, 0.09)`}
-                  stroke={`hsla(${hue}, 45%, 50%, 0.35)`}
-                  strokeWidth={1.5}
-                />
-                <text
-                  x={h.x + 16} y={h.y + 24}
-                  style={{ fontSize:12, fontWeight:700, letterSpacing:2, textTransform:"uppercase" }}
-                  fill="var(--c-text-muted)"
-                >
-                  {h.category}
-                </text>
-              </g>
-            )
-          })}
+          {hulls.map(h => <rect key={h.category} className="hra-map-hull" x={h.x} y={h.y} width={h.width} height={h.height} />)}
 
           {/* Hrany */}
           {links.map((l, i) => {
@@ -171,51 +158,36 @@ export function WikiMap({ layout, links, selectedSlug, onSelect, matchedSlugs, q
             if (!a || !b) return null
             const active = touches(l, selectedSlug) || touches(l, hovered)
             return (
-              <line
-                key={i} pointerEvents="none"
-                x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                stroke={l.locked ? "#d4a017" : active ? "var(--c-accent)" : "var(--c-border-mid)"}
-                strokeWidth={active ? 2.5 : 1.5}
-                strokeDasharray={l.locked ? "6 4" : undefined}
-                opacity={active ? 1 : 0.7}
-              />
+              <line key={i} className="hra-map-link" data-active={active || undefined} data-locked={l.locked || undefined}
+                x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
             )
           })}
 
           {/* Uzly */}
           {nodes.map(n => {
-            const dimmed = queryActive && !matchedSlugs.has(n.slug)
-            const selected = n.slug === selectedSlug
             const isHovered = n.slug === hovered
-            const lines = wrapTitle(n.title)
             return (
               <g
                 key={n.slug}
+                className="hra-map-node"
+                data-off={(queryActive && !matchedSlugs.has(n.slug)) || undefined}
+                data-selected={n.slug === selectedSlug || undefined}
                 onPointerDown={e => startNodeDrag(n.slug, e)}
                 onMouseEnter={() => setHovered(n.slug)}
                 onMouseLeave={() => setHovered(h => (h === n.slug ? null : h))}
-                style={{ cursor:"pointer" }}
-                opacity={dimmed ? 0.2 : 1}
               >
-                <circle
-                  cx={n.x} cy={n.y} r={isHovered ? n.r * 1.2 : n.r}
-                  fill={selected ? "var(--c-bg-section)" : "var(--c-bg-card)"}
-                  stroke={selected || isHovered ? "var(--c-accent)" : "var(--c-text)"}
-                  strokeWidth={selected ? 3 : 2}
-                  style={{ transition:"r 120ms" }}
-                />
-                <text
-                  x={n.x} y={n.y + n.r + 15} textAnchor="middle"
-                  style={{ fontSize:12.5, fontWeight:600, paintOrder:"stroke" }}
-                  fill="var(--c-text)" stroke="var(--c-bg-card)" strokeWidth={4}
-                >
-                  {lines.map((line, li) => (
-                    <tspan key={li} x={n.x} dy={li === 0 ? 0 : 14}>{line}</tspan>
+                <circle cx={n.x} cy={n.y} r={isHovered ? n.r * 1.2 : n.r} />
+                <text x={n.x} y={n.y + n.r + 17} textAnchor="middle">
+                  {wrapTitle(n.title).map((line, li) => (
+                    <tspan key={li} x={n.x} dy={li === 0 ? 0 : 17}>{line}</tspan>
                   ))}
                 </text>
               </g>
             )
           })}
+
+          {/* Názvy shluků navrch, ať je nepřekryjí hrany */}
+          {hulls.map(h => <text key={h.category} className="hra-map-name" x={h.x + 10} y={h.y + 6}>{h.category}</text>)}
         </g>
       </svg>
     </div>

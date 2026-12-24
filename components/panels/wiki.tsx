@@ -1,7 +1,8 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
-import { IconBooks, IconListDetails, IconMap2, IconSearch } from "@tabler/icons-react"
+import { IconListDetails, IconMap2, IconSearch } from "@tabler/icons-react"
+import { Input } from "@/components/ui/input"
 import { WikiIndex } from "@/components/panels/wiki-index"
 import { WikiMap } from "@/components/panels/wiki-map"
 import { WikiReader } from "@/components/panels/wiki-reader"
@@ -47,81 +48,56 @@ export function WikiPanel({ characterId, kaichiLevel, kaichiOverride }: {
     [articles, query],
   )
 
-  if (loading) {
-    return <p style={{ color:"var(--c-text-muted)", textAlign:"center", padding:"40px 0" }}>Načítám…</p>
-  }
-
-  if (articles.length === 0) {
-    return (
-      <div style={{ textAlign:"center", padding:"60px 0", display:"flex", flexDirection:"column", alignItems:"center", gap:12 }}>
-        <IconBooks size={48} color="var(--c-text-faint)" strokeWidth={1.2} />
-        <p style={{ color:"var(--c-text-muted)", fontSize:"0.9rem" }}>Zatím žádné informace k dispozici.</p>
-      </div>
-    )
-  }
+  if (loading) return <p className="hra-empty" role="status">Načítám…</p>
+  if (articles.length === 0) return <p className="hra-empty">Zatím žádné informace k dispozici.</p>
 
   const tabs = [
     { key: "map" as const,   label: "Mapa",     Icon: IconMap2 },
     { key: "index" as const, label: "Rejstřík", Icon: IconListDetails },
   ]
+  // Článek se otevře vedle mapy. Dokud není vybraný, má mapa celou šířku.
+  const open = articles.some(a => a.slug === selectedSlug)
 
   return (
-    <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
-      {/* Taby + search */}
-      <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
-        {tabs.map(({ key, label, Icon }) => (
-          <button key={key} onClick={() => setTab(key)} style={{
-            all:"unset", boxSizing:"border-box", display:"flex", alignItems:"center", gap:6,
-            padding:"8px 16px", cursor:"pointer", borderRadius:6,
-            border:"2px solid var(--c-border-mid)", fontWeight:700, fontSize:"0.85rem",
-            color: tab === key ? "var(--c-bg-card)" : "var(--c-text)",
-            backgroundColor: tab === key ? "var(--c-text)" : "var(--c-bg-card)",
-            boxShadow:"var(--shadow-print-sm)",
-          }}>
-            <Icon size={16} /> {label}
-          </button>
-        ))}
-        <div style={{ flex:1 }} />
-        <div style={{
-          display:"flex", alignItems:"center", gap:6, padding:"8px 12px", borderRadius:6,
-          border:"2px solid var(--c-border-mid)", backgroundColor:"var(--c-bg-card)",
-          boxShadow:"var(--shadow-print-sm)",
-        }}>
-          <IconSearch size={16} color="var(--c-text-muted)" />
-          <input
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            placeholder="Hledej…"
-            style={{ all:"unset", width:180, fontSize:"0.85rem", color:"var(--c-text)" }}
-          />
+    <>
+      <div className="hra-head">
+        <div className="hra-pills" role="group" aria-label="Zobrazení">
+          {tabs.map(({ key, label, Icon }) => (
+            <button key={key} className="hra-pill" aria-pressed={tab === key} onClick={() => setTab(key)}>
+              <Icon size={16} /> {label}
+            </button>
+          ))}
         </div>
+        <label className="hra-search">
+          <IconSearch size={18} aria-hidden />
+          <Input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Hledej…" aria-label="Hledat v článcích" />
+        </label>
       </div>
 
       {tab === "index" ? (
         <WikiIndex articles={articles} kaichiLevel={effectiveKaichi} query={query} />
       ) : (
-        <div style={{ display:"flex", gap:12, alignItems:"stretch", flexWrap:"wrap" }}>
-          <div style={{ flex:"3 1 420px", minWidth:0 }}>
-            <WikiMap
-              layout={layout}
-              links={links}
-              selectedSlug={selectedSlug}
-              onSelect={setSelectedSlug}
-              matchedSlugs={matchedSlugs}
-              queryActive={query.trim() !== ""}
-            />
-          </div>
-          <div style={{ flex:"2 1 300px", minWidth:280 }}>
+        <div className="hra-wiki" data-open={open || undefined}>
+          <WikiMap
+            layout={layout}
+            links={links}
+            selectedSlug={selectedSlug}
+            onSelect={setSelectedSlug}
+            matchedSlugs={matchedSlugs}
+            queryActive={query.trim() !== ""}
+          />
+          {open && (
             <WikiReader
               articles={articles}
               links={links}
               selectedSlug={selectedSlug}
               onNavigate={setSelectedSlug}
+              onClose={() => setSelectedSlug(null)}
               kaichiLevel={effectiveKaichi}
             />
-          </div>
+          )}
         </div>
       )}
-    </div>
+    </>
   )
 }

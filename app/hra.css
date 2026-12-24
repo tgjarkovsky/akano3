@@ -206,6 +206,86 @@ button.hra-brand { color: inherit; cursor: pointer; }
 .hra-gift { display: grid; gap: 16px; width: 100%; max-width: 480px; margin: 0 auto; padding: 24px 16px 32px; font-size: 1rem; }
 .hra-gift p { margin: 0 0 6px; }
 
+/* ── Knihovna a Informace ── */
+.hra-select { min-height: 40px; padding: 0 10px; border: 1px solid var(--ak-black); border-radius: 0; background: var(--ak-white); color: var(--ak-black); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.hra-search { position: relative; flex: 0 1 280px; }
+.hra-search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--ak-black); pointer-events: none; }
+.hra-search [data-slot="input"] { width: 100%; min-height: 40px; padding-left: 38px; }
+.hra-search ::-webkit-search-cancel-button { filter: brightness(0); } /* prohlížeč ho kreslí modrý */
+.theme-ruze .hra-search svg { color: var(--h-ink); }
+
+.hra-wiki { display: grid; gap: 28px; }
+.hra-wiki[data-open] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hra-map { overflow: hidden; border: 1px solid var(--h-ink); }
+.hra-map svg { display: block; width: 100%; height: 660px; cursor: grab; touch-action: none; user-select: none; }
+.hra-map svg:active { cursor: grabbing; }
+.hra-map-hull { fill: none; stroke: var(--h-ink); stroke-width: 1.5; pointer-events: none; }
+.hra-map-name { fill: var(--h-ink); stroke: var(--h-sheet); stroke-width: 8; paint-order: stroke; font-family: var(--font-display); font-size: 17px; pointer-events: none; }
+.hra-map-link { stroke: var(--h-ink); stroke-width: 0.6; pointer-events: none; }
+.hra-map-link[data-locked] { stroke-dasharray: 6 5; }
+.hra-map-link[data-active] { stroke-width: 3; }
+.hra-map-node { cursor: pointer; }
+.hra-map-node circle { fill: var(--h-pick); stroke: var(--h-ink); stroke-width: 1.5; }
+.hra-map-node text { fill: var(--h-ink); stroke: var(--h-sheet); stroke-width: 4; paint-order: stroke; font-size: 16px; font-weight: 700; }
+/* Co hledání nenašlo, je prázdné kolečko a obyčejné písmo. */
+.hra-map-node[data-off] circle { fill: var(--h-sheet); }
+.hra-map-node[data-off] text { font-weight: 400; }
+.hra-map-node[data-selected] circle { fill: var(--h-alt); stroke-width: 4; }
+
+.hra-reader { max-height: 662px; overflow-y: auto; padding-right: 16px; }
+.hra-reader::-webkit-scrollbar-thumb { border-radius: 0; background: var(--h-ink); }
+.hra-reader-top { display: flex; align-items: center; justify-content: space-between; }
+.hra-reader-close { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.hra-related { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--h-ink); }
+.hra-related h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.hra-related ul { margin: 0; padding: 0; list-style: none; }
+.hra-related li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 5px 0; }
+.hra-related button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hra-related button:hover { text-decoration-thickness: 2px; }
+
+.hra-index { border-top: 1px solid var(--h-ink); }
+.hra-index h2 { margin: 0; border-bottom: 1px solid var(--h-ink); font-size: 1.2rem; }
+.hra-index button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 6px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.hra-index button > svg { flex: 0 0 auto; }
+.hra-index button > span:first-of-type { flex: 1 1 0; min-width: 0; }
+.hra-index button:hover > span:first-of-type { text-decoration: underline; text-underline-offset: 4px; }
+.hra-index h2 .hra-small { font-family: var(--font-sans); }
+.hra-index ul { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--h-ink); }
+.hra-index li button { min-height: 44px; padding-left: 34px; font-size: 1.05rem; font-weight: 700; }
+.hra-index li button[aria-expanded="true"] { background: var(--h-pick); color: var(--h-on); }
+.hra-article { padding: 20px 34px 32px 62px; }
+
+@media (max-width: 860px) {
+  .hra-search { flex: 1 1 100%; }
+  .hra-wiki[data-open] { grid-template-columns: minmax(0, 1fr); }
+  .hra-map svg { height: min(660px, 56vh); }
+  .hra-reader { max-height: none; padding-right: 0; scroll-margin-top: 240px; }
+  .hra-index li button { padding-left: 14px; }
+  .hra-article { padding: 14px 0 28px; }
+}
+
+/* Text článku: jen černá na okrové, utajení a revize poznáš podle štítku. */
+.hra .wk { max-width: 70ch; font-size: 1rem; }
+.hra .wk .wk-h1 { font-size: 1.5rem; font-weight: 400; }
+.hra .wk .wk-h2 { font-size: 1.2rem; font-weight: 400; color: var(--ak-black); }
+.hra .wk .wk-h3, .hra .wk .wk-card-title { font-size: 1.05rem; font-weight: 700; letter-spacing: 0; }
+.hra .wk .wk-p, .hra .wk .wk-li { line-height: 1.6; }
+.hra .wk :is(.wk-dot, .wk-num, .wk-link, .wk-lock, .wk-card-title) { color: var(--ak-black); }
+.hra .wk .wk-num { font-size: 1rem; }
+.hra .wk .wk-link { font-weight: 700; text-underline-offset: 3px; }
+.hra .wk .wk-link:focus-visible { outline: 2px solid var(--h-focus); outline-offset: 2px; }
+.hra .wk code { border-radius: 0; font-family: inherit; font-weight: 700; }
+.hra .wk .wk-struck { opacity: 1; }
+.hra .wk .wk-note { margin: 16px 0; padding: 0 0 4px 16px; border-left: 3px solid var(--ak-black); border-radius: 0; background: none; }
+.hra .wk .wk-tag { display: inline-flex; margin: 0 0 6px -16px; padding: 4px 10px; background: var(--ak-black); color: var(--ak-white); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; }
+.hra .wk .wk-revision .wk-tag { background: var(--ak-red); color: var(--ak-white); }
+.hra .wk .wk-level { display: none; }
+.hra .wk .wk-locked { border-radius: 0; }
+.hra .wk .wk-locked p { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; }
+.hra .wk .wk-locked div { border-radius: 0; opacity: 1; }
+.hra .wk .wk-cards { gap: 14px; }
+.hra .wk .wk-card { border-radius: 0; }
+
 /* ── Hlavička studenta: na pozadí role, při posunu zůstává nahoře ── */
 .hra-student { position: sticky; top: var(--zkusebna-h, 0px); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 8px 0 14px; background: var(--h-desk); box-shadow: -2px 0 var(--h-desk), 2px 0 var(--h-desk); /* jinak po stranách prosvítá okraj listu */ }
 .hra-student h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.1rem); }

@@ -1,6 +1,6 @@
 # Herní obrazovky podle vizuálního manuálu
 
-Stav: schváleno 24. 12. 2026, etapy 0, 1 a 2 hotové ve větvi. Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
+Stav: schváleno 24. 12. 2026, etapy 0 až 3 hotové ve větvi. Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
 pravidla jsou v `docs/vizualni-manual.md`. Nahrazuje vzhled ze specifikace
 `docs/superpowers/specs/2026-07-29-role-themes-design.md`.
 
@@ -74,7 +74,7 @@ ověří základ i `app/page.tsx`, chybovou stránku a `error-boundary.tsx`.
 ### 3. Knihovna
 - `library-view.tsx`, `wiki.tsx`, `wiki-index.tsx`, `wiki-reader.tsx`, `wiki-map.tsx`.
 - Mapa bez sedmi odstínů: shluk drží černá linka a název, vybraný uzel je rudý, zamčená
-  vazba přerušovaná.
+  vazba přerušovaná. Rámečky shluků se nepřekrývají, článek se otevírá vedle mapy.
 - `wiki-renderer.tsx`: revize a utajené oddíly bez zlaté a červené, začerněné pruhy zůstávají.
   Komponentu používá i editor textů v Přípravě, takže zkontrolovat i ten.
 
@@ -90,9 +90,8 @@ ověří základ i `app/page.tsx`, chybovou stránku a `error-boundary.tsx`.
 z několika metrů, graf týmů, celoobrazovkový alarm.
 
 ### 7. Čiu, úklid, spojení
-- Odkrytý režim: potrhané rohy mají od etapy 2 třídu `.hra-tile` a `.hra-chart`. Háček na inline
-  stylu `shadow-print-sm` (`globals.css`) smazat, až ho opustí knihovna. Ověřit i záblesky
-  růže u učitele a Velínu.
+- Odkrytý režim: ověřit záblesky růže u učitele a Velínu. (Potrhané rohy mají třídy `.hra-tile`
+  a `.hra-chart`, starý háček na inline stylu zmizel v etapě 3.)
 - Skrytý režim nesmí Čiu prozradit. Štítek „Růže“ z hlavičky zmizel v etapě 2. Zbývá tlačítko
   Rozhlas a přepínač „ACCESS: STANDARD“, které studenti nemají (bylo tak i před přestylováním). Rozhodnout, jestli je při skrytí schovat.
 - Smazat nepoužité `.dark`, `.theme-teal` a písma, která už nikdo nečte (Příprava a Čiu část
