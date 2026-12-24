@@ -1,3 +1,5 @@
+## [2026-12-24] - Růže si při úpravě bodů vybírá, za co jsou (stejné typy jako učitelé, bez korekce a daru). Dosud se její zásahy zapisovaly jako Korekce, kterou učitelé zadat nemůžou, takže ji to v logu prozrazovalo.
+
 ## [2026-12-24] - Herní obrazovky podle vizuálního manuálu, etapa 7: skrytá Čiu nemá na obrazovce nic, co ostatní studenti nemají, odkryje se pěti klepnutími na své jméno. Učitelé už nevidí štítek ani filtr Růže a hledání v logu ji neprozradí, Velín vidí vše. Úklid starých témat, tříd a písma, které už nic nepoužívá.
 
 ## [2026-12-24] - Herní obrazovky podle vizuálního manuálu, etapa 6: projekce. Žebříček se vždy vejde celý (tři sloupce, na 4:3 dva) a písmo se přizpůsobí velikosti obrazovky, první tři mají černou plochu s pořadím. Graf týmů je na černé ploše a u konců čar má jméno i body. Alarm střídá rudou a černou, má ikonu podle typu a zpráva zůstává pořád čitelná, i když je dlouhá. Během alarmu se pohledy nestřídají.

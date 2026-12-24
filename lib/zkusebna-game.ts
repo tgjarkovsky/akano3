@@ -28,8 +28,8 @@ export function playedGame(now: Date, mapping?: RunMapping): PlayedGame {
     // Růže smí ve hře jen ±5 bodů jednomu studentovi, ukázka to dodrží.
     if (!RUZE) return []
     const target = students[(nudge * 7) % students.length]
-    const amount = [5, -3, 4, -5][nudge++ % 4]
-    return [{ timestamp, sourceRole: "ruze", sourceCharacterId: RUZE.id, targetType: "student", targetId: target.id, amount, actionType: "correction" }]
+    const [amount, actionType] = ([[5, "simulation"], [-3, "mission_fail"], [4, "informant"], [-5, "mission_fail"]] as const)[nudge++ % 4]
+    return [{ timestamp, sourceRole: "ruze", sourceCharacterId: RUZE.id, targetType: "student", targetId: target.id, amount, actionType }]
   })
 
   // Body za hodinu si nevyzvednou všichni, dary jdou napříč týmy.

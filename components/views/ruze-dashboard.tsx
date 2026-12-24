@@ -6,7 +6,10 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useGame } from "@/lib/game-context"
 import { CHARACTERS } from "@/lib/data"
+import { ACTION_LABELS } from "@/lib/constants"
+import { RUZE_ACTIONS } from "@/lib/ruze-mask"
 import { getTeamName } from "@/lib/utils"
+import type { ActionType } from "@/lib/types"
 import { StudentDashboard } from "./student-dashboard"
 
 const RUZE_LIMIT = 5
@@ -16,22 +19,24 @@ function RuzeHackSheet() {
   const { currentUser, assignPoints, addToast } = useGame()
   const [open,     setOpen]     = useState(false)
   const [targetId, setTargetId] = useState("")
+  const [action,   setAction]   = useState<ActionType | "">("")
   const [amount,   setAmount]   = useState(3)
 
   const execute = () => {
     if (!currentUser) return
     if (!targetId) { addToast("Vyber cíl", "error"); return }
+    if (!action) { addToast("Vyber, za co body jsou", "error"); return }
     assignPoints({
       sourceRole: "ruze",
       sourceCharacterId: currentUser.id,
       targetType: "student",
       targetId,
       amount,
-      actionType: "correction",
+      actionType: action,
       note: undefined,
     })
     addToast("Injection proveden")
-    setTargetId(""); setOpen(false)
+    setTargetId(""); setAction(""); setOpen(false)
   }
 
   const mono = { fontFamily: "var(--font-mono)" } as const
@@ -79,6 +84,18 @@ function RuzeHackSheet() {
                 {TARGETS.map(c => (
                   <SelectItem key={c.id} value={c.id}>{c.name} — {getTeamName(c.teamId ?? "")}</SelectItem>
                 ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div>
+            <p style={{ ...mono, fontSize:"0.72rem", marginBottom:6 }}>REASON:</p>
+            <Select value={action} onValueChange={v => setAction(v as ActionType)}>
+              <SelectTrigger style={{ width:"100%", backgroundColor:"transparent", border:"1.5px solid var(--pink-hot)", color:"#F4ECDF", ...mono }}>
+                <SelectValue>{(a: ActionType | "") => a ? ACTION_LABELS[a] : "— vyber, za co —"}</SelectValue>
+              </SelectTrigger>
+              <SelectContent style={{ backgroundColor:"var(--hack-bg)", border:"1.5px solid var(--pink-hot)", color:"var(--hack-text)" }}>
+                {RUZE_ACTIONS.map(a => <SelectItem key={a} value={a}>{ACTION_LABELS[a]}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
