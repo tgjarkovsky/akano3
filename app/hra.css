@@ -13,6 +13,7 @@
 .hra {
   --h-desk: var(--ak-red); --h-desk-ink: var(--ak-white);
   --h-sheet: var(--ak-ochre); --h-ink: var(--ak-black); --h-focus: var(--ak-black);
+  --h-pick: var(--ak-teal); --h-alt: var(--ak-red); --h-on: var(--ak-white); /* plochy: vybráno a plus, minus, text na nich */
   --h-width: 1240px;
 
   --font-display: var(--font-inknut); --font-sans: var(--font-inria); --font-mono: var(--font-inria);
@@ -37,7 +38,6 @@
   --c-border: var(--ak-black); --c-border-mid: var(--ak-black); --c-border-str: var(--ak-black);
   --c-text: var(--ak-black); --c-text-muted: var(--ak-black); --c-text-faint: var(--ak-black);
   --c-accent: var(--ak-red); --c-teal: var(--ak-teal); --c-success: var(--ak-teal);
-  --sand-600: var(--ak-black); /* pořadí v žebříčku; zmizí s jeho přestylováním */
   --c-input: var(--ak-white); --c-input-border: var(--ak-black);
 }
 .hra[data-role="student"] { --h-width: 1000px; }
@@ -89,6 +89,8 @@ button.hra-brand { color: inherit; cursor: pointer; }
 .hra [data-slot="input"]::placeholder { color: var(--ak-black); opacity: 0.6; }
 .hra [data-slot="label"] { font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
 
+.hra-field { display: grid; gap: 6px; }
+
 /* ── Dialogy, výsuvný panel, výběr, nápověda ── */
 .hra :is([data-slot="alert-dialog-content"], [data-slot="sheet-content"], [data-slot="select-content"], [data-slot="tooltip-content"]) {
   border-radius: 0; box-shadow: none; --h-focus: var(--ak-black);
@@ -100,7 +102,7 @@ button.hra-brand { color: inherit; cursor: pointer; }
 .hra :is([data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"]) { background: rgba(6, 6, 6, 0.6); backdrop-filter: none; }
 .hra :is([data-slot="alert-dialog-footer"], [data-slot="select-item"], [data-slot="progress-track"]) { border-radius: 0; }
 .hra [data-slot="select-item"] { min-height: 36px; }
-.hra [data-slot="progress-track"] { height: 10px; border: 1px solid var(--ak-black); }
+.hra [data-slot="progress-track"] { overflow: hidden; height: 10px; border: 1px solid var(--ak-black); }
 
 /* ── Záložky na pozadí role: aktivní je okrová a navazuje na tělo ── */
 .hra-tabs { display: flex; justify-content: flex-start; gap: 4px; width: 100%; height: auto; max-width: var(--h-width); margin: 0 auto; padding: 0; border-radius: 0; background: none; color: var(--h-desk-ink); overflow-x: auto; scrollbar-width: none; --h-focus: var(--h-desk-ink); }
@@ -130,6 +132,103 @@ button.hra-brand { color: inherit; cursor: pointer; }
 .hra .toast[data-type="info"] { background: var(--ak-black); }
 .hra-error { margin: 0; padding: 10px 12px; background: var(--ak-red); color: var(--ak-white); font-size: 0.95rem; }
 
+/* ── Obsah záložek ── */
+.hra-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+.hra-head h2 { margin: 0; font-size: 1.5rem; }
+.hra-head-next { margin-top: 32px; }
+.hra-empty { margin: 0; padding: 24px 0; font-size: 1rem; font-style: italic; }
+.hra-small { margin: 0; font-size: 0.85rem; }
+.hra-team { display: inline-flex; align-items: center; gap: 7px; }
+:is(.hra, .theme-ruze) .team-icon { stroke: currentColor; }
+
+.hra-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.hra-pill { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 1px solid var(--h-ink); border-radius: 0; background: none; color: inherit; font-family: var(--font-display); font-size: 0.82rem; line-height: 1; cursor: pointer; }
+.hra-pill:hover { box-shadow: inset 0 0 0 1px var(--h-ink); }
+.hra-pill[aria-pressed="true"] { border-color: var(--h-pick); background: var(--h-pick); color: var(--h-on); box-shadow: none; }
+
+/* Body: plus petrolejová, minus rudá, vždy se znaménkem. Storno jen čárkovaná linka. */
+.hra-amount { display: inline-grid; place-items: center; min-width: 46px; min-height: 28px; padding: 0 7px; border: 1px solid transparent; background: var(--h-pick); color: var(--h-on); font-size: 1rem; font-weight: 700; line-height: 1; }
+.hra-amount[data-sign="minus"] { background: var(--h-alt); }
+.hra-amount[data-off] { border: 1px dashed var(--h-ink); background: none; color: var(--h-ink); text-decoration: line-through; }
+
+/* Žebříček: řádky dělí linka, vlastní řádek je petrolejová plocha. */
+.hra-score { margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--h-ink); }
+.hra-score li { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px; border-bottom: 1px solid var(--h-ink); font-size: 1.15rem; line-height: 1.2; }
+.hra-score li[aria-current] { background: var(--h-pick); color: var(--h-on); }
+.hra-score li[aria-current] .hra-amount { border-color: var(--h-on); }
+.hra-score-rank { flex: 0 0 2.2em; }
+.hra-score-name { flex: 1 1 0; min-width: min-content; font-weight: 700; }
+.hra-score-shift { flex: 0 0 2.6em; font-size: 0.9rem; text-align: right; }
+.hra-score-points { flex: 0 0 auto; min-width: 2.2em; font-size: 1.6rem; line-height: 1; text-align: right; }
+.hra-score li[data-lead] .hra-score-name { font-size: 1.4rem; }
+.hra-score li[data-lead] .hra-score-points { font-size: 2rem; }
+.hra-score-compact li { min-height: 42px; padding: 4px 6px; gap: 8px; font-size: 1rem; }
+.hra-score-compact .hra-score-rank { flex-basis: 1.6em; }
+.hra-score-compact .hra-score-shift { flex-basis: 2em; }
+.hra-score-compact .hra-score-points { font-size: 1.15rem; }
+.hra-score-compact li[data-lead] .hra-score-name { font-size: 1.05rem; }
+.hra-score-compact li[data-lead] .hra-score-points { font-size: 1.35rem; }
+
+/* Přehled učitele a Velínu: žebříček má svou šířku, široká tabulka se vejde do zbytku. */
+.hra-overview { display: grid; grid-template-columns: minmax(340px, 1fr) minmax(0, 3fr); gap: 20px; }
+@media (max-width: 1150px) { .hra-overview { grid-template-columns: minmax(0, 1fr); } }
+
+/* Graf na černé ploše: jediné místo s barvami týmů (schválená výjimka). */
+.hra-chart { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 12px 24px; padding: 18px; background: var(--ak-black); color: var(--ak-white); }
+.hra-chart h3 { grid-column: 1 / -1; margin: 0; font-size: 1.1rem; }
+.hra-legend { display: grid; align-content: start; margin: 0; padding: 0; list-style: none; }
+.hra-legend li { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px; font-size: 1rem; }
+.hra-legend li[aria-current] { outline: 1px solid var(--ak-white); font-weight: 700; }
+.hra-legend i { width: 18px; height: 4px; flex: 0 0 auto; }
+.hra-legend span { flex: 1 1 0; min-width: 0; }
+
+/* Řádky s body (Moje body, log týmu) */
+.hra-log { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--h-ink); }
+.hra-log-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 58px; padding: 8px 4px; border-bottom: 1px solid var(--h-ink); font-size: 1rem; line-height: 1.35; }
+.hra-log-row p { margin: 0; overflow-wrap: anywhere; }
+.hra-log-side { text-align: right; }
+
+/* Lidé: tým = nadpis a jeho členové, ty sám petrolejovou plochou */
+.hra-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 24px 28px; }
+.hra-groups h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.hra-groups ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--h-ink); }
+.hra-person { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 42px; padding: 4px 8px; border-bottom: 1px solid var(--h-ink); font-size: 1rem; }
+.hra-person[aria-current] { background: var(--h-pick); color: var(--h-on); }
+
+/* Akce: velké plochy, nedostupná jen čárkovanou linkou */
+.hra-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.hra-tile { display: flex; align-items: center; gap: 18px; min-height: 112px; padding: 18px 22px; border: 1px solid transparent; border-radius: 0; background: var(--h-pick); color: var(--h-on); font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
+.hra-tile-red { background: var(--h-alt); }
+.hra-tile svg { flex: 0 0 auto; }
+.hra-tile b { display: block; margin-bottom: 2px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; line-height: 1.4; }
+.hra-tile:hover:not(:disabled) b { text-decoration: underline; text-underline-offset: 4px; }
+.hra-tile:disabled { border: 1px dashed var(--h-ink); background: none; color: var(--h-ink); cursor: default; }
+.hra-gift { display: grid; gap: 16px; width: 100%; max-width: 480px; margin: 0 auto; padding: 24px 16px 32px; font-size: 1rem; }
+.hra-gift p { margin: 0 0 6px; }
+
+/* ── Hlavička studenta: na pozadí role, při posunu zůstává nahoře ── */
+.hra-student { position: sticky; top: var(--zkusebna-h, 0px); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 8px 0 14px; background: var(--h-desk); box-shadow: -2px 0 var(--h-desk), 2px 0 var(--h-desk); /* jinak po stranách prosvítá okraj listu */ }
+.hra-student h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.1rem); }
+.hra-student-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 1rem; }
+.hra-student dl { display: flex; gap: 28px; margin: 0; }
+.hra-student dt { font-size: 0.85rem; }
+.hra-student dd { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 0.95rem; }
+.hra-student dd b { font-size: 2.2rem; line-height: 1.1; }
+
+@media (max-width: 639px) {
+  .hra-student dl { width: 100%; justify-content: space-between; }
+  .hra-student dd b { font-size: 1.7rem; }
+  .hra-score li { padding: 8px 6px; gap: 8px; }
+  .hra-score-rank { flex-basis: 1.5em; }
+  .hra-score-shift { flex-basis: 1.8em; }
+  .hra-score li[data-lead] .hra-score-name { font-size: 1.2rem; }
+  .hra-score li[data-lead] .hra-score-points { font-size: 1.7rem; }
+  .hra-chart { grid-template-columns: minmax(0, 1fr); padding: 14px 10px; }
+  .hra-legend { grid-template-columns: 1fr 1fr; }
+}
+/* Nízké okno: hlavička nesmí zabrat obrazovku. */
+@media (max-height: 600px) { .hra-student { position: static; } }
+
 /* ── Přihlášení do hry a chybová stránka: jeden list uprostřed ── */
 .hra-gate { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px 16px; font-size: 1.0625rem; line-height: 1.55; }
 .hra-gate-in { display: grid; gap: 14px; width: 100%; max-width: 480px; }
@@ -142,10 +241,8 @@ button.hra-brand { color: inherit; cursor: pointer; }
 .hra-gate fieldset { gap: 8px; }
 .hra-gate :is([data-slot="input"], [data-slot="button"]) { width: 100%; min-height: 48px; font-size: 1rem; }
 .hra-gate pre { margin: 0; font-family: var(--font-sans); font-size: 0.85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-.hra-field { display: grid; gap: 6px; }
 .hra-code[data-slot="input"] { font-size: 1.25rem; letter-spacing: 0.1em; }
 .hra-gate .hra-section { display: grid; gap: 16px; padding-top: 16px; border-top: 1px solid var(--h-ink); }
-.hra-small { font-size: 0.85rem; }
 .hra-choice { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1px solid var(--ak-black); cursor: pointer; }
 .hra-choice input { width: 18px; height: 18px; accent-color: var(--ak-black); }
 .hra-choice:hover { box-shadow: inset 0 0 0 1px var(--ak-black); }

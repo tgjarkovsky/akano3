@@ -53,7 +53,8 @@ export function TopBar({ showBroadcast = true, ruzeHidden = false }: { showBroad
         </div>
         <div className="hra-top-side">
           {showBroadcast && <BroadcastButton />}
-          {currentUser && (
+          {/* Student (i skrytá Růže) má jméno hned pod hlavičkou, tady by se opakovalo. */}
+          {currentUser && (["gm", "teacher"].includes(currentUser.role) || hacked) && (
             <span className="hra-who">{currentUser.name} <RoleBadge role={currentUser.role} /></span>
           )}
           <button onClick={logout} className="hra-btn"><IconLogout size={16} /> Odejít</button>

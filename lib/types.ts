@@ -38,7 +38,7 @@ export interface AlarmState {
 }
 export interface Toast { id: string; message: string; type: "success" | "error" | "info" }
 
-export type TablerIcon = ComponentType<{ size?: number; color?: string; strokeWidth?: number; style?: CSSProperties }>
+export type TablerIcon = ComponentType<{ size?: number; color?: string; strokeWidth?: number; style?: CSSProperties; className?: string }>
 
 export interface RunSummary {
   id: number

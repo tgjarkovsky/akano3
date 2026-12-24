@@ -161,7 +161,7 @@ export function TransactionLog({
                 <TableCell style={{ color:"var(--c-text)", fontSize:"0.82rem" }}>
                   {getTargetName(e.targetType, e.targetId)}
                 </TableCell>
-                <TableCell style={{ color:"var(--c-accent)", fontSize:"0.8rem" }}>
+                <TableCell style={{ color:"var(--c-accent)", fontSize:"0.8rem", whiteSpace:"normal" }}>
                   {e.resolvedTeamIds.map(t => (
                     <span key={t} style={{ display:"inline-flex", alignItems:"center", marginRight:4 }}>
                       <TeamDot color={TEAMS.find(tm=>tm.id===t)?.color??"#888"} teamId={t} />
@@ -172,7 +172,7 @@ export function TransactionLog({
                 <TableCell style={{ fontWeight:700, fontFamily:"monospace", color: e.amount > 0 ? "var(--c-success)" : "var(--destructive)" }}>
                   {e.amount > 0 ? "+" : ""}{e.amount}
                 </TableCell>
-                <TableCell style={{ color:"var(--c-text-muted)", fontSize:"0.78rem", maxWidth:200 }}>
+                <TableCell style={{ color:"var(--c-text-muted)", fontSize:"0.78rem", maxWidth:200, whiteSpace:"normal" }}>
                   {e.note ?? "—"}
                 </TableCell>
                 {isGM && (

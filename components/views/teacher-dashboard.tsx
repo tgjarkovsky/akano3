@@ -42,7 +42,7 @@ export function TeacherDashboard() {
 
         <div className="hra-sheet">
         <TabsContent value="overview">
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20 }}>
+          <div className="hra-overview">
             <SectionCard title="ŽEBŘÍČEK">
               <ScoreboardComponent mode={sbMode} compact showModeToggle onModeChange={setSbMode} />
             </SectionCard>

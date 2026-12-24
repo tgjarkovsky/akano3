@@ -335,6 +335,7 @@
   /* stavba stránky z app/hra.css v jejích barvách */
   --h-desk: #12040C; --h-desk-ink: #F8E7EF; --h-top: #1A0611;
   --h-sheet: #1F0A17; --h-ink: #F8E7EF; --h-focus: #FF2E88; --h-width: 1000px;
+  --h-pick: #C2185B; --h-alt: #5E0B30; --h-on: #F8E7EF;
 
   --pink-hot:   #FF2E88;
   --pink-soft:  #FF6FA5;
@@ -411,8 +412,9 @@
   height:12px; background:var(--pink-hot); opacity:0.8; pointer-events:none;
   clip-path: polygon(0 40%, 4% 10%, 9% 55%, 15% 20%, 22% 70%, 28% 15%, 35% 60%, 41% 25%, 48% 75%, 55% 10%, 62% 55%, 68% 30%, 75% 65%, 82% 12%, 88% 58%, 94% 28%, 100% 50%, 100% 100%, 0 100%);
 }
-/* ponytail: inline-style attribute hook — every DS print card in her view gets
-   torn corners; brittle if the shadow token rename ever happens */
+/* Potrhané rohy: dlaždice Akcí a graf. Knihovna má ještě
+   starý háček na inline stylu, zmizí s jejím přestylováním. */
+.theme-ruze :is(.hra-tile, .hra-chart),
 .theme-ruze [style*="shadow-print-sm"] {
   clip-path: polygon(0 2%, 3% 0, 100% 0, 100% 91%, 97% 96%, 91% 92%, 85% 100%, 40% 98%, 12% 100%, 0 95%);
 }

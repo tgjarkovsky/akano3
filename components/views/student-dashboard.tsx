@@ -22,11 +22,12 @@ const TABS: DashboardTab[] = [
   { value:"wiki", label:"Informace", Icon:IconBooks },
 ]
 
+const VIEWS = [["table", "Tabulka", IconList], ["chart", "Graf", IconChartLine]] as const
+
 export function StudentDashboard() {
   const { currentUser, characters, teams } = useGame()
   const student  = characters.find(c => c.id === currentUser?.id)
   const team     = teams.find(t => t.id === student?.teamId)
-  const teamRank = useMemo(() => [...teams].sort((a,b)=>b.points-a.points).findIndex(t=>t.id===student?.teamId) + 1, [teams, student?.teamId])
 
   const playerStanding = useMemo(
     () => standingOf(student?.id ?? "", characters.filter(c => c.role === "student" || c.role === "ruze")),
@@ -41,29 +42,20 @@ export function StudentDashboard() {
 
   return (
     <div>
-      <StudentHeader student={student} team={team} teamRank={teamRank} playerStanding={playerStanding} teamStanding={teamStanding} />
+      <StudentHeader student={student} team={team} playerStanding={playerStanding} teamStanding={teamStanding} />
 
-      <Tabs defaultValue="scoreboard" className="mt-4 gap-0">
+      <Tabs defaultValue="scoreboard" className="gap-0">
         <DashboardTabsList tabs={TABS} fit />
 
         <div className="hra-sheet">
 
           {/* ŽEBŘÍČEK */}
           <TabsContent value="scoreboard">
-            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:14 }}>
-              <p style={{ fontSize:"0.72rem", letterSpacing:"0.09em", color:"var(--c-text-muted)", margin:0 }}>AKTUÁLNÍ ŽEBŘÍČEK</p>
-              <div style={{ display:"flex", gap:4 }}>
-                {(["table","chart"] as const).map(v => (
-                  <button key={v} onClick={() => setSbView(v)} style={{
-                    all:"unset", boxSizing:"border-box",
-                    padding:"5px 10px", borderRadius:8, cursor:"pointer",
-                    backgroundColor: sbView === v ? "var(--c-accent)" : "transparent",
-                    color: sbView === v ? "#F4ECDF" : "var(--c-text-muted)",
-                    border: `1px solid ${sbView === v ? "var(--c-accent)" : "var(--c-border-mid)"}`,
-                    display:"flex", alignItems:"center",
-                  }}>
-                    {v === "table" ? <IconList size={16} /> : <IconChartLine size={16} />}
-                  </button>
+            <div className="hra-head">
+              <h2>Žebříček</h2>
+              <div className="hra-pills" role="group" aria-label="Zobrazení">
+                {VIEWS.map(([v, label, Icon]) => (
+                  <button key={v} className="hra-pill" aria-pressed={sbView === v} onClick={() => setSbView(v)}><Icon size={16} /> {label}</button>
                 ))}
               </div>
             </div>
@@ -74,7 +66,7 @@ export function StudentDashboard() {
                   onModeChange={setSbMode}
                   highlightId={sbMode === "students" ? student.id : student.teamId}
                 />
-              : <ChartsPanel />
+              : <ChartsPanel highlightId={student.teamId} />
             }
           </TabsContent>
 

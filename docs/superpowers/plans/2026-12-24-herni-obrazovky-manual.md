@@ -1,6 +1,6 @@
 # Herní obrazovky podle vizuálního manuálu
 
-Stav: schváleno 24. 12. 2026, etapy 0 a 1 hotové ve větvi. Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
+Stav: schváleno 24. 12. 2026, etapy 0, 1 a 2 hotové ve větvi. Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
 pravidla jsou v `docs/vizualni-manual.md`. Nahrazuje vzhled ze specifikace
 `docs/superpowers/specs/2026-07-29-role-themes-design.md`.
 
@@ -90,11 +90,11 @@ ověří základ i `app/page.tsx`, chybovou stránku a `error-boundary.tsx`.
 z několika metrů, graf týmů, celoobrazovkový alarm.
 
 ### 7. Čiu, úklid, spojení
-- Odkrytý režim: efekt potrhaných karet visí na inline stylu `shadow-print-sm`
-  (`globals.css`), který etapa 2 odstraní. Převést na třídu. Ověřit i záblesky
+- Odkrytý režim: potrhané rohy mají od etapy 2 třídu `.hra-tile` a `.hra-chart`. Háček na inline
+  stylu `shadow-print-sm` (`globals.css`) smazat, až ho opustí knihovna. Ověřit i záblesky
   růže u učitele a Velínu.
-- Skrytý režim nesmí Čiu prozradit. Dnes ji v hlavičce prozrazuje štítek „Růže“ a tlačítko Rozhlas,
-  které studenti nemají (bylo tak i před přestylováním). Rozhodnout, jestli je při skrytí schovat.
+- Skrytý režim nesmí Čiu prozradit. Štítek „Růže“ z hlavičky zmizel v etapě 2. Zbývá tlačítko
+  Rozhlas a přepínač „ACCESS: STANDARD“, které studenti nemají (bylo tak i před přestylováním). Rozhodnout, jestli je při skrytí schovat.
 - Smazat nepoužité `.dark`, `.theme-teal` a písma, která už nikdo nečte (Příprava a Čiu část
   z nich dál potřebují).
 - Projít všechny role naráz ve Zkušebně, teprve pak nabídnout spojení do `main` a push.
@@ -118,7 +118,7 @@ kvůli `globals.css`.
 | Co | Proč | Stav |
 |---|---|---|
 | Barvy týmů v grafu | Deset čar by bez barev nešlo rozlišit | rozhodnuto |
-| Graf na černé ploše | Na okrové mají barvy týmů kontrast jen 1,0 až 2,5 : 1, na černé 4,3 až 12,5 : 1 | návrh, plyne z barev týmů |
+| Graf na černé ploše | Na okrové mají barvy týmů kontrast jen 1,0 až 2,5 : 1, na černé 4,3 až 12,5 : 1 | hotovo v etapě 2, plyne z barev týmů |
 | Černé pozadí Velínu | Manuál chce pozadí v jedné z hlavních barev | rozhodnuto |
 | Růžový režim Čiu | Vzhled uvnitř hry, má působit cizorodě | rozhodnuto |
 | Rudý alarm na petrolejovém pozadí učitele | Malý kontrast obou barev | řeší bílá linka, jak manuál radí |

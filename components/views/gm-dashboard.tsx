@@ -84,7 +84,7 @@ export function GMDashboard() {
             {statCard(IconTrophy, "Vedoucí tým",  leader?.name ?? "—")}
             {statCard(IconBell,   "Alarm",         alarmState.active ? "AKTIVNÍ" : "Klid", alarmState.active ? "#D96A5C" : "#5BBF87")}
           </div>
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20 }}>
+          <div className="hra-overview">
             <SectionCard title="ŽEBŘÍČEK TÝMŮ">
               <ScoreboardComponent mode={sbMode} compact showModeToggle onModeChange={setSbMode} />
             </SectionCard>
