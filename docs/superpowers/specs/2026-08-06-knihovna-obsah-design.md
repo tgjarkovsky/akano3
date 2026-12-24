@@ -49,7 +49,7 @@ psaný obsah. Neuzavřené položky nesou návrh k dodatečnému schválení.
 | III | 18 let | Lidé se můžou stát monstry. |
 | IV | Mimořádná služba režimu | Návrat: jde to vrátit, každý lovec má 1 shot vrátit jedno monstrum na člověka. |
 | V | Dokončení Akademie | Lovci nesmí mít rodinu — a je tomu fyzicky zabráněno. |
-| VI | Vstup mezi lovce | Návrat (IV) je lež. |
+| VI | Vstup mezi lovce | ~~Návrat (IV) je lež.~~ Od 2026-12-24 se to člověk dozví už na V, po dokončení Akademie. |
 | VII | Strategické elity | Kdo ztratí význam/řád, stává se monstrem. Fašismus je záměr, ne selhání. |
 | VIII | „Pečující" | Měsíc je tělo mrtvého monstra. |
 

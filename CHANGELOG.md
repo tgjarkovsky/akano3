@@ -1,3 +1,5 @@
+## [2026-12-24] - Knihovna po faktické kontrole: původ monster a příčina proměny až od čišiki VII, džunkin v monstrech od III, lež o Návratu od V, útok na Meridián od IV; srovnané rozpory a přepsané divné oddíly. Revize umí měnit i vazby na mapě článků. Přehled v docs/knihovna-fakta.md.
+
 ## [2026-12-24] - Knihovna: detektor lži je detektor pravdy a na Akademii se jím testuje každý den, nový příběh nejmenovaného lovce, rozbitou trojici může doplnit učedník, i mimo systém Akademie. Článek Řád, význam a role je nově rozdělený podle stupňů čišiki.
 
 ## [2026-12-24] - Knihovna: české přepisy japonských názvů (Šin Džunkin, Šidósei, Rjódan…), méně cizích názvů, učesaný styl a překlepy; body dostávají jednotlivci a sčítají se týmu. Články v databázi se upraví jednou po nasazení, přehled je v docs/knihovna-revize.md. Nápisy verzálkami mají zase ČIŠIKI.

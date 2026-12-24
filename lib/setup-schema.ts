@@ -111,6 +111,9 @@ async function reviseLibrary(): Promise<void> {
       const a = todo.reduce(reviseArticle, r as unknown as ArticleText)
       return sql`UPDATE wiki_articles SET title = ${a.title}, content = ${a.content}, category = ${a.category} WHERE id = ${r.id} AND content = ${r.content}`
     }),
+    ...todo.flatMap(t => t.links ?? []).map(([from, to, level]) => level === null
+      ? sql`DELETE FROM wiki_links WHERE from_slug = ${from} AND to_slug = ${to}`
+      : sql`UPDATE wiki_links SET kaichi_required = ${level} WHERE from_slug = ${from} AND to_slug = ${to}`),
     ...todo.map(t => sql`INSERT INTO content_revisions (name) VALUES (${t.name}) ON CONFLICT DO NOTHING`),
   ])
 }
