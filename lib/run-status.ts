@@ -12,7 +12,7 @@ export function idleGameState(runs: unknown[]) {
     activeRunId: null,
     runs,
     alarm: { active: false, type: "evacuation", message: "", color: "#c0392b" },
-    config: { lesson_window_active: false, lesson_window_end: null },
+    config: { lesson_window_active: false, lesson_window_end: null, broadcast_by: null },
     characterPoints: [],
     charState: [],
     circleMembers: [],

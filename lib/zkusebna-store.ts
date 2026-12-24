@@ -45,7 +45,7 @@ export async function setSituation(situation: Situation): Promise<void> {
   }
   await sql.transaction([
     sql`UPDATE alarm_state SET active = false, updated_at = NOW() WHERE run_id = ${runId}`,
-    sql`UPDATE game_config SET lesson_window_active = false, lesson_window_end = null, updated_at = NOW() WHERE run_id = ${runId}`,
+    sql`UPDATE game_config SET lesson_window_active = false, lesson_window_end = null, broadcast_by = null, updated_at = NOW() WHERE run_id = ${runId}`,
   ])
 }
 

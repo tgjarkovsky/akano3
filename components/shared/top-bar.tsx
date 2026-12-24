@@ -7,7 +7,7 @@ import { useGame } from "@/lib/game-context"
 import { RoleBadge } from "./badges"
 
 function BroadcastButton() {
-  const { broadcastActive, setBroadcast } = useGame()
+  const { broadcastActive, broadcastMine, setBroadcast } = useGame()
   return (
     <TooltipProvider>
       <Tooltip>
@@ -17,7 +17,7 @@ function BroadcastButton() {
           className={broadcastActive ? "hra-btn hra-btn-live" : "hra-btn"}
         >
           {broadcastActive
-            ? <><IconMicrophone size={16} /> Vysíláte živě</>
+            ? <>{/* Kdo jiný vysílá, tu není: jméno by prozradilo Růži. */}<IconMicrophone size={16} /> {broadcastMine ? "Vysíláte živě" : "Vysílá se živě"}</>
             : <><IconMicrophoneOff size={16} /> Rozhlas</>}
         </TooltipTrigger>
         <TooltipContent>

@@ -27,6 +27,8 @@ export interface GameCtx {
   pointLog:           PointEntry[]
   alarmState:         AlarmState
   broadcastActive:    boolean
+  /** Vysílání zapnula tahle postava. */
+  broadcastMine:      boolean
   lessonWindowActive: boolean
   lessonWindowEnd:    Date | null
   toasts:             Toast[]
@@ -93,7 +95,7 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
   const [characters,      setCharacters]      = useState<Character[]>(CHARACTERS)
   const [pointLog,        setPointLog]        = useState<PointEntry[]>([])
   const [alarmState,      setAlarmState]      = useState<AlarmState>({ active:false, type:"evacuation", message:"", color:"#c0392b" })
-  const [broadcastActive, setBroadcastActive] = useState(false)
+  const [broadcastBy,     setBroadcastBy]     = useState<string | null>(null)
   const [lessonWindowActive, setLessonWindowActive] = useState(false)
   const [lessonWindowEnd, setLessonWindowEnd] = useState<Date | null>(null)
   const [toasts,          setToasts]          = useState<Toast[]>([])
@@ -125,6 +127,7 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
     setAlarmState({ active: alarm.active as boolean, type: alarm.type as AlarmState["type"], message: alarm.message as string, color: alarm.color as string })
     setLessonWindowActive(config.lesson_window_active as boolean)
     setLessonWindowEnd(config.lesson_window_end ? new Date(config.lesson_window_end as string) : null)
+    setBroadcastBy((config.broadcast_by as string | null) ?? null)
     const chars = buildCharacters(cs, cp, cm, tu)
     setTeams(buildTeams(chars, tu))
     setCharacters(chars)
@@ -250,9 +253,13 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
     } catch { /* optimistic */ }
   }, [])
 
-  const setBroadcast = useCallback((active: boolean) => {
-    setBroadcastActive(active)
-  }, [])
+  const currentUserId = currentUser?.id ?? null
+  const broadcastActive = broadcastBy !== null
+  const broadcastMine = broadcastActive && broadcastBy === currentUserId
+  const setBroadcast = useCallback(async (active: boolean) => {
+    if (!await callApi("/api/broadcast", { active }, "Rozhlas se nepodařilo přepnout")) return
+    setBroadcastBy(active ? currentUserId : null)
+  }, [callApi, currentUserId])
 
   const toggleLesson = useCallback(async (active: boolean, durationMin = 30) => {
     if (!await callApi("/api/lesson", { action:"toggle", active, durationMin }, "Chyba")) return
@@ -323,14 +330,14 @@ export function GameProvider({ children, initialUserId }: { children: React.Reac
   }, [callApi, addToast, fetchGameState])
 
   const value = useMemo<GameCtx>(() => ({
-    teams, characters, pointLog, alarmState, broadcastActive,
+    teams, characters, pointLog, alarmState, broadcastActive, broadcastMine,
     lessonWindowActive, lessonWindowEnd, toasts, currentUser, setCurrentUser, logout,
     assignPoints, updateKaichi,
     triggerAlarm, dismissAlarm, setBroadcast,
     toggleLesson, giftPoints, claimLesson, refillPeerPools, addToast,
     refreshGameState: fetchGameState,
     activeRunId, noActiveRun: stateLoaded && activeRunId === null, runs, setActiveRun, deactivateRun, createRun, setRunDates,
-  }), [teams, characters, pointLog, alarmState, broadcastActive,
+  }), [teams, characters, pointLog, alarmState, broadcastActive, broadcastMine,
     lessonWindowActive, lessonWindowEnd, toasts, currentUser,
     logout, assignPoints, updateKaichi,
     triggerAlarm, dismissAlarm, setBroadcast,

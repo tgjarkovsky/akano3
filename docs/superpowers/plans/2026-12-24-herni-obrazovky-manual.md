@@ -1,6 +1,6 @@
 # Herní obrazovky podle vizuálního manuálu
 
-Stav: schváleno 24. 12. 2026, všech sedm etap hotových ve větvi, zbývá spojit do `main` a pushnout. Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
+Stav: schváleno 24. 12. 2026, všech sedm etap hotových a nasazených (commit 8b23abc). Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
 pravidla jsou v `docs/vizualni-manual.md`. Nahrazuje vzhled ze specifikace
 `docs/superpowers/specs/2026-07-29-role-themes-design.md`.
 
@@ -89,8 +89,8 @@ Tabulky mají třídu `.hra-table`, formulář bodů `.hra-form`, typy alarmu js
 ### 6. Projekce
 `display-screen.tsx`: rudé pozadí, okrové řádky s černým textem, větší písmo pro čtení
 z několika metrů, graf týmů, celoobrazovkový alarm. Graf kreslí `TeamPlot` z `charts.tsx`,
-stejný jako v záložkách. Rozhlas je jen místní stav okna, které ho zapne, na projekci
-se štítek „Živé vysílání“ nikdy neukáže (bylo tak i dřív, vyřešit zvlášť).
+stejný jako v záložkách. Rozhlas býval jen místní stav okna, od 24. 12. ho drží server
+(`game_config.broadcast_by`, `/api/broadcast`), takže štítek „Živé vysílání“ na projekci funguje.
 
 ### 7. Čiu, úklid, spojení
 - Skrytá Čiu má na obrazovce přesně to, co ostatní studenti. Tlačítko Rozhlas a přepínač

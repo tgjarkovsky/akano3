@@ -1,3 +1,5 @@
+## [2026-12-24] - Rozhlas funguje: když ho Velín, učitel nebo Růže zapne, projekce do dvou vteřin ukáže „Živé vysílání“ a ostatní vidí, že se vysílá, a můžou ho vypnout. Dosud se stav neposílal na server a viděl ho jen ten, kdo ho zapnul. Kdo vysílá, se neukazuje, aby to neprozradilo Růži.
+
 ## [2026-12-24] - Růže si při úpravě bodů vybírá, za co jsou (stejné typy jako učitelé, bez korekce a daru). Dosud se její zásahy zapisovaly jako Korekce, kterou učitelé zadat nemůžou, takže ji to v logu prozrazovalo.
 
 ## [2026-12-24] - Herní obrazovky podle vizuálního manuálu, etapa 7: skrytá Čiu nemá na obrazovce nic, co ostatní studenti nemají, odkryje se pěti klepnutími na své jméno. Učitelé už nevidí štítek ani filtr Růže a hledání v logu ji neprozradí, Velín vidí vše. Úklid starých témat, tříd a písma, které už nic nepoužívá.

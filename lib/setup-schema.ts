@@ -13,12 +13,15 @@ export function ensureSetupColumns(): Promise<void> {
       SELECT table_name, column_name FROM information_schema.columns
       WHERE (table_name = 'character_state' AND column_name = 'origin')
          OR (table_name = 'team_units' AND column_name = 'triplet')
+         OR (table_name = 'game_config' AND column_name = 'broadcast_by')
          OR (table_name = 'wiki_articles' AND column_name = 'title')
          OR (table_name = 'runs' AND column_name IN ('starts_on', 'ends_on', 'is_test'))
     `
     const has = (t: string, c: string) => rows.some(r => r.table_name === t && r.column_name === c)
     if (!has("character_state", "origin")) await sql`ALTER TABLE character_state ADD COLUMN IF NOT EXISTS origin TEXT`
     if (!has("team_units", "triplet"))     await sql`ALTER TABLE team_units ADD COLUMN IF NOT EXISTS triplet TEXT`
+    // Kdo právě vysílá rozhlasem (postava), NULL = nevysílá se.
+    if (!has("game_config", "broadcast_by")) await sql`ALTER TABLE game_config ADD COLUMN IF NOT EXISTS broadcast_by TEXT`
     // Termín běhu (vždy vícedenní). Starší běhy ho mohou mít prázdný, než ho někdo doplní.
     if (!has("runs", "starts_on"))         await sql`ALTER TABLE runs ADD COLUMN IF NOT EXISTS starts_on DATE`
     if (!has("runs", "ends_on"))           await sql`ALTER TABLE runs ADD COLUMN IF NOT EXISTS ends_on DATE`
