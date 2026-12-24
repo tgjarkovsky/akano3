@@ -1,6 +1,6 @@
 # Herní obrazovky podle vizuálního manuálu
 
-Stav: schváleno 24. 12. 2026, etapy 0 až 3 hotové ve větvi. Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
+Stav: schváleno 24. 12. 2026, etapy 0 až 4 hotové ve větvi. Vzor vzhledu je přihláška (`.pr` v `app/globals.css`),
 pravidla jsou v `docs/vizualni-manual.md`. Nahrazuje vzhled ze specifikace
 `docs/superpowers/specs/2026-07-29-role-themes-design.md`.
 
@@ -81,6 +81,7 @@ ověří základ i `app/page.tsx`, chybovou stránku a `error-boundary.tsx`.
 ### 4. Učitel
 `teacher-dashboard.tsx`, `dashboard-parts.tsx`, `point-assignment.tsx`, `transaction-log.tsx`,
 `people.tsx`, `alarm.tsx`. Většina částí se hned hodí i Velínu.
+Tabulky mají třídu `.hra-table`, formulář bodů `.hra-form`, typy alarmu jsou rudé dlaždice.
 
 ### 5. Velín
 `gm-dashboard.tsx`, `kaichi.tsx`, `game-setup.tsx`.
@@ -93,7 +94,8 @@ z několika metrů, graf týmů, celoobrazovkový alarm.
 - Odkrytý režim: ověřit záblesky růže u učitele a Velínu. (Potrhané rohy mají třídy `.hra-tile`
   a `.hra-chart`, starý háček na inline stylu zmizel v etapě 3.)
 - Skrytý režim nesmí Čiu prozradit. Štítek „Růže“ z hlavičky zmizel v etapě 2. Zbývá tlačítko
-  Rozhlas a přepínač „ACCESS: STANDARD“, které studenti nemají (bylo tak i před přestylováním). Rozhodnout, jestli je při skrytí schovat.
+  Rozhlas, štítek „Růže“ u Čiu v učitelově záložce Lidé, volba „Růže“ ve filtru logu
+  a přepínač „ACCESS: STANDARD“, které studenti nemají (bylo tak i před přestylováním). Rozhodnout, jestli je při skrytí schovat.
 - Smazat nepoužité `.dark`, `.theme-teal` a písma, která už nikdo nečte (Příprava a Čiu část
   z nich dál potřebují).
 - Projít všechny role naráz ve Zkušebně, teprve pak nabídnout spojení do `main` a push.

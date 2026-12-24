@@ -1,5 +1,6 @@
 "use client"
 
+import { shownNote } from "@/lib/point-resolution"
 import { useState, useEffect, useMemo } from "react"
 import { IconBook, IconStar, IconCircleCheck } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
@@ -76,7 +77,7 @@ export function StudentActionsTab({ student, team }: { student: Character; team?
         <ul className="hra-log">
           {teamLog.map(e => (
             <LogRow key={e.id} amount={e.amount} title={ACTION_LABELS[e.actionType] ?? OTHER_ACTION}
-              sub={<>{getCharName(shownSourceId(e))} → {getTargetName(e.targetType, e.targetId)}{e.note && ` · ${e.note}`}</>}
+              sub={<>{getCharName(shownSourceId(e))} → {getTargetName(e.targetType, e.targetId)}{e.note && ` · ${shownNote(e)}`}</>}
               when={formatDateTime(e.timestamp)} />
           ))}
         </ul>

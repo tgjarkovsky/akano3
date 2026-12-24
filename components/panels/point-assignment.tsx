@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useMemo } from "react"
-import { IconCheck, IconChevronRight } from "@tabler/icons-react"
+import { IconCheck } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -11,7 +11,6 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { useGame } from "@/lib/game-context"
 import { TEAMS, UNITS, CIRCLES, CHARACTERS } from "@/lib/data"
 import { ACTION_LABELS, ACTION_DEFAULT_PTS } from "@/lib/constants"
@@ -20,6 +19,7 @@ import type { ActionType } from "@/lib/types"
 
 const POINT_CHARS = CHARACTERS.filter(c => c.role === "student" || c.role === "ruze")
 type TargetType = "student" | "team" | "unit" | "circle"
+const TARGET_LABELS: Record<TargetType, string> = { student: "Student", team: "Tým", unit: "Jednotka", circle: "Kruh" }
 
 export function PointAssignmentForm({
   onClose, canCorrect = false,
@@ -64,104 +64,77 @@ export function PointAssignmentForm({
     onClose?.()
   }
 
-  const sectionHead = (label: string) => (
-    <p style={{ color:"var(--c-accent)", fontSize:"0.72rem", letterSpacing:"0.1em", marginBottom:6, marginTop:16 }}>
-      {label}
-    </p>
-  )
+  const signed = `${amount > 0 ? "+" : ""}${amount}`
 
   return (
     <>
-      <div style={{ display:"flex", flexDirection:"column", gap:0 }}>
-        {sectionHead("CÍL")}
-        <RadioGroup
-          value={targetType}
-          onValueChange={v => { setTargetType(v as TargetType); setTargetId("") }}
-          style={{ display:"flex", gap:8, marginBottom:8 }}
-        >
-          {(["student","team","unit","circle"] as const).map(t => (
-            <div key={t} style={{ display:"flex", alignItems:"center", gap:6 }}>
-              <RadioGroupItem value={t} id={`tt-${t}`} />
-              <Label htmlFor={`tt-${t}`} style={{ color:"var(--c-text)", cursor:"pointer", fontSize:"0.85rem" }}>
-                {t==="student" ? "Student" : t==="team" ? "Tým" : t==="unit" ? "Jednotka" : "Kruh"}
-              </Label>
-            </div>
-          ))}
-        </RadioGroup>
-
-        <Select value={targetId} onValueChange={(v) => setTargetId(v ?? "")}>
-          <SelectTrigger style={{ backgroundColor:"var(--c-input)", border:"1px solid var(--c-input-border)" }}>
-            <SelectValue placeholder="Vyber cíl…">
-              {targetId ? (targetOptions.find(o => o.id === targetId)?.label ?? targetId) : undefined}
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            {targetOptions.map(o => (
-              <SelectItem key={o.id} value={o.id}>{o.label}</SelectItem>
+      <div className="hra-form">
+        <div className="hra-field">
+          <Label htmlFor="points-to">Komu</Label>
+          <div className="hra-pills" role="group" aria-label="Druh cíle">
+            {(Object.keys(TARGET_LABELS) as TargetType[]).map(t => (
+              <button key={t} type="button" className="hra-pill" aria-pressed={targetType === t}
+                onClick={() => { setTargetType(t); setTargetId("") }}>
+                {TARGET_LABELS[t]}
+              </button>
             ))}
-          </SelectContent>
-        </Select>
+          </div>
+          <Select value={targetId} onValueChange={(v) => setTargetId(v ?? "")}>
+            <SelectTrigger id="points-to" className="w-full">
+              <SelectValue>{(id: string) => targetOptions.find(o => o.id === id)?.label ?? "Vyber cíl…"}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {targetOptions.map(o => (
+                <SelectItem key={o.id} value={o.id}>{o.label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {targetId && <p>Každý dostane {signed} b.: <b>{resolvedRecipients}</b></p>}
+        </div>
 
-        {targetId && (
-          <p style={{ color:"var(--c-text-muted)", fontSize:"0.75rem", marginTop:4 }}>
-            <IconChevronRight size={11} style={{display:"inline"}} /> Každý dostane {amount > 0 ? "+" : ""}{amount} b.: <strong style={{color:"var(--c-accent)"}}>{resolvedRecipients}</strong>
-          </p>
-        )}
+        <div className="hra-field">
+          <Label htmlFor="points-type">Typ akce</Label>
+          <Select value={actionType} onValueChange={v => {
+            setActionType(v as ActionType)
+            setAmount(ACTION_DEFAULT_PTS[v as ActionType] || 10)
+          }}>
+            <SelectTrigger id="points-type" className="w-full">
+              <SelectValue>{(v: ActionType) => ACTION_LABELS[v]}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {actions.map(([k,v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </div>
 
-        {sectionHead("TYP AKCE")}
-        <Select value={actionType} onValueChange={v => {
-          setActionType(v as ActionType)
-          setAmount(ACTION_DEFAULT_PTS[v as ActionType] || 10)
-        }}>
-          <SelectTrigger style={{ backgroundColor:"var(--c-input)", border:"1px solid var(--c-input-border)" }}>
-            <SelectValue>{(v: ActionType) => ACTION_LABELS[v]}</SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            {actions.map(([k,v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
-          </SelectContent>
-        </Select>
+        <div className="hra-field">
+          <Label htmlFor="points-amount">Počet bodů</Label>
+          <Input id="points-amount" type="number" value={amount} min={canCorrect ? undefined : 1}
+            onChange={e => setAmount(Number(e.target.value))} />
+        </div>
 
-        {sectionHead("POČET BODŮ")}
-        <Input
-          type="number"
-          value={amount}
-          onChange={e => setAmount(Number(e.target.value))}
-          min={canCorrect ? undefined : 1}
-          style={{ backgroundColor:"var(--c-input)", border:"1px solid var(--c-input-border)" }}
-        />
+        <div className="hra-field">
+          <Label htmlFor="points-note">Poznámka (nepovinná)</Label>
+          <Textarea id="points-note" value={note} rows={2} placeholder="Stručný popis…" className="resize-none"
+            onChange={e => setNote(e.target.value)} />
+        </div>
 
-        {sectionHead("POZNÁMKA (nepovinné)")}
-        <Textarea
-          value={note}
-          onChange={e => setNote(e.target.value)}
-          placeholder="Stručný popis…"
-          rows={2}
-          style={{ backgroundColor:"var(--c-input)", border:"1px solid var(--c-input-border)", resize:"none" }}
-        />
-
-        <Button
-          onClick={() => setConfirm(true)}
-          disabled={!targetId}
-          style={{ marginTop:20, backgroundColor:"var(--c-teal)", color:"#F4ECDF", fontWeight:700 }}
-        >
-          <IconCheck size={16} style={{marginRight:6}} /> Zadat body
-        </Button>
+        <Button onClick={() => setConfirm(true)} disabled={!targetId}><IconCheck size={16} /> Zadat body</Button>
       </div>
 
       <AlertDialog open={confirm} onOpenChange={setConfirm}>
-        <AlertDialogContent style={{ backgroundColor:"var(--c-bg-card)", border:"1px solid var(--c-border-mid)" }}>
+        <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle style={{ color:"var(--c-text)" }}>Potvrdit zadání bodů</AlertDialogTitle>
-            <AlertDialogDescription style={{ color:"var(--c-accent)" }}>
-              <strong style={{color:"var(--c-teal)", fontSize:"1.1rem"}}>{amount > 0 ? "+" : ""}{amount} bodů</strong>
-              {" → každému: "}<strong>{resolvedRecipients}</strong>
+            <AlertDialogTitle>Potvrdit zadání bodů</AlertDialogTitle>
+            <AlertDialogDescription>
+              Každý dostane <strong>{signed} bodů</strong>: {resolvedRecipients}
               <br />{ACTION_LABELS[actionType]}
-              {note && <><br /><em style={{color:"var(--c-text-muted)"}}>„{note}"</em></>}
+              {note && <><br /><em>„{note}“</em></>}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel style={{ borderColor:"var(--c-border-mid)", color:"var(--c-accent)" }}>Zpět</AlertDialogCancel>
-            <AlertDialogAction onClick={handleSubmit} style={{ backgroundColor:"var(--c-teal)" }}>Potvrdit</AlertDialogAction>
+            <AlertDialogCancel>Zpět</AlertDialogCancel>
+            <AlertDialogAction onClick={handleSubmit}>Potvrdit</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

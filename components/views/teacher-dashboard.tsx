@@ -43,10 +43,10 @@ export function TeacherDashboard() {
         <div className="hra-sheet">
         <TabsContent value="overview">
           <div className="hra-overview">
-            <SectionCard title="ŽEBŘÍČEK">
+            <SectionCard title="Žebříček">
               <ScoreboardComponent mode={sbMode} compact showModeToggle onModeChange={setSbMode} />
             </SectionCard>
-            <SectionCard title="POSLEDNÍ AKCE">
+            <SectionCard title="Poslední akce">
               <TransactionLog maxRows={8} hideFilters />
             </SectionCard>
           </div>
@@ -58,7 +58,7 @@ export function TeacherDashboard() {
         <TabsContent value="wiki">
           {teacher
             ? <WikiPanel characterId={teacher.id} kaichiLevel={teacher.kaichiLevel ?? 0} />
-            : <p style={{ color:"var(--c-text-muted)", textAlign:"center", padding:"40px 0" }}>Postava nenalezena.</p>}
+            : <p className="hra-empty">Postava nenalezena.</p>}
         </TabsContent>
         </div>
       </Tabs>

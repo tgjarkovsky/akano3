@@ -2,6 +2,7 @@
 
 import { useMemo } from "react"
 import { useGame } from "@/lib/game-context"
+import { shownNote } from "@/lib/point-resolution"
 import { formatDateTime } from "@/lib/utils"
 import { ACTION_LABELS, OTHER_ACTION } from "@/lib/constants"
 import { characterHistory } from "@/lib/character-history"
@@ -20,7 +21,7 @@ export function HistoryTab({ studentId }: { studentId: string }) {
           {history.map(({ entry: e, amount, runningTotal, reversed, isReversal }) => (
             <LogRow key={e.id} amount={amount} off={reversed}
               title={<>{ACTION_LABELS[e.actionType] ?? OTHER_ACTION}{reversed && " · stornováno"}{isReversal && " · protizáznam"}</>}
-              sub={e.note} side={`Celkem ${runningTotal}`} when={formatDateTime(e.timestamp)} />
+              sub={shownNote(e)} side={`Celkem ${runningTotal}`} when={formatDateTime(e.timestamp)} />
           ))}
         </ul>
       )}

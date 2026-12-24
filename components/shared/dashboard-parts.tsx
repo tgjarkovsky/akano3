@@ -16,11 +16,9 @@ export function PointAssignmentSheet({ canCorrect }: { canCorrect?: boolean }) {
       >
         <IconPlus size={16} /> Zadat body
       </SheetTrigger>
-      <SheetContent style={{ backgroundColor:"var(--c-bg)", borderLeft:"1px solid var(--c-border)", minWidth:380 }}>
-        <SheetHeader>
-          <SheetTitle style={{ color:"var(--c-text)" }}>Zadat body</SheetTitle>
-        </SheetHeader>
-        <div style={{ padding:"0 16px 16px", overflowY:"auto" }}>
+      <SheetContent>
+        <SheetHeader><SheetTitle>Zadat body</SheetTitle></SheetHeader>
+        <div className="hra-sheet-body">
           <PointAssignmentForm onClose={() => setSheetOpen(false)} canCorrect={canCorrect} />
         </div>
       </SheetContent>
@@ -43,9 +41,9 @@ export function DashboardTabsList({ tabs, fit }: { tabs: DashboardTab[]; fit?: b
 
 export function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div style={{ backgroundColor:"var(--c-bg-section)", border:"1px solid var(--c-border)", borderRadius:10, padding:20 }}>
-      <p style={{ color:"var(--c-accent)", fontSize:"0.8rem", letterSpacing:"0.08em", marginBottom:12 }}>{title}</p>
+    <section>
+      <div className="hra-head"><h2>{title}</h2></div>
       {children}
-    </div>
+    </section>
   )
 }

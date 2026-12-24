@@ -7,7 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useGame } from "@/lib/game-context"
 import { CIRCLES, TEAMS, UNITS } from "@/lib/data"
 import { RoleBadge, KaichiBadge, SpecBadge } from "@/components/shared/badges"
-import { TeamDot } from "@/components/shared/team-icon"
+import { TeamIcon } from "@/components/shared/team-icon"
 
 export function PeoplePanel() {
   const { characters } = useGame()
@@ -25,101 +25,62 @@ export function PeoplePanel() {
       })
   , [characters, term])
 
-  const adults = useMemo(() =>
-    characters
-      .filter(c => c.role === "teacher" || c.role === "gm")
-      .filter(c => !term || c.name.toLowerCase().includes(term))
-      .sort((a, b) => {
-        const order = { gm:0, teacher:1, ruze:2, student:3, display:4, library:5 }
-        const ro = order[a.role] - order[b.role]
-        return ro !== 0 ? ro : a.name.localeCompare(b.name, "cs")
-      })
-  , [characters, term])
-
-  const sectionLabel = (label: string, count: number) => (
-    <p style={{ color:"var(--c-accent)", fontSize:"0.8rem", letterSpacing:"0.08em", marginBottom:10, marginTop:24 }}>
-      {label} <span style={{ color:"var(--c-text-muted)", fontWeight:400 }}>({count})</span>
-    </p>
-  )
+  const adults = (["gm", "teacher"] as const).map(role => ({
+    role,
+    people: characters
+      .filter(c => c.role === role && (!term || c.name.toLowerCase().includes(term)))
+      .sort((a, b) => a.name.localeCompare(b.name, "cs")),
+  })).filter(g => g.people.length > 0)
 
   return (
     <div>
-      <div style={{ position:"relative", maxWidth:320, marginBottom:4 }}>
-        <IconSearch size={13} style={{ position:"absolute", left:8, top:"50%", transform:"translateY(-50%)", color:"var(--c-text-muted)" }} />
-        <Input value={search} onChange={e => setSearch(e.target.value)} placeholder="Hledat…"
-          style={{ backgroundColor:"var(--c-input)", border:"1px solid var(--c-input-border)", fontSize:"0.8rem", height:32, paddingLeft:28 }} />
+      <div className="hra-head">
+        <h2>Studenti ({students.length})</h2>
+        <div className="hra-search">
+          <IconSearch size={18} aria-hidden />
+          <Input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Hledej jméno…" aria-label="Hledat podle jména" />
+        </div>
       </div>
 
-      {sectionLabel("STUDENTI", students.length)}
-      <div style={{ overflowX:"auto" }}>
-        <Table>
+      {students.length === 0 ? <p className="hra-empty">Nikdo nenalezen.</p> : (
+        <Table className="hra-table">
           <TableHeader>
-            <TableRow style={{ borderColor:"var(--c-border-mid)" }}>
-              {["Jméno","Role","Tým","Jednotka","Kruhy","Specializace","čišiki"].map(h => (
-                <TableHead key={h} style={{ color:"var(--c-text-muted)", fontSize:"0.75rem", letterSpacing:"0.05em", whiteSpace:"nowrap" }}>{h}</TableHead>
-              ))}
+            <TableRow>
+              {["Jméno","Role","Tým","Jednotka","Kruhy","Specializace","Čišiki"].map(h => <TableHead key={h}>{h}</TableHead>)}
             </TableRow>
           </TableHeader>
           <TableBody>
-            {students.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={7} style={{ textAlign:"center", color:"var(--c-text-muted)", padding:"24px 0" }}>Nikdo nenalezen</TableCell>
-              </TableRow>
-            )}
             {students.map(c => {
               const team    = TEAMS.find(t => t.id === c.teamId)
               const unit    = UNITS.find(u => u.id === c.unitId)
               const circles = CIRCLES.filter(ci => c.circleIds.includes(ci.id))
               return (
-                <TableRow key={c.id} style={{ borderColor:"var(--c-border)" }}>
-                  <TableCell style={{ fontWeight:600, color:"var(--c-text)", fontSize:"0.85rem", whiteSpace:"nowrap" }}>{c.name}</TableCell>
+                <TableRow key={c.id}>
+                  <TableCell><b>{c.name}</b></TableCell>
                   <TableCell><RoleBadge role={c.role} /></TableCell>
-                  <TableCell>
-                    {team ? (
-                      <span style={{ display:"flex", alignItems:"center", gap:6, whiteSpace:"nowrap" }}>
-                        <TeamDot color={team.color} teamId={team.id} />
-                        {team.name}
-                      </span>
-                    ) : "—"}
-                  </TableCell>
-                  <TableCell style={{ color:"var(--c-text)", fontSize:"0.82rem", whiteSpace:"nowrap" }}>{unit?.name ?? "—"}</TableCell>
-                  <TableCell style={{ fontSize:"0.78rem", color:"var(--c-text-muted)" }}>
-                    {circles.length > 0 ? circles.map(ci => ci.name).join(", ") : "—"}
-                  </TableCell>
-                  <TableCell><SpecBadge spec={c.specialization} />{!c.specialization && "—"}</TableCell>
-                  <TableCell>{c.kaichiLevel > 0 ? <KaichiBadge level={c.kaichiLevel} /> : "—"}</TableCell>
+                  <TableCell>{team ? <span className="hra-team"><TeamIcon teamId={team.id} /> {team.name}</span> : "–"}</TableCell>
+                  <TableCell>{unit?.name ?? "–"}</TableCell>
+                  <TableCell className="hra-wrap">{circles.length > 0 ? circles.map(ci => ci.name).join(", ") : "–"}</TableCell>
+                  <TableCell>{c.specialization ? <SpecBadge spec={c.specialization} /> : "–"}</TableCell>
+                  <TableCell>{c.kaichiLevel > 0 ? <KaichiBadge level={c.kaichiLevel} /> : "–"}</TableCell>
                 </TableRow>
               )
             })}
           </TableBody>
         </Table>
-      </div>
+      )}
 
-      {sectionLabel("DOSPĚLÍ", adults.length)}
-      <div style={{ overflowX:"auto" }}>
-        <Table>
-          <TableHeader>
-            <TableRow style={{ borderColor:"var(--c-border-mid)" }}>
-              {["Jméno","Role"].map(h => (
-                <TableHead key={h} style={{ color:"var(--c-text-muted)", fontSize:"0.75rem", letterSpacing:"0.05em" }}>{h}</TableHead>
-              ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {adults.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={2} style={{ textAlign:"center", color:"var(--c-text-muted)", padding:"24px 0" }}>Nikdo nenalezen</TableCell>
-              </TableRow>
-            )}
-            {adults.map(c => (
-              <TableRow key={c.id} style={{ borderColor:"var(--c-border)" }}>
-                <TableCell style={{ fontWeight:600, color:"var(--c-text)", fontSize:"0.85rem" }}>{c.name}</TableCell>
-                <TableCell><RoleBadge role={c.role} /></TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+      <div className="hra-head hra-head-next"><h2>Dospělí</h2></div>
+      {adults.length === 0 ? <p className="hra-empty">Nikdo nenalezen.</p> : (
+        <div className="hra-groups">
+          {adults.map(g => (
+            <section key={g.role}>
+              <h3>{g.role === "gm" ? "GM" : "Učitelé"} ({g.people.length})</h3>
+              <ul>{g.people.map(c => <li key={c.id} className="hra-person"><b>{c.name}</b></li>)}</ul>
+            </section>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

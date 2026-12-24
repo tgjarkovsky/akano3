@@ -9,29 +9,29 @@ import { useGame } from "@/lib/game-context"
 import { TEAMS } from "@/lib/data"
 import { ACTION_LABELS, OTHER_ACTION } from "@/lib/constants"
 import { formatDateTime, getCharName, getTargetName, getTeamName } from "@/lib/utils"
-import { ActionBadge, RoleBadge } from "@/components/shared/badges"
-import { TeamDot } from "@/components/shared/team-icon"
+import { ROLE_LABELS, RoleBadge } from "@/components/shared/badges"
+import { TeamIcon } from "@/components/shared/team-icon"
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { downloadText } from "@/lib/download"
 import { fakeTeacher, hashId } from "@/lib/ruze-mask"
-import { buildReversal,isReversal, isReversed } from "@/lib/point-resolution"
-import type { ActionType, PointEntry } from "@/lib/types"
+import { buildReversal, isReversal, isReversed, shownNote } from "@/lib/point-resolution"
+import type { ActionType, PointEntry, Role } from "@/lib/types"
 
 // Růže masquerade: her entries display a fake teacher (lib/ruze-mask.ts)
 // and occasionally glitch pink to reveal her.
-function SourceCell({ id, sourceCharacterId, sourceRole }: { id: string; sourceCharacterId: string; sourceRole: import("@/lib/types").Role }) {
+function SourceCell({ id, sourceCharacterId, sourceRole }: { id: string; sourceCharacterId: string; sourceRole: Role }) {
   if (sourceRole !== "ruze") {
-    return <>{getCharName(sourceCharacterId)}<RoleBadge role={sourceRole} /></>
+    return <span className="hra-source">{getCharName(sourceCharacterId)} <RoleBadge role={sourceRole} /></span>
   }
   const h = hashId(id)
   const fake = fakeTeacher(id)
   // randomized cycle per entry: 7–13s period, phase-shifted — rows blip out of sync
   const timing = { animationDuration: `${7 + (h % 7)}s`, animationDelay: `${(h >> 3) % 13}s` }
   return (
-    <span style={{ position:"relative", display:"inline-flex", alignItems:"center" }}>
+    <span className="hra-source">
       <span className="mask-blip" style={timing}>{fake?.name ?? "???"}</span>
       <img src="/ruze-rose.png" alt="" className="mask-blip-rose" style={timing} />
       <RoleBadge role="teacher" />
@@ -81,119 +81,91 @@ export function TransactionLog({
     setReversing(null)
   }
 
-  const filterStyle = { backgroundColor:"var(--c-input)", border:"1px solid var(--c-input-border)", fontSize:"0.8rem", height:32, color:"var(--c-text)" }
-
   return (
     <div>
       {!hideFilters && (
-        <div style={{ display:"flex", flexWrap:"wrap", gap:8, marginBottom:16, alignItems:"center" }}>
-          <div style={{ position:"relative", flex:"1 1 160px" }}>
-            <IconSearch size={13} style={{ position:"absolute", left:8, top:"50%", transform:"translateY(-50%)", color:"var(--c-text-muted)" }} />
-            <Input value={search} onChange={e => setSearch(e.target.value)} placeholder="Hledat…"
-              style={{ ...filterStyle, paddingLeft:28 }} />
+        <div className="hra-filters">
+          <div className="hra-search">
+            <IconSearch size={18} aria-hidden />
+            <Input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Hledej…" aria-label="Hledat v logu" />
           </div>
           <Select value={filterRole} onValueChange={(v) => setFilterRole(v ?? "")}>
-            <SelectTrigger style={{ ...filterStyle, minWidth:120 }}><SelectValue placeholder="Role" /></SelectTrigger>
+            <SelectTrigger aria-label="Role"><SelectValue>{(v: string) => v ? ROLE_LABELS[v as Role] : "Role"}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="">Všechny role</SelectItem>
-              {["gm","teacher","ruze","student"].map(r => <SelectItem key={r} value={r}>{r}</SelectItem>)}
+              {(["gm","teacher","ruze","student"] as const).map(r => <SelectItem key={r} value={r}>{ROLE_LABELS[r]}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={filterAction} onValueChange={(v) => setFilterAction(v ?? "")}>
-            <SelectTrigger style={{ ...filterStyle, minWidth:160 }}><SelectValue>{(v: string) => v ? ACTION_LABELS[v as ActionType] ?? v : "Typ akce"}</SelectValue></SelectTrigger>
+            <SelectTrigger aria-label="Typ akce"><SelectValue>{(v: string) => v ? ACTION_LABELS[v as ActionType] ?? v : "Typ akce"}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="">Všechny typy</SelectItem>
               {Object.entries(ACTION_LABELS).map(([k,v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={filterTeam} onValueChange={(v) => setFilterTeam(v ?? "")}>
-            <SelectTrigger style={{ ...filterStyle, minWidth:120 }}><SelectValue>{(v: string) => v ? getTeamName(v) : "Tým"}</SelectValue></SelectTrigger>
+            <SelectTrigger aria-label="Tým"><SelectValue>{(v: string) => v ? getTeamName(v) : "Tým"}</SelectValue></SelectTrigger>
             <SelectContent>
               <SelectItem value="">Všechny týmy</SelectItem>
               {TEAMS.map(t => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}
             </SelectContent>
           </Select>
           {(filterRole || filterAction || filterTeam || search) && (
-            <button onClick={() => { setFilterRole(""); setFilterAction(""); setFilterTeam(""); setSearch("") }}
-              style={{ background:"transparent", border:"1px solid var(--c-border-str)", color:"var(--c-text-muted)",
-                padding:"4px 10px", borderRadius:6, cursor:"pointer", fontSize:"0.75rem" }}>
-              <IconX size={11} style={{display:"inline",marginRight:4}} />Smazat filtry
+            <button className="hra-btn" onClick={() => { setFilterRole(""); setFilterAction(""); setFilterTeam(""); setSearch("") }}>
+              <IconX size={16} /> Smazat filtry
             </button>
           )}
-          {canExport && (
-            <button onClick={handleExport} style={{
-              marginLeft:"auto", background:"color-mix(in srgb, var(--c-teal) 13%, transparent)", border:"1px solid color-mix(in srgb, var(--c-teal) 38%, transparent)",
-              color:"var(--c-teal)", padding:"4px 12px", borderRadius:6, cursor:"pointer", fontSize:"0.8rem",
-              display:"flex", alignItems:"center", gap:6,
-            }}>
-              <IconDownload size={13} /> Export CSV
-            </button>
-          )}
+          {canExport && <button className="hra-btn" onClick={handleExport}><IconDownload size={16} /> Export CSV</button>}
         </div>
       )}
 
-      <div style={{ overflowX:"auto" }}>
-        <Table>
+      {filtered.length === 0 ? <p className="hra-empty">Žádné záznamy.</p> : (
+        <Table className="hra-table">
           <TableHeader>
-            <TableRow style={{ borderColor:"var(--c-border)" }}>
-              {["Čas","Kdo","Typ akce","Cíl","Týmy","Body","Poznámka", ...(isGM ? ["Akce"] : [])].map(h => (
-                <TableHead key={h} style={{ color:"var(--c-text-muted)", fontSize:"0.75rem", letterSpacing:"0.05em" }}>{h}</TableHead>
-              ))}
+            <TableRow>
+              {["Body","Za co","Komu","Kdo zadal","Čas"].map(h => <TableHead key={h}>{h}</TableHead>)}
+              {isGM && <TableHead><span className="sr-only">Storno</span></TableHead>}
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filtered.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={isGM ? 8 : 7} style={{ textAlign:"center", color:"var(--c-text-faint)", padding:"32px 0" }}>
-                  Žádné záznamy
-                </TableCell>
-              </TableRow>
-            )}
-            {filtered.map(e => (
-              <TableRow key={e.id} style={{ borderColor:"var(--c-border)" }}>
-                <TableCell style={{ color:"var(--c-text-muted)", fontSize:"0.78rem", whiteSpace:"nowrap", fontFamily:"monospace" }}>
-                  {formatDateTime(e.timestamp)}
-                </TableCell>
-                <TableCell style={{ color:"var(--c-text)", fontSize:"0.82rem" }}>
-                  <SourceCell id={e.id} sourceCharacterId={e.sourceCharacterId} sourceRole={e.sourceRole} />
-                </TableCell>
-                <TableCell><ActionBadge type={e.actionType} /></TableCell>
-                <TableCell style={{ color:"var(--c-text)", fontSize:"0.82rem" }}>
-                  {getTargetName(e.targetType, e.targetId)}
-                </TableCell>
-                <TableCell style={{ color:"var(--c-accent)", fontSize:"0.8rem", whiteSpace:"normal" }}>
-                  {e.resolvedTeamIds.map(t => (
-                    <span key={t} style={{ display:"inline-flex", alignItems:"center", marginRight:4 }}>
-                      <TeamDot color={TEAMS.find(tm=>tm.id===t)?.color??"#888"} teamId={t} />
-                      {getTeamName(t)}
-                    </span>
-                  ))}
-                </TableCell>
-                <TableCell style={{ fontWeight:700, fontFamily:"monospace", color: e.amount > 0 ? "var(--c-success)" : "var(--destructive)" }}>
-                  {e.amount > 0 ? "+" : ""}{e.amount}
-                </TableCell>
-                <TableCell style={{ color:"var(--c-text-muted)", fontSize:"0.78rem", maxWidth:200, whiteSpace:"normal" }}>
-                  {e.note ?? "—"}
-                </TableCell>
-                {isGM && (
+            {filtered.map(e => {
+              const reversed = isReversed(e, pointLog)
+              return (
+                <TableRow key={e.id}>
                   <TableCell>
-                    {!isReversal(e) && !isReversed(e, pointLog) && (
-                      <button onClick={() => setReversing(e)}
-                        style={{ background:"transparent", border:"1px solid var(--c-border-str)", color:"var(--c-text-muted)",
-                          padding:"2px 8px", borderRadius:6, cursor:"pointer", fontSize:"0.72rem" }}>
-                        Stornovat
-                      </button>
-                    )}
+                    <span className="hra-amount" data-sign={e.amount < 0 ? "minus" : "plus"} data-off={reversed || undefined}>
+                      {e.amount > 0 ? "+" : ""}{e.amount}
+                    </span>
                   </TableCell>
-                )}
-              </TableRow>
-            ))}
+                  <TableCell className="hra-wrap">
+                    <b>{ACTION_LABELS[e.actionType] ?? OTHER_ACTION}</b>
+                    {e.note && <p className="hra-small">{shownNote(e)}</p>}
+                  </TableCell>
+                  <TableCell className="hra-wrap">
+                    {e.targetType === "team"
+                      ? <b className="hra-team"><TeamIcon teamId={e.targetId} /> {getTargetName(e.targetType, e.targetId)}</b>
+                      : <>
+                          <b>{getTargetName(e.targetType, e.targetId)}</b>
+                          <p className="hra-small hra-teams">
+                            {e.resolvedTeamIds.map(t => <span key={t} className="hra-team"><TeamIcon teamId={t} /> {getTeamName(t)}</span>)}
+                          </p>
+                        </>}
+                  </TableCell>
+                  <TableCell><SourceCell id={e.id} sourceCharacterId={e.sourceCharacterId} sourceRole={e.sourceRole} /></TableCell>
+                  <TableCell>{formatDateTime(e.timestamp)}</TableCell>
+                  {isGM && (
+                    <TableCell>
+                      {!isReversal(e) && !reversed && <button className="hra-btn" onClick={() => setReversing(e)}>Stornovat</button>}
+                    </TableCell>
+                  )}
+                </TableRow>
+              )
+            })}
           </TableBody>
         </Table>
-      </div>
-      <p style={{ color:"var(--c-text-faint)", fontSize:"0.72rem", marginTop:8 }}>
-        {filtered.length} záznamů
-      </p>
+      )}
+      {!maxRows && filtered.length > 0 && <p className="hra-small hra-count">Záznamů: {filtered.length}</p>}
+
       <AlertDialog open={!!reversing} onOpenChange={(open) => { if (!open) setReversing(null) }}>
         <AlertDialogContent>
           <AlertDialogHeader>

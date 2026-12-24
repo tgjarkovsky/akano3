@@ -170,7 +170,7 @@ button.hra-brand { color: inherit; cursor: pointer; }
 .hra-score-compact li[data-lead] .hra-score-points { font-size: 1.35rem; }
 
 /* Přehled učitele a Velínu: žebříček má svou šířku, široká tabulka se vejde do zbytku. */
-.hra-overview { display: grid; grid-template-columns: minmax(340px, 1fr) minmax(0, 3fr); gap: 20px; }
+.hra-overview { display: grid; grid-template-columns: minmax(340px, 1fr) minmax(0, 2.4fr); gap: 32px; }
 @media (max-width: 1150px) { .hra-overview { grid-template-columns: minmax(0, 1fr); } }
 
 /* Graf na černé ploše: jediné místo s barvami týmů (schválená výjimka). */
@@ -205,6 +205,38 @@ button.hra-brand { color: inherit; cursor: pointer; }
 .hra-tile:disabled { border: 1px dashed var(--h-ink); background: none; color: var(--h-ink); cursor: default; }
 .hra-gift { display: grid; gap: 16px; width: 100%; max-width: 480px; margin: 0 auto; padding: 24px 16px 32px; font-size: 1rem; }
 .hra-gift p { margin: 0 0 6px; }
+
+/* ── Učitel a Velín ── */
+.hra-table[data-slot="table"] { font-size: 1rem; line-height: 1.35; border-bottom: 1px solid var(--h-ink); }
+.hra-table :is([data-slot="table-row"]) { border-color: var(--h-ink); transition: none; }
+.hra-table [data-slot="table-row"]:hover { background: none; }
+.hra-table [data-slot="table-head"] { height: 36px; padding: 4px 16px 4px 0; font-size: 0.85rem; font-weight: 700; }
+.hra-table [data-slot="table-cell"] { height: 52px; padding: 7px 16px 7px 0; }
+.hra-table :is([data-slot="table-head"], [data-slot="table-cell"]):last-child { padding-right: 0; }
+.hra-wrap[data-slot="table-cell"] { min-width: 9em; white-space: normal; }
+.hra-teams { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.hra-source { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+.hra-count { margin-top: 10px; }
+
+.hra-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.hra-filters .hra-search { flex: 1 1 220px; }
+.hra-filters [data-slot="select-trigger"] { min-width: 140px; font-size: 1rem; }
+
+.hra-form { display: grid; gap: 20px; font-size: 1rem; }
+.hra-form p { margin: 0; }
+.hra-form :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) { font-size: 1rem; }
+.hra-form > [data-slot="button"] { min-height: 48px; font-size: 1rem; }
+.hra [data-slot="sheet-content"][data-side="right"] { width: min(100vw, 440px); max-width: none; border-width: 0 0 0 2px; }
+.hra-sheet-body { padding: 0 16px 24px; overflow-y: auto; }
+
+.hra [data-slot="alert-dialog-action"].hra-red { background: var(--ak-red); color: var(--ak-white); }
+.hra-alarm-off { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 1rem; }
+.hra-alarm-now { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 16px; padding: 20px 22px; background: var(--h-alt); color: var(--h-on); --h-focus: var(--h-on); }
+.hra-alarm-now p { flex: 1 1 200px; margin: 0; font-size: 1rem; }
+.hra-alarm-now b { display: block; font-size: 1.5rem; line-height: 1.25; overflow-wrap: anywhere; }
+.hra-tiles-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .hra-tiles-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .hra-tiles-four { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── Knihovna a Informace ── */
 .hra-select { min-height: 40px; padding: 0 10px; border: 1px solid var(--ak-black); border-radius: 0; background: var(--ak-white); color: var(--ak-black); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }

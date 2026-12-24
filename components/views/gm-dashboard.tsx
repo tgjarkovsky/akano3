@@ -85,10 +85,10 @@ export function GMDashboard() {
             {statCard(IconBell,   "Alarm",         alarmState.active ? "AKTIVNÍ" : "Klid", alarmState.active ? "#D96A5C" : "#5BBF87")}
           </div>
           <div className="hra-overview">
-            <SectionCard title="ŽEBŘÍČEK TÝMŮ">
+            <SectionCard title="Žebříček týmů">
               <ScoreboardComponent mode={sbMode} compact showModeToggle onModeChange={setSbMode} />
             </SectionCard>
-            <SectionCard title="POSLEDNÍCH 5 AKCÍ">
+            <SectionCard title="Posledních 5 akcí">
               <TransactionLog maxRows={5} />
             </SectionCard>
           </div>

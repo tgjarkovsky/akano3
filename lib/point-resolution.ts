@@ -96,3 +96,8 @@ export function isReversal(entry: Pick<PointEntry, "actionType" | "note">): bool
 export function isReversed(entry: Pick<PointEntry, "id">, log: Pick<PointEntry, "actionType" | "note">[]): boolean {
   return log.some(e => isReversal(e) && (e.note === REVERSAL_PREFIX + entry.id || e.note!.startsWith(`${REVERSAL_PREFIX}${entry.id} (`)))
 }
+
+/** Poznámka pro zobrazení: u storna bez technického id původního záznamu. */
+export function shownNote(entry: Pick<PointEntry, "actionType" | "note">): string | undefined {
+  return isReversal(entry) ? entry.note!.replace(/^Storno: \S+/, "Storno") : entry.note
+}
